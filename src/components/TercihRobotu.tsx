@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import KonumSecici from "./KonumSecici";
 import { useKonum } from "@/lib/konum";
+import { DEPO, depoOku, depoYaz } from "@/lib/depo";
 import {
   EN_FAZLA_TERCIH, SIRALAMALAR, durum, kmYazi, kucukHarf, sayi, sirala, tahminiYol,
   turkceSirala, varsayilanAzalan, yildizlar, type SiralamaTuru,
@@ -21,20 +22,6 @@ type Filtre = {
 const BOS_FILTRE: Filtre = {
   bolge: "", il: "", ilce: "", tur: "", q: "", bas: 100, sirala: "puan", azalan: true, etiket: "Tümü",
 };
-
-function depoOku<T>(anahtar: string, varsayilan: T): T {
-  try {
-    const v = localStorage.getItem(anahtar);
-    return v ? (JSON.parse(v) as T) : varsayilan;
-  } catch {
-    return varsayilan;
-  }
-}
-function depoYaz(anahtar: string, deger: unknown) {
-  try {
-    localStorage.setItem(anahtar, JSON.stringify(deger));
-  } catch {}
-}
 
 /** Filtreler adres çubuğunda durur; link paylaşılınca aynı liste açılır. */
 function adrestenOku(): Partial<Filtre> {
@@ -80,23 +67,23 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
 
   // Tarayıcıda kayıtlı girdileri ve adresteki filtreleri yükle (ilk çizimden sonra).
   useEffect(() => {
-    const g = depoOku<{ puan?: string; yuzdelik?: string }>("lgs_girdi", {});
+    const g = depoOku<{ puan?: string; yuzdelik?: string }>(DEPO.girdi, {});
     setPuan(g.puan ?? "");
     setYuzdelikYazi(g.yuzdelik ?? "");
-    setTercihKodlari(depoOku<string[]>("lgs_tercihler", []));
+    setTercihKodlari(depoOku<string[]>(DEPO.tercihler, []));
     // Adres hemen okunmalı: aşağıdaki effect aynı turda adresi yeniden yazar.
     const adrestekiler = adrestenOku();
     setF((x) => ({ ...x, ...adrestekiler }));
     yuklendi.current = true;
   }, []);
   useEffect(() => {
-    if (yuklendi.current) depoYaz("lgs_girdi", { puan, yuzdelik: yuzdelikYazi });
+    if (yuklendi.current) depoYaz(DEPO.girdi, { puan, yuzdelik: yuzdelikYazi });
   }, [puan, yuzdelikYazi]);
   useEffect(() => {
     if (yuklendi.current) adreseYaz(f);
   }, [f]);
   useEffect(() => {
-    if (yuklendi.current) depoYaz("lgs_tercihler", tercihKodlari);
+    if (yuklendi.current) depoYaz(DEPO.tercihler, tercihKodlari);
   }, [tercihKodlari]);
 
   const ogrYuzdelik = yuzdelikYazi.trim() === "" ? null : Number(yuzdelikYazi.replace(",", "."));

@@ -23,3 +23,22 @@ export type OkulOzet = {
 };
 
 export type IlceMerkezi = { id: number; il: string; ilce: string; lat: number; lng: number };
+
+export type LgsSonucu = { yil: number; taban_puan: number | null; taban_yuzdelik: number | null; kontenjan: number | null };
+
+export type UniversiteYerlesmesi = {
+  yil: number; universite: string; program: string; ogrenci_sayisi: number;
+  basari_sirasi: number | null; kaynak_url: string | null;
+};
+
+export type Yorum = {
+  id: number; yildiz: number; metin: string; iliski: string | null;
+  created_at: string; updated_at: string; profiller: { gorunen_ad: string } | null;
+};
+
+export type OkulDetay = OkulOzet & {
+  ogrenim_suresi: number | null; cinsiyet: string | null; adres: string | null;
+  telefon: string | null; web: string | null; instagram: string | null;
+  ozellikler: string[]; google_place_id: string | null;
+  sonuclar: LgsSonucu[]; universite: UniversiteYerlesmesi[]; yorumlar: Yorum[];
+};

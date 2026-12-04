@@ -36,6 +36,11 @@ reset role;
 
 -- Ayşe giriş yaptı
 set role authenticated; select set_config('request.jwt.claim.sub','22222222-2222-2222-2222-222222222222',false);
+do $$ begin insert into public.yorumlar (okul_id, yildiz, metin) select id, 3, 'profil oluşturmadan yorum' from public.okullar where kurum_kodu='ORNEK-002'; raise exception 'BAŞARISIZ: profilsiz yorum';
+exception when foreign_key_violation then raise notice 'tamam: görünen ad olmadan yorum yazılamaz'; end $$;
+do $$ begin insert into public.profiller (id, gorunen_ad) values ('11111111-1111-1111-1111-111111111111', 'Sahte Ali'); raise exception 'BAŞARISIZ: başkası adına profil';
+exception when insufficient_privilege then raise notice 'tamam: başkası adına profil açılamaz'; end $$;
+insert into public.profiller (id, gorunen_ad) values (auth.uid(), 'Ayşe');
 insert into public.yorumlar (okul_id, yildiz, metin) select id, 3, 'Fena değil ama kalabalık sınıflar.' from public.okullar where kurum_kodu='ORNEK-001';
 select pg_temp.bekle((select yildiz from public.okul_ozet where kurum_kodu='ORNEK-001') = 4, 'ortalama iki yorumdan hesaplanır (5+3)/2');
 update public.yorumlar set metin = 'Ali''nin yorumunu değiştirmeye çalışıyorum' where user_id = '11111111-1111-1111-1111-111111111111';

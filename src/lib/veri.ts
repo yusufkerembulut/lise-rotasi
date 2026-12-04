@@ -1,6 +1,6 @@
 import "server-only";
 import { genelIstemci } from "./supabase/genel";
-import type { IlceMerkezi, OkulOzet } from "./tipler";
+import type { IlceMerkezi, OkulDetay, OkulOzet, Yorum } from "./tipler";
 
 export type VeriSonucu<T> = { durum: "tamam"; veri: T } | { durum: "ayar-yok" } | { durum: "hata"; mesaj: string };
 
@@ -45,4 +45,40 @@ export async function ilceMerkezleri(): Promise<IlceMerkezi[]> {
     lat: r.lat as number,
     lng: r.lng as number,
   }));
+}
+
+/** Bir okulun sayfası için her şey. Okul yoksa null. */
+export async function okulDetay(kurumKodu: string): Promise<VeriSonucu<OkulDetay | null>> {
+  const db = genelIstemci();
+  if (!db) return { durum: "ayar-yok" };
+  const ozet = await db.from("okul_ozet").select(OKUL_ALANLARI).eq("kurum_kodu", kurumKodu).maybeSingle<OkulOzet>();
+  if (ozet.error) return { durum: "hata", mesaj: ozet.error.message };
+  if (!ozet.data) return { durum: "tamam", veri: null };
+  const id = ozet.data.id;
+  const [ek, sonuclar, uni, yorumlar] = await Promise.all([
+    db.from("okullar")
+      .select("ogrenim_suresi, cinsiyet, adres, telefon, web, instagram, ozellikler, google_place_id")
+      .eq("id", id).single<Pick<OkulDetay, "ogrenim_suresi" | "cinsiyet" | "adres" | "telefon" | "web" | "instagram" | "ozellikler" | "google_place_id">>(),
+    db.from("lgs_sonuclari").select("yil, taban_puan, taban_yuzdelik, kontenjan")
+      .eq("okul_id", id).order("yil", { ascending: false }),
+    db.from("universite_yerlestirmeleri")
+      .select("yil, universite, program, ogrenci_sayisi, basari_sirasi, kaynak_url")
+      .eq("okul_id", id).order("yil", { ascending: false })
+      .order("basari_sirasi", { ascending: true, nullsFirst: false }),
+    db.from("yorumlar")
+      .select("id, yildiz, metin, iliski, created_at, updated_at, profiller(gorunen_ad)")
+      .eq("okul_id", id).order("created_at", { ascending: false }).limit(200),
+  ]);
+  const hata = ek.error ?? sonuclar.error ?? uni.error ?? yorumlar.error;
+  if (hata) return { durum: "hata", mesaj: hata.message };
+  return {
+    durum: "tamam",
+    veri: {
+      ...ozet.data,
+      ...ek.data!,
+      sonuclar: sonuclar.data ?? [],
+      universite: uni.data ?? [],
+      yorumlar: (yorumlar.data ?? []) as unknown as Yorum[],
+    },
+  };
 }
