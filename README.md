@@ -4,6 +4,8 @@ Liseleri il, ilçe, okul türü ve başarı yüzdesine göre filtreleyen; taban 
 üniversite derecelerini, evine uzaklığı ve öğrenci yorumlarını gösteren, 10 tercihini
 listelemeni sağlayan site. Tasarım: `prototip/index.html`.
 
+**Siteyi internete koymak için: [YAYINLAMA.md](YAYINLAMA.md)**
+
 Teknik yapı: Next.js 16 (App Router) + Supabase (PostgreSQL, e-posta ile giriş).
 
 ## Kurulum

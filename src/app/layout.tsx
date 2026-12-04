@@ -8,11 +8,13 @@ import "@fontsource/inter-tight/700.css";
 import "./globals.css";
 import "./tasarim.css";
 import { GIRIS_BETIGI } from "@/lib/giris";
+import { yayinda } from "@/lib/yayin";
 
 export const metadata: Metadata = {
   title: { default: "LGS Tercih Robotu", template: "%s · LGS Tercih Robotu" },
   description:
     "Liseleri il, ilçe, okul türü ve başarı yüzdesine göre filtrele; taban puanları, üniversite derecelerini ve yorumları gör, 10 tercihini listele.",
+  robots: yayinda() ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
