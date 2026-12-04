@@ -22,11 +22,30 @@ Teknik yapı: Next.js 16 (App Router) + Supabase (PostgreSQL, e-posta ile giriş
    npm run dev
    ```
 
+## Bilgisayarda Supabase olmadan denemek (yerel)
+
+Docker kuruluysa Supabase'in yerel kopyası tablolarla ve örnek veriyle birlikte açılır:
+
+```bash
+npx supabase start
+```
+
+Komutun yazdığı `API_URL` ve `PUBLISHABLE_KEY` değerlerini `.env.local` dosyasına yazın
+(`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`), sonra `npm run dev`.
+
+## Tarayıcıda saklananlar
+
+Puan, yüzdelik, işaretlenen 10 okul ve ev konumu yalnızca kullanıcının tarayıcısında
+(localStorage) tutulur; sunucuya gönderilmez. Filtreler adres çubuğunda durur, link
+paylaşılınca aynı liste açılır.
+
 ## Klasörler
 
 | Klasör | İçerik |
 |---|---|
 | `src/app` | Sayfalar |
+| `src/components` | Ekran bileşenleri (giriş, liste, konum seçici) |
+| `src/lib` | Hesaplar (durum, sıralama, uzaklık), veri okuma, konum |
 | `src/lib/supabase` | Sunucu ve tarayıcı için Supabase istemcileri |
 | `supabase/migrations` | Veritabanı şeması (sırayla çalıştırılır) |
 | `supabase/seed.sql` | Deneme verisi |

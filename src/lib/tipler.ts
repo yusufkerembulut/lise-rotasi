@@ -21,3 +21,5 @@ export type OkulOzet = {
   yildiz: number;
   yorum_sayisi: number;
 };
+
+export type IlceMerkezi = { id: number; il: string; ilce: string; lat: number; lng: number };

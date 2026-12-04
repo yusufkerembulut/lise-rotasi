@@ -6,6 +6,8 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter-tight/600.css";
 import "@fontsource/inter-tight/700.css";
 import "./globals.css";
+import "./tasarim.css";
+import { GIRIS_BETIGI } from "@/lib/giris";
 
 export const metadata: Metadata = {
   title: { default: "LGS Tercih Robotu", template: "%s · LGS Tercih Robotu" },
@@ -21,7 +23,10 @@ export const viewport: Viewport = {
 
 export default function KokDuzen({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr">
+    <html lang="tr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: GIRIS_BETIGI }} />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -1,74 +1,41 @@
-import { sunucuIstemcisi } from "@/lib/supabase/sunucu";
-import type { OkulOzet } from "@/lib/tipler";
+import Giris from "@/components/Giris";
+import TercihRobotu from "@/components/TercihRobotu";
+import { ilceMerkezleri, tumOkullar } from "@/lib/veri";
 
-// 1. adım: kurulum kontrolü. 2. adımda prototipteki liste ekranı buraya gelecek.
-export const dynamic = "force-dynamic";
+// Okul verisi yılda birkaç kez değişir, yıldızlar daha sık: sayfa en geç 10 dakikada bir yenilenir.
+export const revalidate = 600;
 
 export default async function AnaSayfa() {
-  const supabase = await sunucuIstemcisi();
+  const [okullar, ilceler] = await Promise.all([tumOkullar(), ilceMerkezleri()]);
 
-  let icerik: React.ReactNode;
-  if (!supabase) {
-    icerik = (
-      <div className="uyari">
-        <h2>Supabase bağlantısı yok</h2>
-        <p>
-          <code>.env.example</code> dosyasını <code>.env.local</code> adıyla kopyalayıp Supabase
-          adresini ve anahtarını yazın, sonra sunucuyu yeniden başlatın.
-        </p>
-      </div>
-    );
-  } else {
-    const { data, error } = await supabase
-      .from("okul_ozet")
-      .select("id, ad, il, ilce, tur, taban_puan, taban_yuzdelik, yil, ornek")
-      .order("taban_yuzdelik", { ascending: true, nullsFirst: false })
-      .returns<OkulOzet[]>();
-    icerik = error ? (
-      <div className="uyari">
-        <h2>Veritabanına ulaşıldı ama sorgu başarısız</h2>
-        <p>
-          Tablolar kurulmamış olabilir: <code>supabase/migrations</code> klasöründeki dosyayı
-          Supabase SQL Editor&apos;da çalıştırın. Hata: <code>{error.message}</code>
-        </p>
-      </div>
-    ) : (
-      <>
-        <h2>Kurulum çalışıyor: {data.length} okul</h2>
-        <ul className="kontrol">
-          {data.map((o) => (
-            <li key={o.id}>
-              <span>
-                {o.ad}
-                {o.ornek && <span className="etiket">örnek veri</span>}
-                <br />
-                <small>
-                  {o.ilce}, {o.il} · {o.tur}
-                </small>
-              </span>
-              <small>
-                {o.yil
-                  ? `${o.yil}: ${Number(o.taban_puan).toLocaleString("tr-TR", { minimumFractionDigits: 4 })} · %${Number(o.taban_yuzdelik).toLocaleString("tr-TR", { minimumFractionDigits: 2 })}`
-                  : "sonuç yok"}
-              </small>
-            </li>
-          ))}
-        </ul>
-      </>
+  if (okullar.durum !== "tamam") {
+    return (
+      <main className="band">
+        <div className="wrap uyari">
+          {okullar.durum === "ayar-yok" ? (
+            <>
+              <h2>Supabase bağlantısı yok</h2>
+              <p>
+                <code>.env.example</code> dosyasını <code>.env.local</code> adıyla kopyalayıp Supabase
+                adresini ve anahtarını yazın, sonra sunucuyu yeniden başlatın.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2>Okul listesi yüklenemedi</h2>
+              <p>Lütfen biraz sonra tekrar deneyin.</p>
+              <p><small>Hata: <code>{okullar.mesaj}</code></small></p>
+            </>
+          )}
+        </div>
+      </main>
     );
   }
 
   return (
     <>
-      <header className="band top">
-        <div className="wrap">
-          <h1>Geleceğimi Belirleyen Yardımcım</h1>
-          <p>LGS Tercih Robotu: kurulum aşaması.</p>
-        </div>
-      </header>
-      <main className="band">
-        <div className="wrap">{icerik}</div>
-      </main>
+      <Giris />
+      <TercihRobotu okullar={okullar.veri} ilceler={ilceler} />
     </>
   );
 }

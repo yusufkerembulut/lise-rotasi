@@ -16,14 +16,3 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-.top{background:var(--g);color:#fff}
-.top h1{font-size:clamp(30px,5vw,48px)}
-.top p{margin:8px 0 0;color:var(--lime);max-width:60ch}
-
-.uyari{border:2px dashed var(--coral);border-radius:14px;padding:16px 18px;max-width:70ch}
-.uyari code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:14px}
-.kontrol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
-.kontrol li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:var(--card)}
-.kontrol small{color:var(--mut)}
-.etiket{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--warn);color:#fff;margin-left:6px}
