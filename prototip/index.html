@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGS Tercih Robotu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, net, veli ve öğrenciye güven veren bir araç
+   IDEA: tercih formu — okulları sıralayan, işaretlenebilen bir liste (Ekran 2 taslağı)
+   PICTURE: aracın kendisi; filtre kutuları + numaralı okul tablosu + işaretleme sütunu
+   COLOUR and TYPE: koyu yeşil zemin, beyaz, kireç-beyaz, mercan vurgu; Inter Tight + Inter
+   LAYOUT: üstte puan girişi, altında filtreler, tablo, sağda/altta işaretlenen okullar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#10201c,#e8efec);--mut:light-dark(#5a6b66,#9fb1ab);--line:light-dark(#dfe7e4,#24332f);--card:light-dark(#f6f9f8,#15201d);--g:#00463c;--gt:light-dark(#00463c,#e6f5c8);--lime:#e6f5c8;--coral:#ff6f59;--ok:#1f8a5b;--warn:#d98a00;--star:#f2a900}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#splash{position:fixed;inset:0;z-index:99;background:var(--g);color:#fff;display:grid;place-items:center;padding:max(6vw,20px);transition:opacity .6s ease,visibility .6s;cursor:pointer}
+#splash.gone{opacity:0;visibility:hidden}
+#splash .in{max-width:760px;width:100%}
+#splash h1{font-size:clamp(32px,6.5vw,60px);margin-bottom:28px}
+#splash p{margin:0 0 14px;color:var(--lime);font-size:clamp(17px,2.4vw,20px);font-weight:600}
+#splash ul{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
+#splash li{display:grid;grid-template-columns:28px minmax(0,1fr);font-size:clamp(16px,2.2vw,19px);line-height:1.4}
+#splash li::before{content:"→";color:var(--coral);font-weight:700}
+#splash .eq{font:700 clamp(22px,4vw,32px)/1.1 "Inter Tight",sans-serif;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+#splash .pg{position:absolute;left:0;bottom:0;height:5px;background:var(--coral);animation:pg 5s linear forwards}
+@keyframes pg{from{width:0}to{width:100%}}
+</style>
+<div id="splash" role="dialog" aria-label="Giriş">
+  <div class="in">
+    <h1>Geleceğimi Belirleyen Yardımcım</h1>
+    <p>Bu site sizlere:</p>
+    <ul>
+      <li>Okulun üniversite derecelerini,</li>
+      <li>Okulun bulunduğu konum üzerinden evinize yakınlığını,</li>
+      <li>Okulun kendi öğrencileri veyahut mezunların yorumlarını ve yıldızlarını,</li>
+      <li>İstediğiniz 10 okulu işaretleyerek bunlardan liste yapma imkânı sağlar.</li>
+    </ul>
+    <div class="eq">Yani bu site = LGS</div>
+  </div>
+  <div class="pg"></div>
+</div>
+<script>{const s=document.getElementById('splash'),h=()=>s.classList.add('gone');setTimeout(h,5000);s.addEventListener('click',h)}</script>
+
+<style>
+.top{background:var(--g);color:#fff}
+.top h1{font-size:clamp(30px,5vw,48px)}
+.top p{margin:8px 0 0;color:var(--lime);max-width:60ch}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:24px;align-items:end}
+.inp label{display:block;font-size:14px;color:var(--lime);margin-bottom:6px}
+.inp input{width:100%;height:52px;border-radius:10px;border:0;padding:0 14px;background:#fff;color:#10201c;font-size:20px;font-weight:600}
+.big{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 18px}
+.big b{display:block;font:700 clamp(32px,6vw,46px)/1 "Inter Tight",sans-serif;color:#fff}
+.big span{font-size:14px;color:var(--lime)}
+.note{font-size:13px;color:#cfe3dc;margin-top:14px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Geleceğimi Belirleyen Yardımcım</h1>
+  <p>Puanını ve yüzdelik dilimini gir; liseleri filtrele, sırala ve en fazla 10 okulu işaretleyerek kendi listeni oluştur.</p>
+  <div class="inp">
+    <div><label for="puan">LGS puanın (0–500)</label><input id="puan" type="number" inputmode="decimal" min="0" max="500" step="0.0001" value="452.10"></div>
+    <div><label for="yd">Yüzdelik dilimin (%)</label><input id="yd" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="3.10"></div>
+    <div class="big"><b id="cnt">–</b><span>okul senin için uygun veya güvenli</span></div>
+  </div>
+  <div class="note">Tek okul tasarımı: Hasan Polatkan Anadolu Lisesi. Puan ve yüzdelikler MEB yerleştirme sonuçlarından (2026). Yıldızlar bu sitedeki kullanıcı yorumlarından hesaplanır.</div>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}}
+.flt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:12px}
+.f label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.f select,.f input[type=search]{width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
+.srt{display:flex;gap:6px}.srt select{flex:1}
+.dir{width:44px;height:44px;flex:none;border-radius:10px;border:1.5px solid var(--g);background:var(--g);color:#fff;font:700 20px/1 "Inter Tight",sans-serif}
+.rng{grid-column:span 2;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+@media(max-width:420px){.rng{grid-column:auto}}
+.rng .rh{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.rng b{color:var(--ink);white-space:nowrap}
+.rng input{width:100%;accent-color:var(--g);height:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.chip.clr{border-style:dashed;margin-left:auto}
+.meta{font-size:14px;color:var(--mut);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px Inter,sans-serif;color:var(--mut);text-align:left;padding:10px 8px;border-bottom:2px solid var(--g);white-space:nowrap}
+th button{all:unset;cursor:pointer}th button:hover{color:var(--ink)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.no{color:var(--mut);font-variant-numeric:tabular-nums;width:36px}
+.nm b{display:block;font-weight:600}
+.nm a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;font-weight:600;display:block}
+.nm a:hover{text-decoration-color:var(--coral)}
+.km{white-space:nowrap;color:var(--gt);font-weight:600}.nm small{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff;margin-left:4px;white-space:nowrap}
+.t0{background:var(--ok)}.t1{background:#3b7d6e}.t2{background:var(--warn)}.t3{background:var(--coral)}
+.st{color:var(--star);letter-spacing:1px;white-space:nowrap}.st span{color:var(--ink);font-size:13px;margin-left:4px;letter-spacing:0}
+.mk{text-align:center;width:64px}
+.mk input{appearance:none;width:28px;height:28px;border:2px solid var(--g);border-radius:50%;cursor:pointer;display:inline-grid;place-items:center;margin:0;background:var(--bg)}
+:root[data-theme=dark] .mk input{border-color:var(--lime)}
+.mk input:checked{background:var(--coral);border-color:var(--coral)}
+.mk input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+.mk input:disabled{opacity:.3;cursor:default}
+tr.on{background:color-mix(in srgb,var(--coral) 8%,transparent)}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.more{margin-top:12px;height:44px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+@media(max-width:700px){
+  thead{display:none}
+  table,tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:2px 10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+  td{border:0;padding:0}
+  td.no{grid-row:1/4;padding-top:2px}
+  td.nm{grid-column:2}
+  td.mk{grid-column:3;grid-row:1/4;width:auto}
+  td.n,td.tp,td.ys{grid-column:2;text-align:left;font-size:14px}
+  td.n::before,td.tp::before,td.ys::before{content:attr(data-l) ": ";color:var(--mut)}
+  td.tp{display:none}
+}
+</style>
+<main class="band"><div class="wrap main">
+<section aria-label="Okul listesi">
+  <div class="flt">
+    <div class="f"><label for="bol">Şehir (bölge)</label><select id="bol"></select></div>
+    <div class="f"><label for="il">İl</label><select id="il"></select></div>
+    <div class="f"><label for="ilce">İlçe</label><select id="ilce"></select></div>
+    <div class="f"><label for="tur">Okul türü</label><select id="tur"></select></div>
+    <div class="f"><label for="srt">Sıralama türü</label><div class="srt">
+      <select id="srt">
+        <option value="puan">LGS puanı</option>
+        <option value="yuzdelik">Başarı yüzdesi</option>
+        <option value="yildiz">Yıldız sayısı</option>
+        <option value="kontenjan">Kontenjan</option>
+        <option value="mesafe">Evime yakınlık</option>
+        <option value="okul">Okul adı</option>
+        <option value="uygun">Bana en uygun</option>
+      </select><button class="dir" id="dir" aria-label="Sıralama yönü">−</button></div></div>
+    <div class="f"><label for="q">Okul adı</label><input id="q" type="search" placeholder="Ara"></div>
+    <div class="rng"><div class="rh"><label for="bas">Başarı yüzdesi</label><b id="basv"></b></div>
+      <input id="bas" type="range" min="0.05" max="100" step="0.05" value="100"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="meta" id="meta"></div>
+  <table>
+    <thead><tr><th>#</th><th><button data-s="okul">Okul adı</button></th><th class="n"><button data-s="puan">LGS puanı</button></th><th class="n"><button data-s="yuzdelik">Başarı yüzdesi</button></th><th><button data-s="tur">Okul türü</button></th><th><button data-s="yildiz">Okul yıldız sayısı</button></th><th style="text-align:center">İşaretle</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+  <button class="more" id="more" hidden>Daha fazla göster</button>
+</section>
+
+<style>
+.pref{position:sticky;top:16px;border:2px solid var(--g);border-radius:16px;padding:18px}
+@media(max-width:1000px){.pref{position:static}}
+.pref h2{font-size:22px}
+.pc{font-size:14px;color:var(--mut);margin-top:4px}
+.pref ol{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+.pref li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card)}
+.pref .n{font:700 18px "Inter Tight",sans-serif;color:var(--gt)}
+.pref small{display:block;color:var(--mut);font-size:13px}
+.ic{display:flex}
+.ic button{width:34px;height:34px;border:0;border-radius:8px;background:transparent;font-size:15px}
+.ic button:hover{background:var(--line)}
+.pact{display:flex;gap:8px;flex-wrap:wrap}
+.pact button{flex:1;height:44px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600}
+.pact .ghost{background:transparent;color:inherit;border:1px solid var(--line)}
+.tip{font-size:13px;color:var(--mut);margin-top:12px}
+</style>
+<aside class="pref" aria-label="İşaretlediğim okullar">
+  <h2>İşaretlediğim okullar</h2>
+  <div class="pc" id="pc">0 / 10 okul</div>
+  <ol id="pl"></ol>
+  <div class="pact"><button id="cp">Listeyi kopyala</button><button class="ghost" id="clr">Temizle</button></div>
+  <div class="tip" id="ptip"></div>
+</aside>
+</div></main>
+
+<style>
+.imp{border-top:1px solid var(--line)}
+.imp details{max-width:900px}
+.imp summary{font:600 18px "Inter Tight",sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.imp textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;font:14px/1.5 ui-monospace,monospace}
+.imp code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+.ib{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.ib button,.ib label{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--g);background:transparent;font-weight:600;display:inline-flex;align-items:center;cursor:pointer}
+#imsg{font-size:14px;color:var(--mut)}
+</style>
+<style>
+#detail{display:none}
+body.dv main,body.dv .imp,body.dv header.top{display:none}
+body.dv #detail{display:block}
+.dh{background:var(--g);color:#fff}
+.back{height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:600;margin-bottom:20px}
+.dh h1{font-size:clamp(28px,5vw,46px)}
+.dh .loc{color:var(--lime);margin-top:8px}
+.dh .st{font-size:22px;margin-top:12px;display:block}.dh .st span{color:#fff;font-size:16px}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1px;background:rgba(255,255,255,.2);border-radius:14px;overflow:hidden;margin-top:24px}
+.kf div{background:var(--g);padding:14px 16px}
+.kf b{display:block;font:700 clamp(22px,3.4vw,28px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.kf span{font-size:13px;color:var(--lime)}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:20px}
+.box h2{font-size:22px;margin-bottom:12px}
+.box p{margin:0 0 10px}
+.dist{font:700 clamp(40px,8vw,64px)/1 "Inter Tight",sans-serif;color:var(--gt);margin:6px 0}
+.dist small{font-size:18px;color:var(--mut);font-weight:600}
+.drow{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mut);margin-bottom:14px}.drow b{color:var(--ink)}
+.lb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lb select{flex:1 1 140px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+.btn.gh{background:transparent;color:inherit;border:1.5px solid var(--g)}
+.lmsg{font-size:13px;color:var(--mut);margin-top:8px}
+.route{display:flex;align-items:center;gap:10px;margin:14px 0}
+.route i{width:14px;height:14px;border-radius:50%;flex:none}.route hr{flex:1;border:0;border-top:3px dashed var(--line);margin:0}
+.cmp{height:12px;border-radius:6px;background:var(--line);position:relative;margin:16px 0 6px}
+.cmp i{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px}
+.cmpl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.cm{display:grid;gap:10px;margin-top:12px}
+.hb{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hb .tr{height:22px;background:var(--line);border-radius:6px;overflow:hidden}.hb .tr i{display:block;height:100%;background:var(--g);border-radius:6px}
+:root[data-theme=dark] .hb .tr i{background:var(--lime)}
+.hb b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb small{grid-column:2/4;margin-top:-6px;color:var(--mut);font-size:12.5px}
+.uy h3{font-size:16px;margin:14px 0 6px}.uy ul{margin:0;padding-left:18px;font-size:15px}.uy li{margin:3px 0}
+.uy .c{display:inline-block;background:var(--coral);color:#fff;border-radius:6px;font-size:12px;font-weight:600;padding:0 6px;margin-left:6px}
+.ab{display:grid;gap:8px;font-size:15px}.ab div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}.ab span{color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pills span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px}
+.cm div{background:var(--card);border-radius:10px;padding:10px 12px}
+.cm .st{font-size:14px}
+.cf textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px}
+.rate{display:flex;gap:2px;margin:6px 0}
+.rate button{width:40px;height:40px;border:0;background:transparent;font-size:26px;color:var(--line)}
+.rate button.on{color:var(--star)}
+</style>
+<section id="detail" aria-label="Okul bilgileri">
+  <div class="band dh"><div class="wrap">
+    <button class="back" id="back">← Listeye dön</button>
+    <h1 id="dName"></h1>
+    <div class="loc" id="dLoc"></div>
+    <span class="st" id="dStar"></span>
+    <div class="kf" id="dKf"></div>
+  </div></div>
+  <div class="band"><div class="wrap dg">
+    <div class="box">
+      <h2>Evine uzaklık</h2>
+      <div id="dDist"></div>
+      <div class="lb">
+        <button class="btn" id="geo">Konumumu kullan</button>
+        <select id="hIl" aria-label="Evinin ili"></select>
+        <select id="hIlce" aria-label="Evinin ilçesi"></select>
+      </div>
+      <div class="lmsg" id="lmsg">Konum izni vermezsen evinin bulunduğu il ve ilçeyi seçebilirsin; uzaklık ilçe merkezine göre hesaplanır.</div>
+    </div>
+    <div class="box">
+      <h2>Senin durumun</h2>
+      <div id="dMe"></div>
+    </div>
+    <div class="box">
+      <h2>LGS geçmişi</h2>
+      <p style="color:var(--mut);font-size:14px">Yüzdelik ne kadar küçükse okula girmek o kadar zor.</p>
+      <div id="hist"></div>
+    </div>
+    <div class="box">
+      <h2>Üniversite dereceleri</h2>
+      <p style="color:var(--mut);font-size:14px">Okulun kendi sitesinde yayımladığı yerleştirme listelerinden öne çıkanlar.</p>
+      <div id="uni"></div>
+    </div>
+    <div class="box">
+      <h2>Okul hakkında</h2>
+      <div id="about"></div>
+    </div>
+    <div class="box">
+      <h2>Yorumlar ve yıldızlar</h2>
+      <div class="cf">
+        <div class="rate" id="rate"></div>
+        <textarea id="ctext" placeholder="Bu okulun öğrencisi veya mezunuysan deneyimini yaz"></textarea>
+        <div class="lb"><button class="btn" id="csend">Yorumu gönder</button></div>
+        <div class="lmsg">Şimdilik yorumlar yalnızca bu cihazda saklanıyor; gerçek sitede herkes görebilecek.</div>
+      </div>
+      <div class="cm" id="cm"></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="band imp" hidden><div class="wrap">
+<details>
+  <summary>Kendi verini yükle (CSV)</summary>
+  <p>Her satır bir okul. Sütunlar sırasıyla: <code>okul;il;ilce;tur;taban_puan;taban_yuzdelik;kontenjan;pansiyon;dil;yildiz;enlem;boylam</code>. Ayırıcı noktalı virgül veya virgül olabilir; ondalıkta virgül de kabul edilir. Pansiyon için <code>evet/hayır</code>, yıldız 1–5 arası.</p>
+  <textarea id="csv" placeholder="Kadıköy Örnek Fen Lisesi;İstanbul;Kadıköy;Fen Lisesi;478,52;0,85;150;hayır;İngilizce;4,6"></textarea>
+  <div class="ib">
+    <button id="load">Veriyi yükle</button>
+    <label>Dosya seç<input id="file" type="file" accept=".csv,.txt" hidden></label>
+    <button id="reset">Örnek veriye dön</button>
+    <span id="imsg"></span>
+  </div>
+</details>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=2)=>Number(v).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MAX=10;
+
+const BOLGE={'Marmara':['İstanbul','Bursa','Kocaeli','Edirne','Tekirdağ','Balıkesir','Çanakkale','Sakarya','Yalova','Bilecik','Kırklareli'],'Ege':['İzmir','Manisa','Aydın','Denizli','Muğla','Uşak','Afyonkarahisar','Kütahya'],'Akdeniz':['Antalya','Adana','Mersin','Hatay','Isparta','Burdur','Kahramanmaraş','Osmaniye'],'İç Anadolu':['Ankara','Konya','Kayseri','Eskişehir','Sivas','Kırıkkale','Aksaray','Karaman','Kırşehir','Niğde','Nevşehir','Yozgat','Çankırı'],'Karadeniz':['Samsun','Trabzon','Ordu','Rize','Giresun','Zonguldak','Kastamonu','Sinop','Amasya','Tokat','Çorum','Artvin','Bolu','Düzce','Karabük','Bartın','Gümüşhane','Bayburt'],'Doğu Anadolu':['Erzurum','Malatya','Elazığ','Van','Erzincan','Kars','Ağrı','Muş','Bitlis','Bingöl','Tunceli','Ardahan','Iğdır','Hakkari'],'Güneydoğu Anadolu':['Gaziantep','Şanlıurfa','Diyarbakır','Mardin','Batman','Adıyaman','Siirt','Şırnak','Kilis']};
+const bolgeOf=il=>Object.keys(BOLGE).find(b=>BOLGE[b].includes(il))||'Diğer';
+/* ilçe merkezleri (yaklaşık) */
+const ILCE={'İstanbul':{'Kadıköy':[40.990,29.029],'Beşiktaş':[41.043,29.007],'Üsküdar':[41.023,29.015],'Bakırköy':[40.980,28.872],'Fatih':[41.019,28.940],'Kartal':[40.889,29.188],'Pendik':[40.877,29.233],'Esenyurt':[41.034,28.680]},
+'Ankara':{'Çankaya':[39.900,32.860],'Keçiören':[39.980,32.865],'Yenimahalle':[39.967,32.810],'Etimesgut':[39.946,32.668],'Mamak':[39.925,32.915]},
+'İzmir':{'Konak':[38.418,27.128],'Bornova':[38.466,27.218],'Karşıyaka':[38.459,27.110],'Buca':[38.388,27.175]},
+'Bursa':{'Nilüfer':[40.215,28.985],'Osmangazi':[40.195,29.060],'Yıldırım':[40.190,29.090]},
+'Antalya':{'Muratpaşa':[36.885,30.705],'Konyaaltı':[36.878,30.640],'Kepez':[36.930,30.715]},
+'Trabzon':{'Ortahisar':[41.003,39.717],'Akçaabat':[41.021,39.571]},
+'Gaziantep':{'Şahinbey':[37.050,37.370],'Şehitkamil':[37.085,37.360]},
+'Erzurum':{'Yakutiye':[39.908,41.270],'Palandöken':[39.880,41.290]}};
+const hav=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+let home=null;try{home=JSON.parse(localStorage.getItem('lgs_home')||'null')}catch(e){}
+const distOf=o=>home&&o.lat!=null&&!isNaN(o.lat)?hav(home.c,[o.lat,o.lng])*1.3:null;
+const kmTxt=d=>d<1?`${Math.round(d*1000)} m`:`${nf(d,d<10?1:0)} km`;
+
+function sample(){
+  let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  const yer={'İstanbul':['Kadıköy','Beşiktaş','Üsküdar','Bakırköy','Fatih','Kartal','Pendik','Esenyurt'],'Ankara':['Çankaya','Keçiören','Yenimahalle','Etimesgut','Mamak'],'İzmir':['Konak','Bornova','Karşıyaka','Buca'],'Bursa':['Nilüfer','Osmangazi','Yıldırım'],'Antalya':['Muratpaşa','Konyaaltı','Kepez'],'Trabzon':['Ortahisar','Akçaabat'],'Gaziantep':['Şahinbey','Şehitkamil'],'Erzurum':['Yakutiye','Palandöken']};
+  const tur=[['Fen Lisesi',.05,3,150],['Sosyal Bilimler Lisesi',1.5,8,120],['Anadolu Lisesi',3,35,210],['Anadolu İmam Hatip Lisesi',6,45,180],['Mesleki ve Teknik Anadolu Lisesi',12,70,240]];
+  const ek=['Atatürk','Cumhuriyet','Kemal Atay','Gazi','Hacı Ömer','Yıldız','Doğa','Bilim','Kültür','Mehmet Akif'];
+  const out=[];
+  for(const il in yer)for(const ilce of yer[il])for(const [t,lo,hi,kap] of tur){
+    const n=t==='Anadolu Lisesi'?2:(t==='Fen Lisesi'&&r()<.5?0:1);
+    for(let i=0;i<n;i++){
+      const y=+(lo+(hi-lo)*r()**1.6).toFixed(2);
+      const p=+(500-y*3.1-Math.pow(y,1.25)*.4+r()*1.5).toFixed(4);
+      out.push({okul:`${ilce} ${ek[Math.floor(r()*ek.length)]} ${t}`,il,ilce,tur:t,puan:Math.min(p,500),yuzdelik:y,kontenjan:Math.round(kap*(.6+r()*.6)/30)*30,pansiyon:t!=='Anadolu Lisesi'&&r()<.45,dil:r()<.8?'İngilizce':'Almanca',yildiz:+Math.min(5,2.6+r()*2.2+(y<5?.4:0)).toFixed(1),lat:+(ILCE[il][ilce][0]+(r()-.5)*.04).toFixed(5),lng:+(ILCE[il][ilce][1]+(r()-.5)*.05).toFixed(5)});
+    }
+  }
+  return out;
+}
+
+let data=[{okul:'Hasan Polatkan Anadolu Lisesi',il:'İstanbul',ilce:'Bakırköy',tur:'Anadolu Lisesi',puan:446.8443,yuzdelik:3.38,kontenjan:90,pansiyon:false,dil:'İngilizce',lat:40.9895044,lng:28.8414217,real:true}];
+const avgOf=o=>{let l=[];try{l=JSON.parse(localStorage.getItem('lgs_c_'+o.okul+'|'+o.ilce+'|'+o.il)||'[]')}catch(e){}return l.length?l.reduce((s,c)=>s+c.y,0)/l.length:0};
+data.forEach(o=>{o.bolge=bolgeOf(o.il);o.yildiz=avgOf(o)});
+let pref=store.get('lgs_pref2',[]);
+let chip='Tümü',shown=30,desc=true;
+
+const key=o=>o.okul+'|'+o.ilce+'|'+o.il;
+function status(o){
+  const v=$('#yd').value;if(v==='')return[-1,''];const y=+v;
+  if(y<=o.yuzdelik*.75)return[0,'Güvenli'];
+  if(y<=o.yuzdelik)return[1,'Uygun'];
+  if(y<=o.yuzdelik*1.2)return[2,'Riskli'];
+  return[3,'Zor'];
+}
+const stars=v=>{const f=Math.round(v);return '★'.repeat(f)+'☆'.repeat(5-f)};
+const ystr=v=>v?nf(v,1):'henüz yok';
+const uniq=a=>[...new Set(a)].sort((x,y)=>x.localeCompare(y,'tr'));
+function fillSel(el,vals,all){const cur=el.value;el.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');el.value=vals.includes(cur)?cur:''}
+function opts(){
+  const b=$('#bol').value;
+  fillSel($('#bol'),uniq(data.map(o=>o.bolge)),'Tüm bölgeler');
+  const d1=data.filter(o=>!$('#bol').value||o.bolge===$('#bol').value);
+  fillSel($('#il'),uniq(d1.map(o=>o.il)),'Tüm iller');
+  const d2=d1.filter(o=>!$('#il').value||o.il===$('#il').value);
+  fillSel($('#ilce'),uniq(d2.map(o=>o.ilce)),'Tüm ilçeler');
+  fillSel($('#tur'),uniq(data.map(o=>o.tur)),'Tüm okul türleri');
+}
+const chipsL=['Tümü','Güvenli','Uygun','Riskli','Pansiyonlu','4+ yıldız'];
+function drawChips(){$('#chips').innerHTML=chipsL.map(c=>`<button class="chip" aria-pressed="${c===chip}" data-c="${c}">${c}</button>`).join('')+`<button class="chip clr" id="fclr">Filtreleri sıfırla</button>`}
+function basLabel(){const v=+$('#bas').value;$('#basv').textContent=v>=100?'Tümü':`%${nf(v)} ve daha iyi`}
+
+function filtered(){
+  const q=$('#q').value.trim().toLocaleLowerCase('tr'),bo=$('#bol').value,il=$('#il').value,ilce=$('#ilce').value,t=$('#tur').value,bas=+$('#bas').value;
+  let a=data.filter(o=>(!bo||o.bolge===bo)&&(!il||o.il===il)&&(!ilce||o.ilce===ilce)&&(!t||o.tur===t)&&(bas>=100||o.yuzdelik<=bas)&&(!q||o.okul.toLocaleLowerCase('tr').includes(q)));
+  if(chip==='Pansiyonlu')a=a.filter(o=>o.pansiyon);
+  else if(chip==='4+ yıldız')a=a.filter(o=>o.yildiz>=4);
+  else if(chip!=='Tümü')a=a.filter(o=>status(o)[1]===chip);
+  const sv=$('#srt').value,y=+$('#yd').value,m=desc?-1:1;
+  if(sv==='okul'||sv==='tur')a.sort((x,z)=>m*-1*x[sv].localeCompare(z[sv],'tr'));
+  else if(sv==='mesafe')a.sort((x,z)=>{const dx=distOf(x),dz=distOf(z);return dx==null?1:dz==null?-1:m*(dx-dz)});
+  else if(sv==='uygun')a.sort((x,z)=>{const f=o=>o.yuzdelik>=y?o.yuzdelik-y:1e3+y-o.yuzdelik;return f(x)-f(z)});
+  else a.sort((x,z)=>m*(x[sv]-z[sv]));
+  return a;
+}
+function dirLabel(){
+  const sv=$('#srt').value,txt=sv==='okul'||sv==='tur';
+  $('#dir').textContent=sv==='uygun'?'•':desc?'−':'+';
+  $('#dir').title=sv==='uygun'?'':txt?(desc?'A → Z':'Z → A'):(desc?'Büyükten küçüğe':'Küçükten büyüğe');
+}
+function render(){
+  const a=filtered();
+  $('#cnt').textContent=data.filter(o=>{const c=status(o)[0];return c===0||c===1}).length;
+  $('#meta').textContent=`${a.length} okul listeleniyor`;
+  const keys=pref.map(key),full=pref.length>=MAX;
+  $('#list').innerHTML=a.length?a.slice(0,shown).map((o,i)=>{
+    const [c,l]=status(o),on=keys.includes(key(o)),idx=data.indexOf(o);
+    return `<tr class="${on?'on':''}"><td class="no">${i+1})</td>
+    <td class="nm"><a href="#okul-${idx}">${esc(o.okul)}</a><small>${esc(o.ilce)}, ${esc(o.il)}${o.pansiyon?' · Pansiyonlu':''}${distOf(o)!=null?` · <span class="km">${kmTxt(distOf(o))}</span>`:''}${c>=0?` <span class="tag t${c}">${l}</span>`:''}</small></td>
+    <td class="n" data-l="LGS puanı">${nf(o.puan,4)}</td>
+    <td class="n" data-l="Başarı yüzdesi">%${nf(o.yuzdelik)}</td>
+    <td class="tp" data-l="Okul türü">${esc(o.tur)}</td>
+    <td class="ys" data-l="Yıldız"><span class="st">${stars(o.yildiz)}<span>${ystr(o.yildiz)}</span></span></td>
+    <td class="mk"><input type="checkbox" data-i="${idx}" aria-label="${esc(o.okul)} işaretle" ${on?'checked':''} ${full&&!on?'disabled':''}></td></tr>`}).join('')
+    :`<tr><td colspan="7" class="empty">Bu filtrelerle okul bulunamadı. Filtreleri gevşetmeyi dene.</td></tr>`;
+  $('#more').hidden=a.length<=shown;
+  renderPref();
+  store.set('lgs_in',{p:$('#puan').value,y:$('#yd').value});
+}
+function renderPref(){
+  $('#pc').textContent=`${pref.length} / ${MAX} okul`;
+  $('#pl').innerHTML=pref.length?pref.map((o,i)=>{const [c,l]=status(o);return `<li><span class="n">${i+1}</span><div><b>${esc(o.okul)}</b><small>%${nf(o.yuzdelik)}${o.yildiz?' · '+nf(o.yildiz,1)+'★':''}${c>=0?' · '+l:''}</small></div>
+    <div class="ic"><button data-u="${i}" aria-label="Yukarı">↑</button><button data-d="${i}" aria-label="Aşağı">↓</button><button data-x="${i}" aria-label="Çıkar">✕</button></div></li>`}).join('')
+    :`<li style="display:block;color:var(--mut)">Henüz okul işaretlemedin. Tablodaki yuvarlaklara dokunarak en fazla 10 okul seç.</li>`;
+  const st=pref.map(o=>status(o)[0]);
+  $('#ptip').textContent=pref.length&&!st.some(c=>c===0||c===1)?'Uyarı: İşaretlediğin okullar arasında güvenli ya da uygun okul yok. Açıkta kalmamak için en az bir güvenli okul ekle.'
+    :pref.length>=MAX?'Liste doldu. Yeni okul eklemek için birini çıkar.':'Listeyi güvenli ve riskli okullarla dengeli kur, en çok istediğin okulu en üste koy.';
+  store.set('lgs_pref2',pref);
+}
+
+function parseCSV(t){
+  const num=v=>parseFloat(String(v??'').replace(',','.'));
+  const out=[];
+  for(const l of t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
+    const c=l.split(l.includes(';')?';':',').map(x=>x.trim());
+    if(c.length<6||isNaN(num(c[5])))continue;
+    out.push({okul:c[0],il:c[1],ilce:c[2],tur:c[3],puan:num(c[4])||0,yuzdelik:num(c[5]),kontenjan:parseInt(c[6])||0,pansiyon:/^(e|evet|var|1|yes)/i.test(c[7]||''),dil:c[8]||'',yildiz:Math.max(0,Math.min(5,num(c[9])||0)),bolge:bolgeOf(c[1]),lat:c[10]?num(c[10]):ILCE[c[1]]?.[c[2]]?.[0],lng:c[11]?num(c[11]):ILCE[c[1]]?.[c[2]]?.[1]});
+  }
+  return out;
+}
+function loadText(t){
+  const d=parseCSV(t);
+  if(!d.length){$('#imsg').textContent='Okunabilir satır bulunamadı. Sütun sırasını kontrol et.';return}
+  data=d;store.set('lgs_data2',data);pref=[];shown=30;opts();render();
+  $('#imsg').textContent=`${d.length} okul yüklendi.`;
+}
+
+const inp=store.get('lgs_in',null);if(inp){$('#puan').value=inp.p;$('#yd').value=inp.y}
+opts();drawChips();basLabel();dirLabel();render();
+const re=()=>{shown=30;render()};
+['#q','#puan','#yd'].forEach(s=>$(s).addEventListener('input',re));
+$('#bas').addEventListener('input',()=>{basLabel();re()});
+$('#bol').addEventListener('change',()=>{$('#il').value='';$('#ilce').value='';opts();re()});
+$('#il').addEventListener('change',()=>{$('#ilce').value='';opts();re()});
+['#ilce','#tur'].forEach(s=>$(s).addEventListener('change',re));
+$('#srt').addEventListener('change',()=>{const v=$('#srt').value;desc=!(v==='okul'||v==='yuzdelik'||v==='mesafe');dirLabel();re();if(v==='mesafe'&&!home)$('#meta').textContent+=' · Yakınlık için bir okulun sayfasından konumunu belirle'});
+
+/* ---- Ekran 3: okul detayı ---- */
+let cur=null,rateV=0;
+const cKey=o=>'lgs_c_'+key(o);
+function fillHome(){
+  const ils=Object.keys(ILCE);
+  $('#hIl').innerHTML='<option value="">Evinin ili</option>'+ils.map(v=>`<option>${esc(v)}</option>`).join('');
+  if(home&&home.il)$('#hIl').value=home.il;
+  const il=$('#hIl').value;
+  $('#hIlce').innerHTML='<option value="">İlçe</option>'+(il?Object.keys(ILCE[il]).map(v=>`<option>${esc(v)}</option>`).join(''):'');
+  if(home&&home.ilce&&home.il===il)$('#hIlce').value=home.ilce;
+}
+function setHome(h){home=h;try{localStorage.setItem('lgs_home',JSON.stringify(h))}catch(e){}if(cur)drawDetail();render()}
+function drawDist(){
+  const o=cur,d=distOf(o);
+  if(o.lat==null||isNaN(o.lat)){$('#dDist').innerHTML='<p style="color:var(--mut)">Bu okulun konum bilgisi yok.</p>';return}
+  if(d==null){$('#dDist').innerHTML='<p>Okulun evine ne kadar uzak olduğunu görmek için konumunu belirle.</p>';return}
+  const kus=hav(home.c,[o.lat,o.lng]),car=Math.max(3,Math.round(d/28*60)),walk=Math.round(d/4.5*60);
+  const maps=`https://www.google.com/maps/dir/?api=1&origin=${home.c[0]},${home.c[1]}&destination=${o.lat},${o.lng}`;
+  $('#dDist').innerHTML=`<div class="dist">${kmTxt(d)} <small>tahmini yol</small></div>
+   <div class="route"><i style="background:var(--g)"></i><span>${esc(home.ad)}</span><hr><span>Okul</span><i style="background:var(--coral)"></i></div>
+   <div class="drow"><span>Kuş uçuşu <b>${kmTxt(kus)}</b></span><span>Arabayla <b>~${car} dk</b></span>${walk<=90?`<span>Yürüyerek <b>~${walk} dk</b></span>`:''}</div>
+   <a class="btn gh" href="${maps}" target="_blank" rel="noopener">Haritada yol tarifi aç</a>`;
+}
+function drawComments(){
+  let list=[];try{list=JSON.parse(localStorage.getItem(cKey(cur))||'[]')}catch(e){}
+  $('#cm').innerHTML=list.length?list.slice().reverse().map(c=>`<div><span class="st">${stars(c.y)}</span><p style="margin:4px 0 0">${esc(c.t)}</p><small style="color:var(--mut)">${esc(c.d)}</small></div>`).join('')
+    :'<p style="color:var(--mut);margin:0">Bu okul için henüz yorum yok. İlk yorumu sen yaz.</p>';
+  $('#rate').innerHTML=[1,2,3,4,5].map(i=>`<button data-r="${i}" class="${i<=rateV?'on':''}" aria-label="${i} yıldız">★</button>`).join('');
+}
+function drawDetail(){
+  const o=cur,[c,l]=status(o),y=+$('#yd').value;
+  $('#dName').textContent=o.okul;
+  $('#dLoc').textContent=`${o.ilce}, ${o.il} · ${o.bolge} · ${o.tur}`;
+  $('#dStar').innerHTML=`${stars(o.yildiz)}<span> ${o.yildiz?nf(o.yildiz,1)+' / 5':'Henüz değerlendirme yok'}</span>${c>=0?` <span class="tag t${c}" style="font-size:14px">${l}</span>`:''}`;
+  const kf=[['LGS taban puanı',nf(o.puan,4)],['Başarı yüzdesi','%'+nf(o.yuzdelik)],['Kontenjan',o.kontenjan||'–'],['Pansiyon',o.pansiyon?'Var':'Yok'],['Yabancı dil',o.dil||'–']];
+  $('#dKf').innerHTML=kf.map(([a,b])=>`<div><b>${esc(b)}</b><span>${a}</span></div>`).join('');
+  const msg=c<0?'Durumunu görmek için ana ekranda yüzdelik dilimini gir.':
+    ['Rahat yerleşebilirsin: yüzdelik dilimin okulun tabanının oldukça içinde.','Yerleşme şansın var: yüzdelik dilimin okulun tabanının içinde.','Riskli: yüzdelik dilimin tabana yakın ama biraz dışında. Listende yedek okul bulundur.','Zor: yüzdelik dilimin bu okulun tabanının epey dışında.'][c];
+  const mx=Math.max(o.yuzdelik,y||0)*1.4||1;
+  $('#dMe').innerHTML=`<p>${msg}</p>${c>=0?`<div class="cmp"><i style="left:${o.yuzdelik/mx*100}%;background:var(--coral)"></i><i style="left:${y/mx*100}%;background:var(--g)"></i></div>
+    <div class="cmpl"><span><b style="color:var(--gt)">■</b> Sen %${nf(y)}</span><span><b style="color:var(--coral)">■</b> Okul tabanı %${nf(o.yuzdelik)}</span></div>`:''}
+    <div class="lb"><button class="btn" id="dAdd"></button></div>`;
+  const on=pref.some(p=>key(p)===key(o));
+  $('#dAdd').textContent=on?'Listemden çıkar':pref.length>=MAX?'Liste dolu (10/10)':'Listeme ekle';
+  $('#dAdd').disabled=!on&&pref.length>=MAX;
+  fillHome();drawDist();drawComments();drawReal();
+}
+const HIST=[[2026,446.8443,3.38],[2025,446.9122,4.04],[2024,456.6003,3.50],[2023,465.4634,3.84]];
+const UNI=[[2024,[['İstanbul Medeniyet Üniversitesi – Tıp','başarı sırası 11.277'],['Trakya Üniversitesi – Tıp','başarı sırası 18.600']]],
+ [2023,[['İstanbul Üniversitesi – İstanbul Tıp',''],['Marmara Üniversitesi – Tıp (İngilizce)',''],['Trakya Üniversitesi – Tıp',''],['İstanbul Medipol Üniversitesi – Tıp (%50 indirimli)','2 öğrenci'],['İstanbul Üniversitesi – Diş Hekimliği','2 öğrenci'],['İTÜ – Bilgisayar Mühendisliği (İngilizce)',''],['Marmara Üniversitesi – Bilgisayar Mühendisliği (İngilizce)','']]],
+ [2022,[['İÜ-Cerrahpaşa – Cerrahpaşa Tıp',''],['Marmara Üniversitesi – Tıp (İngilizce)','2 öğrenci'],['Trakya Üniversitesi – Tıp',''],['ODTÜ – Fizik (İngilizce)',''],['Yıldız Teknik Üniversitesi – Matematik',''],['Kadir Has Üniversitesi – Bilgisayar Mühendisliği','']]]];
+function drawReal(){
+  const box=$('#hist').closest('.dg');box.querySelectorAll('.box').forEach(b=>{if(b.querySelector('#hist,#uni,#about'))b.hidden=!cur.real});
+  if(!cur.real)return;
+  const mx=Math.max(...HIST.map(r=>r[2]))*1.1;
+  $('#hist').innerHTML=HIST.map(([y,p,d])=>`<div class="hb"><span>${y}</span><div class="tr"><i style="width:${d/mx*100}%"></i></div><b>%${nf(d)}</b><small>Taban puan ${nf(p,4)} · 90 kontenjan</small></div>`).join('');
+  $('#uni').innerHTML='<div class="uy">'+UNI.map(([y,l])=>`<h3>${y} mezunları</h3><ul>${l.map(([a,b])=>`<li>${esc(a)}${b?`<span class="c">${esc(b)}</span>`:''}</li>`).join('')}</ul>`).join('')+'</div>'
+   +'<p style="margin-top:14px"><a href="https://hasanpolatkananadolulisesi.meb.k12.tr/icerikler/2023universiteyerlestirmesonuclari_14194494.html" target="_blank" rel="noopener">Okulun tam yerleştirme listesi →</a></p>';
+  $('#about').innerHTML=`<div class="ab">
+   <div><span>Adres</span>Ataköy 7-8-9-10. Kısım Mah., Hanımeli Çiçeği Sk. No: 4, Bakırköy / İstanbul</div>
+   <div><span>Konum</span><span style="color:inherit;font-variant-numeric:tabular-nums">40.98950° K, 28.84142° D</span></div>
+   <div><span>Telefon</span>(212) 559 57 00</div>
+   <div><span>Saatler</span>Pazartesi–Cuma 08.30–17.00</div>
+   <div><span>Öğrenim</span>4 yıl · Kız/Erkek (karma) · Pansiyon yok</div>
+   <div><span>Yabancı dil</span>İngilizce</div></div>
+   <div class="pills"><span>16 derslik</span><span>Konferans salonu</span><span>Biyoloji laboratuvarı</span><span>Fizik laboratuvarı</span><span>Müzik sınıfı</span><span>AP programı</span><span>eTwinning</span></div>
+   <div class="lb"><a class="btn" href="https://www.instagram.com/hasanpolatkanal" target="_blank" rel="noopener">Instagram</a><a class="btn gh" href="https://www.google.com/maps/search/?api=1&query=40.9895044,28.8414217&query_place_id=ChIJiSaND1yjyhQRxJvfj3gYVGM" target="_blank" rel="noopener">Google Haritalar'da aç</a><a class="btn gh" href="https://hasanpolatkananadolulisesi.meb.k12.tr" target="_blank" rel="noopener">Okul sitesi</a></div>`;
+}
+function route(){
+  const m=location.hash.match(/^#okul-(\d+)$/);
+  if(m&&data[+m[1]]){cur=data[+m[1]];rateV=0;document.body.classList.add('dv');drawDetail();window.scrollTo(0,0)}
+  else{cur=null;document.body.classList.remove('dv')}
+}
+window.addEventListener('hashchange',route);
+$('#back').addEventListener('click',()=>{location.hash='';});
+$('#detail').addEventListener('click',e=>{
+  if(e.target.id==='dAdd'){const k=key(cur);if(pref.some(p=>key(p)===k))pref=pref.filter(p=>key(p)!==k);else if(pref.length<MAX)pref.push(cur);render();drawDetail()}
+  const r=e.target.closest('[data-r]');if(r){rateV=+r.dataset.r;drawComments()}
+});
+$('#hIl').addEventListener('change',()=>{fillHome()});
+$('#hIlce').addEventListener('change',()=>{const il=$('#hIl').value,ic=$('#hIlce').value;if(il&&ic)setHome({c:ILCE[il][ic],ad:`Evin (${ic})`,il,ilce:ic})});
+$('#geo').addEventListener('click',()=>{
+  const fail=()=>{$('#lmsg').textContent='Konumuna ulaşılamadı (izin verilmedi ya da bu görünümde desteklenmiyor). Evinin il ve ilçesini seçebilirsin.'};
+  try{if(!navigator.geolocation)return fail();$('#lmsg').textContent='Konum alınıyor…';
+    navigator.geolocation.getCurrentPosition(p=>{setHome({c:[p.coords.latitude,p.coords.longitude],ad:'Konumun'});$('#lmsg').textContent='Konumun alındı.'},fail,{timeout:10000})}catch(e){fail()}
+});
+$('#csend').addEventListener('click',()=>{
+  const t=$('#ctext').value.trim();if(!t||!rateV){$('#ctext').placeholder='Yıldız seç ve yorumunu yaz';return}
+  let list=[];try{list=JSON.parse(localStorage.getItem(cKey(cur))||'[]')}catch(e){}
+  const d=new Date();list.push({t,y:rateV,d:d.toLocaleDateString('tr-TR')});
+  try{localStorage.setItem(cKey(cur),JSON.stringify(list))}catch(e){}
+  $('#ctext').value='';rateV=0;cur.yildiz=avgOf(cur);drawComments();drawDetail();render()});
+route();
+$('#dir').addEventListener('click',()=>{desc=!desc;dirLabel();re()});
+document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;
+  if(s==='tur'){$('#tur').focus();return}
+  if($('#srt').value===s)desc=!desc;else{$('#srt').value=s;desc=!(s==='okul'||s==='yuzdelik')}dirLabel();re()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='fclr'){['#bol','#il','#ilce','#tur','#q'].forEach(s=>$(s).value='');$('#bas').value=100;basLabel();chip='Tümü';opts()}else chip=b.dataset.c;
+  drawChips();re()});
+$('#more').addEventListener('click',()=>{shown+=30;render()});
+$('#list').addEventListener('change',e=>{const c=e.target;if(c.type!=='checkbox')return;const o=data[+c.dataset.i],k=key(o);
+  if(c.checked){if(pref.length<MAX)pref.push(o)}else pref=pref.filter(p=>key(p)!==k);render()});
+$('#pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x!==undefined)pref.splice(+d.x,1);
+  else if(d.u!==undefined&&+d.u>0)[pref[+d.u-1],pref[+d.u]]=[pref[+d.u],pref[+d.u-1]];
+  else if(d.d!==undefined&&+d.d<pref.length-1)[pref[+d.d+1],pref[+d.d]]=[pref[+d.d],pref[+d.d+1]];
+  render()});
+$('#clr').addEventListener('click',()=>{pref=[];render()});
+$('#cp').addEventListener('click',async()=>{
+  const t=`LGS puanım: ${$('#puan').value} · Yüzdelik: %${$('#yd').value}\n`+pref.map((o,i)=>`${i+1}. ${o.okul} (${o.ilce}/${o.il}) – LGS ${nf(o.puan,4)} – %${nf(o.yuzdelik)} – ${nf(o.yildiz,1)}★ – ${status(o)[1]}`).join('\n');
+  try{await navigator.clipboard.writeText(t);$('#cp').textContent='Kopyalandı ✓'}catch(e){$('#cp').textContent='Kopyalanamadı'}
+  setTimeout(()=>$('#cp').textContent='Listeyi kopyala',1800)});
+$('#load').addEventListener('click',()=>loadText($('#csv').value));
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>loadText(rd.result);rd.readAsText(f,'utf-8')});
+$('#reset').addEventListener('click',()=>{data=sample();data.forEach(o=>o.bolge=bolgeOf(o.il));try{localStorage.removeItem('lgs_data2')}catch(e){}pref=[];opts();render();$('#imsg').textContent='Örnek veriye dönüldü.'});
+}
+</script>
+</body>
+</html>
