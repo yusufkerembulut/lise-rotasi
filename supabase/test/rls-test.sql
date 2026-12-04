@@ -1,0 +1,57 @@
+-- Güvenlik kuralları testi. Her kontrol başarısızsa hata fırlatır.
+\set ON_ERROR_STOP on
+insert into auth.users values
+ ('11111111-1111-1111-1111-111111111111','ali@ornek.test'),
+ ('22222222-2222-2222-2222-222222222222','ayse@ornek.test');
+
+create or replace function pg_temp.bekle(kosul boolean, mesaj text) returns void language plpgsql as
+$$ begin if not kosul then raise exception 'BAŞARISIZ: %', mesaj; end if; raise notice 'tamam: %', mesaj; end $$;
+
+-- Ziyaretçi (anon)
+set role anon;
+select pg_temp.bekle((select count(*) from public.okul_ozet) = 9, 'ziyaretçi 9 örnek okulu görür');
+select pg_temp.bekle((select taban_yuzdelik from public.okul_ozet where kurum_kodu='ORNEK-001') = 3.38, 'özet son yılı (2026) gösterir');
+select pg_temp.bekle((select yil from public.okul_ozet where kurum_kodu='ORNEK-009') is null, 'sonucu olmayan okul da listede');
+do $$ begin insert into public.yorumlar (okul_id, yildiz, metin) values (1,5,'giriş yapmadan yorum'); raise exception 'BAŞARISIZ: ziyaretçi yorum yazabildi';
+exception when insufficient_privilege then raise notice 'tamam: ziyaretçi yorum yazamaz'; end $$;
+do $$ begin update public.okullar set ad='x' where id=1; raise exception 'BAŞARISIZ: ziyaretçi okul değiştirdi';
+exception when insufficient_privilege then raise notice 'tamam: ziyaretçi okul verisini değiştiremez'; end $$;
+reset role;
+
+-- Ali giriş yaptı
+set role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111',false);
+insert into public.profiller (id, gorunen_ad) values (auth.uid(), 'Ali');
+insert into public.yorumlar (okul_id, yildiz, metin, iliski) select id, 4, 'Öğretmenler çok ilgili, laboratuvarlar iyi.', 'ogrenci' from public.okullar where kurum_kodu='ORNEK-001';
+do $$ begin insert into public.yorumlar (okul_id, yildiz, metin) select id, 1, 'aynı okula ikinci yorum' from public.okullar where kurum_kodu='ORNEK-001'; raise exception 'BAŞARISIZ: aynı okula iki yorum';
+exception when unique_violation then raise notice 'tamam: aynı okula ikinci yorum reddedilir'; end $$;
+do $$ begin insert into public.yorumlar (okul_id, yildiz, metin) select id, 6, 'altı yıldız olmaz ki' from public.okullar where kurum_kodu='ORNEK-002'; raise exception 'BAŞARISIZ: 6 yıldız kabul edildi';
+exception when check_violation then raise notice 'tamam: yıldız 1-5 dışında reddedilir'; end $$;
+do $$ begin insert into public.yorumlar (okul_id, user_id, yildiz, metin) select id, '22222222-2222-2222-2222-222222222222', 1, 'başkası adına yorum' from public.okullar where kurum_kodu='ORNEK-002'; raise exception 'BAŞARISIZ: başkası adına yorum';
+exception when insufficient_privilege then raise notice 'tamam: başkası adına yorum yazılamaz'; end $$;
+do $$ begin update public.yorumlar set gizli = false; raise exception 'BAŞARISIZ: kullanıcı gizli alanını değiştirdi';
+exception when insufficient_privilege then raise notice 'tamam: kullanıcı moderasyon alanına dokunamaz'; end $$;
+update public.yorumlar set yildiz = 5 where user_id = auth.uid();
+select pg_temp.bekle((select yildiz from public.okul_ozet where kurum_kodu='ORNEK-001') = 5, 'kendi yorumunu düzenler, ortalama güncellenir');
+reset role;
+
+-- Ayşe giriş yaptı
+set role authenticated; select set_config('request.jwt.claim.sub','22222222-2222-2222-2222-222222222222',false);
+insert into public.yorumlar (okul_id, yildiz, metin) select id, 3, 'Fena değil ama kalabalık sınıflar.' from public.okullar where kurum_kodu='ORNEK-001';
+select pg_temp.bekle((select yildiz from public.okul_ozet where kurum_kodu='ORNEK-001') = 4, 'ortalama iki yorumdan hesaplanır (5+3)/2');
+update public.yorumlar set metin = 'Ali''nin yorumunu değiştirmeye çalışıyorum' where user_id = '11111111-1111-1111-1111-111111111111';
+delete from public.yorumlar where user_id = '11111111-1111-1111-1111-111111111111';
+select pg_temp.bekle((select count(*) from public.yorumlar where user_id='11111111-1111-1111-1111-111111111111' and metin like 'Öğretmenler%') = 1, 'başkasının yorumu değiştirilemez ve silinemez');
+insert into public.yorum_bildirimleri (yorum_id, neden) select id, 'deneme' from public.yorumlar where user_id='11111111-1111-1111-1111-111111111111';
+do $$ begin insert into public.yorum_bildirimleri (yorum_id) select id from public.yorumlar where user_id = auth.uid(); raise exception 'BAŞARISIZ: kendi yorumunu bildirdi';
+exception when insufficient_privilege then raise notice 'tamam: kendi yorumunu bildiremez'; end $$;
+reset role;
+
+-- Moderatör (service_role) Ali'nin yorumunu gizler
+update public.yorumlar set gizli = true where user_id='11111111-1111-1111-1111-111111111111';
+set role anon;
+select pg_temp.bekle((select yorum_sayisi from public.okul_ozet where kurum_kodu='ORNEK-001') = 1, 'gizlenen yorum ziyaretçiye görünmez ve ortalamaya girmez');
+reset role;
+set role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111',false);
+select pg_temp.bekle((select count(*) from public.yorumlar where user_id = auth.uid()) = 1, 'sahibi gizlenen yorumunu görebilir');
+reset role;
+\echo TÜM TESTLER GEÇTİ

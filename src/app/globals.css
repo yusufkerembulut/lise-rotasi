@@ -1,0 +1,29 @@
+/* Prototipten (prototip/index.html) taşınan temel tasarım.
+   Koyu yeşil zemin, beyaz, kireç-beyaz, mercan vurgu; Inter Tight + Inter. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#10201c,#e8efec);--mut:light-dark(#5a6b66,#9fb1ab);
+  --line:light-dark(#dfe7e4,#24332f);--card:light-dark(#f6f9f8,#15201d);
+  --g:#00463c;--gt:light-dark(#00463c,#e6f5c8);--lime:#e6f5c8;--coral:#ff6f59;
+  --ok:#1f8a5b;--warn:#d98a00;--star:#f2a900;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--g);color:#fff}
+.top h1{font-size:clamp(30px,5vw,48px)}
+.top p{margin:8px 0 0;color:var(--lime);max-width:60ch}
+
+.uyari{border:2px dashed var(--coral);border-radius:14px;padding:16px 18px;max-width:70ch}
+.uyari code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:14px}
+.kontrol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.kontrol li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:var(--card)}
+.kontrol small{color:var(--mut)}
+.etiket{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--warn);color:#fff;margin-left:6px}
