@@ -6,7 +6,7 @@ import KonumSecici from "./KonumSecici";
 import { useKonum } from "@/lib/konum";
 import { DEPO, depoOku, depoYaz } from "@/lib/depo";
 import {
-  EN_FAZLA_TERCIH, SIRALAMALAR, durum, kmYazi, kucukHarf, sayi, sirala, tahminiYol,
+  EN_FAZLA_TERCIH, SIRALAMALAR, durum, kmYazi, programYazi, kucukHarf, sayi, sirala, tahminiYol,
   turkceSirala, varsayilanAzalan, yildizlar, type SiralamaTuru,
 } from "@/lib/tercih";
 import type { IlceMerkezi, OkulOzet } from "@/lib/tipler";
@@ -119,7 +119,7 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
         (!f.ilce || o.ilce === f.ilce) &&
         (!f.tur || o.tur === f.tur) &&
         (f.bas >= 100 || (o.taban_yuzdelik != null && o.taban_yuzdelik <= f.bas)) &&
-        (!q || kucukHarf(o.ad).includes(q)),
+        (!q || kucukHarf(o.ad).includes(q) || kucukHarf(o.alan ?? "").includes(q)),
     );
     if (f.etiket === "Pansiyonlu") a = a.filter((o) => o.pansiyon);
     else if (f.etiket === "4+ yıldız") a = a.filter((o) => o.yorum_sayisi > 0 && o.yildiz >= 4);
@@ -159,7 +159,7 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
       tercihler
         .map((o, i) => {
           const d = durum(o, yd).ad;
-          return `${i + 1}. ${o.ad} (${o.ilce}/${o.il})` +
+          return `${i + 1}. ${o.ad}${programYazi(o) ? ` [${programYazi(o)}]` : ""} (${o.ilce}/${o.il})` +
             (o.taban_puan != null ? ` – LGS ${sayi(o.taban_puan, 4)}` : "") +
             (o.taban_yuzdelik != null ? ` – %${sayi(o.taban_yuzdelik)}` : "") +
             (o.yorum_sayisi ? ` – ${sayi(o.yildiz, 1)}★` : "") +
@@ -209,7 +209,7 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
             </div>
           </div>
           <div className="note">
-            Puan ve yüzdelikler MEB yerleştirme sonuçlarından{sonYil ? ` (${sonYil})` : ""}. Yıldızlar bu sitedeki kullanıcı yorumlarından hesaplanır.
+            Puan ve yüzdelikler MEB yerleştirme sonuçlarından{sonYil ? ` (${sonYil})` : ""}, <a href="https://www.basarisiralamalari.com/lise-taban-puanlari-ve-yuzdelik-dilimleri-lgs-meb/" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>basarisiralamalari.com</a> derlemesi aracılığıyla. Yıldızlar bu sitedeki kullanıcı yorumlarından hesaplanır.
             {ornekVar && <> <strong>Şu an örnek veri gösteriliyor.</strong></>}
           </div>
         </div>
@@ -324,6 +324,7 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
                         <td className="no">{i + 1})</td>
                         <td className="nm">
                           <Link href={`/okul/${encodeURIComponent(o.kurum_kodu)}`}>{o.ad}</Link>
+                          {programYazi(o) && <small className="prg">{programYazi(o)}</small>}
                           <small>
                             {o.ilce}, {o.il}
                             {o.pansiyon && " · Pansiyonlu"}
@@ -372,6 +373,7 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
                       <span className="n">{i + 1}</span>
                       <div>
                         <b>{o.ad}</b>
+                        {programYazi(o) && <small>{programYazi(o)}</small>}
                         <small>
                           {o.taban_yuzdelik != null ? `%${sayi(o.taban_yuzdelik)}` : "sonuç yok"}
                           {o.yorum_sayisi ? ` · ${sayi(o.yildiz, 1)}★` : ""}

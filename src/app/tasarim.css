@@ -145,3 +145,6 @@ a.back{display:inline-flex;align-items:center;text-decoration:none}
 .sayi{font-variant-numeric:tabular-nums}
 .ornek-not{margin:16px 0 0;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--lime);font-size:14px}
 .box a:not(.btn){color:inherit;text-underline-offset:3px}
+.nm small.prg{display:block;color:var(--ink);opacity:.8}
+.prg-ust{margin-top:8px;font-weight:600;color:#fff}
+.kaynak-not{margin:14px 0 0;font-size:13px;color:#cfe3dc}

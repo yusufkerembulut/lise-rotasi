@@ -5,7 +5,7 @@ import type { IlceMerkezi, OkulDetay, OkulOzet, Yorum } from "./tipler";
 export type VeriSonucu<T> = { durum: "tamam"; veri: T } | { durum: "ayar-yok" } | { durum: "hata"; mesaj: string };
 
 const OKUL_ALANLARI =
-  "id, kurum_kodu, ad, tur, pansiyon, yabanci_dil, lat, lng, ornek, il_plaka, il, bolge, ilce_id, ilce, yil, taban_puan, taban_yuzdelik, kontenjan, yildiz, yorum_sayisi";
+  "id, kurum_kodu, ad, tur, pansiyon, yabanci_dil, lat, lng, ornek, il_plaka, il, bolge, ilce_id, ilce, yil, taban_puan, taban_yuzdelik, kontenjan, yildiz, yorum_sayisi, alan, program, ogrenim_suresi";
 
 /** Tüm okulların özeti. Supabase tek istekte en fazla 1000 satır verir; sayfa sayfa çekilir. */
 export async function tumOkullar(): Promise<VeriSonucu<OkulOzet[]>> {
@@ -57,8 +57,8 @@ export async function okulDetay(kurumKodu: string): Promise<VeriSonucu<OkulDetay
   const id = ozet.data.id;
   const [ek, sonuclar, uni, yorumlar] = await Promise.all([
     db.from("okullar")
-      .select("ogrenim_suresi, cinsiyet, adres, telefon, web, instagram, ozellikler, google_place_id")
-      .eq("id", id).single<Pick<OkulDetay, "ogrenim_suresi" | "cinsiyet" | "adres" | "telefon" | "web" | "instagram" | "ozellikler" | "google_place_id">>(),
+      .select("cinsiyet, adres, telefon, web, instagram, ozellikler, google_place_id")
+      .eq("id", id).single<Pick<OkulDetay, "cinsiyet" | "adres" | "telefon" | "web" | "instagram" | "ozellikler" | "google_place_id">>(),
     db.from("lgs_sonuclari").select("yil, taban_puan, taban_yuzdelik, kontenjan")
       .eq("okul_id", id).order("yil", { ascending: false }),
     db.from("universite_yerlestirmeleri")

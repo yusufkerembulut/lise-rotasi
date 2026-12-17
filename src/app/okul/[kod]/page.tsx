@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import Durumum from "@/components/okul/Durumum";
 import Uzaklik from "@/components/okul/Uzaklik";
-import { sayi, yildizlar } from "@/lib/tercih";
+import { programYazi, sayi, yildizlar } from "@/lib/tercih";
 import type { OkulDetay, UniversiteYerlesmesi } from "@/lib/tipler";
 import { ilceMerkezleri, okulDetay } from "@/lib/veri";
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Parametre): Promise<Metadata>
   if (s.durum !== "tamam" || !s.veri) return { title: "Okul bulunamadı" };
   const o = s.veri;
   return {
-    title: `${o.ad} (${o.ilce}, ${o.il})`,
+    title: `${o.ad}${o.alan ? ` – ${o.alan}` : ""} (${o.ilce}, ${o.il})`,
     description:
       `${o.ad}: ${o.tur}, ${o.ilce}/${o.il}.` +
       (o.taban_puan != null ? ` ${o.yil} LGS taban puanı ${sayi(o.taban_puan, 4)}, yüzdelik %${sayi(o.taban_yuzdelik ?? 0)}.` : "") +
@@ -52,6 +52,7 @@ export default async function OkulSayfasi({ params }: Parametre) {
         <div className="wrap">
           <Link className="back" href="/">← Listeye dön</Link>
           <h1>{o.ad}</h1>
+          {programYazi(o) && <div className="prg-ust">{programYazi(o)}</div>}
           <div className="loc">{o.ilce}, {o.il} · {o.bolge} · {o.tur}</div>
           <span className="st">
             {yildizlar(o.yorum_sayisi ? o.yildiz : 0)}
@@ -67,6 +68,11 @@ export default async function OkulSayfasi({ params }: Parametre) {
           {o.ornek && (
             <p className="ornek-not">
               Bu okulun bilgileri örnek veridir; gerçek MEB verisi yüklenince güncellenecek.
+            </p>
+          )}
+          {!o.ornek && o.yil && (
+            <p className="kaynak-not">
+              Puan ve yüzdelikler MEB yerleştirme sonuçlarından, basarisiralamalari.com derlemesi aracılığıyla.
             </p>
           )}
         </div>

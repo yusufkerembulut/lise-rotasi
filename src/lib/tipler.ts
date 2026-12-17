@@ -20,6 +20,9 @@ export type OkulOzet = {
   kontenjan: number | null;
   yildiz: number;
   yorum_sayisi: number;
+  alan: string | null;
+  program: string | null;
+  ogrenim_suresi: number | null;
 };
 
 export type IlceMerkezi = { id: number; il: string; ilce: string; lat: number; lng: number };
@@ -37,7 +40,7 @@ export type Yorum = {
 };
 
 export type OkulDetay = OkulOzet & {
-  ogrenim_suresi: number | null; cinsiyet: string | null; adres: string | null;
+  cinsiyet: string | null; adres: string | null;
   telefon: string | null; web: string | null; instagram: string | null;
   ozellikler: string[]; google_place_id: string | null;
   sonuclar: LgsSonucu[]; universite: UniversiteYerlesmesi[]; yorumlar: Yorum[];

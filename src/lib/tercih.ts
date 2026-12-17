@@ -37,6 +37,19 @@ export const sayi = (v: number, basamak = 2) =>
 export const kmYazi = (km: number) =>
   km < 1 ? `${Math.round(km * 1000)} m` : `${sayi(km, km < 10 ? 1 : 0)} km`;
 
+/**
+ * Aynı okulun programlarını ayırt eden kısa açıklama:
+ * "Fen ve Sosyal Bilimler Programı · Hazırlık sınıflı · Arapça"
+ */
+export function programYazi(o: Pick<OkulOzet, "tur" | "alan" | "program" | "ogrenim_suresi" | "yabanci_dil">): string {
+  const p: string[] = [];
+  if (o.alan) p.push(o.alan);
+  if (o.program && o.program !== o.tur && !o.program.startsWith("Hazırlık Sınıfı")) p.push(o.program);
+  if (o.ogrenim_suresi === 5) p.push("Hazırlık sınıflı");
+  if (o.yabanci_dil) p.push(o.yabanci_dil);
+  return p.join(" · ");
+}
+
 export const yildizlar = (v: number) => {
   const d = Math.round(v);
   return "★".repeat(d) + "☆".repeat(5 - d);
