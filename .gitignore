@@ -8,3 +8,6 @@ next-env.d.ts
 .env.*.local
 .DS_Store
 /rapor/
+
+# veri_cek.py indirme önbelleği (üçüncü taraf sayfalar)
+veri/.onbellek/
