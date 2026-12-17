@@ -315,6 +315,15 @@ left join lateral (
   where r.okul_id = o.id and not r.gizli
 ) y on true;
 
+-- ===== supabase/migrations/20261217010000_betik_yetkileri.sql =====
+-- Yeni Supabase projeleri tablolara varsayılan erişim vermiyor.
+-- İçe aktarma ve konum betikleri (secret key = service_role) tüm tablolara yazabilmeli.
+grant usage on schema public to service_role;
+grant all on all tables    in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables    to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
+
 -- ===== supabase/seed.sql (örnek veri) =====
 -- Deneme verisi. Gerçek veri scripts/ altındaki içe aktarma betikleriyle gelir.
 -- Buradaki okulların hepsi ornek = true: sitede "örnek veri" diye işaretlenir.

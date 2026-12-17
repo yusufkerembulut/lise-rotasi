@@ -59,4 +59,9 @@ reset role;
 set role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111',false);
 select pg_temp.bekle((select count(*) from public.yorumlar where user_id = auth.uid()) = 1, 'sahibi gizlenen yorumunu görebilir');
 reset role;
+set role service_role;
+insert into public.ice_aktarim_kayitlari (betik) values ('test');
+update public.okullar set ad = ad where kurum_kodu = 'ORNEK-001';
+select pg_temp.bekle(true, 'betikler (service_role) tablolara yazabilir');
+reset role;
 \echo TÜM TESTLER GEÇTİ
