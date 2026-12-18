@@ -198,14 +198,14 @@ def main() -> None:
             for k in sorted(kayit):
                 w.writerow(kayit[k])
 
+    if a.parca:  # bölme tüm liste üzerinden yapılır; böylece her işin payı hep aynı kalır
+        n, m = map(int, a.parca.split("/"))
+        okullar = [o for i, o in enumerate(okullar) if i % m == n]
     yapilacak = [
         o for o in okullar
         if (not a.il or o[0] == a.il)
         and (o not in kayit or (a.yeniden and kayit[o]["durum"] == "bulunamadı"))
     ][: a.en_fazla]
-    if a.parca:
-        n, m = map(int, a.parca.split("/"))
-        yapilacak = [o for i, o in enumerate(yapilacak) if i % m == n]
     print(f"{len(yapilacak)} okul denenecek ({len(kayit)} okul daha önce yapılmış).")
     for i, (il, ilce, okul) in enumerate(yapilacak, 1):
         sonuc = {"il": il, "ilce": ilce, "okul": okul, "host": "", "kurum_kodu": "", "durum": "bulunamadı"}
