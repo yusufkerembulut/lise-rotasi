@@ -90,7 +90,8 @@ def bas_harfler(s: str) -> str:
     return "".join(ascii_ad(w)[:1] for w in re.split(r"[\s.\-]+", s) if ascii_ad(w))
 
 
-def adaylar(il: str, ilce: str, okul: str) -> list[str]:
+def adaylar(il: str, ilce: str, okul: str, ek: bool = True) -> list[str]:
+    """ek=False: yalnızca ilk turdaki kurallar (ikinci turda bunlar tekrar denenmez)."""
     il_a, ilce_a = ascii_ad(il), ascii_ad(ilce)
     sonuc: list[str] = [ascii_ad(okul)]
     for uzun, kisalar in TUR_KISA:
@@ -113,8 +114,20 @@ def adaylar(il: str, ilce: str, okul: str) -> list[str]:
     # Plaka eki (…38) liselerde az görülür; yalnızca ilk iki adaya eklenir.
     plaka = f"{PLAKA.get(il, 0):02d}"
     sonuc += [s + plaka for s in sonuc[:2]]
+    if ek:  # ikinci tur: internette görülen kalıplar (kelkitaihl, izmitihl, tokatsbl, alanyafenlisesi, sdal06)
+        sonuc.append(bas_harfler(okul) + plaka)
+        for uzun, kisalar in TUR_KISA:
+            if okul.endswith(uzun):
+                kis = kisalar + (["ihl"] if "aihl" in kisalar else [])
+                for k in kis:
+                    sonuc += [ilce_a + k, il_a + k, ilce_a[:1] + k] if ilce_a != "merkez" else [il_a + k]
+                break
     # Çok kısa adlar her okula uyabilir; denenmez. DNS etiketi en fazla 63 karakter.
     return [s for i, s in enumerate(sonuc) if 5 <= len(s) <= 63 and s not in sonuc[:i]]
+
+
+def okul_kaydi_var(kayit: dict, o: tuple) -> bool:
+    return o in kayit and kayit[o]["durum"] == "bulunamadı"
 
 
 def adres_var(host: str) -> bool:
@@ -209,7 +222,8 @@ def main() -> None:
     print(f"{len(yapilacak)} okul denenecek ({len(kayit)} okul daha önce yapılmış).")
     for i, (il, ilce, okul) in enumerate(yapilacak, 1):
         sonuc = {"il": il, "ilce": ilce, "okul": okul, "host": "", "kurum_kodu": "", "durum": "bulunamadı"}
-        for h in adaylar(il, ilce, okul):
+        eski = set(adaylar(il, ilce, okul, ek=False)) if a.yeniden and okul_kaydi_var(kayit, (il, ilce, okul)) else set()
+        for h in [h for h in adaylar(il, ilce, okul) if h not in eski]:
             var = adres_var(h)
             time.sleep(HIZLI)
             if not var:
