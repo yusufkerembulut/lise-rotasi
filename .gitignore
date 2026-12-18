@@ -11,3 +11,6 @@ next-env.d.ts
 
 # veri_cek.py indirme önbelleği (üçüncü taraf sayfalar)
 veri/.onbellek/
+
+# Okul sitelerinden okunan deneme verisi (henüz yayımlanmıyor)
+veri/okul-siteleri.json
