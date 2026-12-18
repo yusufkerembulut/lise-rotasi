@@ -4,6 +4,7 @@
 export const DEPO = {
   girdi: "lgs_girdi",          // { puan, yuzdelik }
   tercihler: "lgs_tercihler",  // kurum kodları, en fazla 10
+  olcutler: "lgs_olcutler",    // karşılaştırma ölçütleri, önem sırasıyla
 } as const;
 
 export function depoOku<T>(anahtar: string, varsayilan: T): T {

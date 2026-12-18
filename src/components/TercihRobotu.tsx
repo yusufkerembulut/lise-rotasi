@@ -390,6 +390,9 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
                 })
               )}
             </ol>
+            {tercihler.length >= 2 && (
+              <Link className="btn ks-git" href="/karsilastir">Listemi karşılaştır →</Link>
+            )}
             <div className="pact">
               <button type="button" onClick={kopyala} disabled={!tercihler.length}>{kopyaMesaji || "Listeyi kopyala"}</button>
               <button type="button" className="ghost" onClick={() => setTercihKodlari([])} disabled={!tercihler.length}>Temizle</button>

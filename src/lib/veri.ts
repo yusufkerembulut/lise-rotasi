@@ -1,11 +1,9 @@
 import "server-only";
 import { genelIstemci } from "./supabase/genel";
-import type { IlceMerkezi, OkulDetay, OkulOzet, Yorum } from "./tipler";
+import { OKUL_ALANLARI, type IlceMerkezi, type OkulDetay, type OkulOzet, type Yorum } from "./tipler";
 
 export type VeriSonucu<T> = { durum: "tamam"; veri: T } | { durum: "ayar-yok" } | { durum: "hata"; mesaj: string };
 
-const OKUL_ALANLARI =
-  "id, kurum_kodu, ad, tur, pansiyon, yabanci_dil, lat, lng, ornek, il_plaka, il, bolge, ilce_id, ilce, yil, taban_puan, taban_yuzdelik, kontenjan, yildiz, yorum_sayisi, alan, program, ogrenim_suresi";
 
 /** Tüm okulların özeti. Supabase tek istekte en fazla 1000 satır verir; sayfa sayfa çekilir. */
 export async function tumOkullar(): Promise<VeriSonucu<OkulOzet[]>> {

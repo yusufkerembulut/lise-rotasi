@@ -1,3 +1,7 @@
+/** okul_ozet görünümünden okunan alanlar; OkulOzet ile aynı sırada. */
+export const OKUL_ALANLARI =
+  "id, kurum_kodu, ad, tur, pansiyon, yabanci_dil, lat, lng, ornek, il_plaka, il, bolge, ilce_id, ilce, yil, taban_puan, taban_yuzdelik, kontenjan, yildiz, yorum_sayisi, alan, program, ogrenim_suresi";
+
 /** okul_ozet görünümünün bir satırı. Şema değişince burası da güncellenir. */
 export type OkulOzet = {
   id: number;
