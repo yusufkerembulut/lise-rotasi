@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""
+Okulların MEB site adreslerini (xxx.meb.k12.tr) bulur.
+
+MEB okul siteleri çoğunlukla okulun adından türetilir:
+    Kabataş Erkek Lisesi         -> kabataserkeklisesi.meb.k12.tr
+    Eskişehir Fatih Fen Lisesi   -> fatihfenlisesi.meb.k12.tr       (il adı atılmış)
+    Hasan Polatkan İlkokulu      -> hasanpolatkanilkokulu38.meb.k12.tr (plaka eklenmiş)
+    ... Anadolu İmam Hatip Lisesi -> ...aihl.meb.k12.tr              (kısaltılmış)
+Betik her okul için birkaç aday adres dener. Bir aday ancak sitenin "Okulumuz Hakkında"
+sayfasındaki il, ilçe ve okul adı bizim kayıtla tutuyorsa kabul edilir; yanlış okula
+bağlanmamak için emin olunamayan okullar "bulunamadı" kalır.
+
+Kullanım:
+    python3 scripts/okul_adresleri.py                 # tüm okullar (kaldığı yerden devam eder)
+    python3 scripts/okul_adresleri.py --il Eskişehir  # tek il
+    python3 scripts/okul_adresleri.py --en-fazla 20   # deneme
+
+Çıktı: veri/okul-adresleri.csv  (il;ilce;okul;host;kurum_kodu;durum)
+Elle düzeltme: bir okulun host'unu CSV'de yazıp durumunu "elle" yaparsan betik ona dokunmaz.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import html
+import re
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parent.parent
+AJAN = "LiseRotasiVeriBetigi/1.0"
+BEKLE = 1.0  # aynı sunuculara saniyede en fazla bir istek
+ALANLAR = ["il", "ilce", "okul", "host", "kurum_kodu", "durum"]
+
+PLAKA = {
+    "Adana": 1, "Adıyaman": 2, "Afyonkarahisar": 3, "Ağrı": 4, "Amasya": 5, "Ankara": 6, "Antalya": 7,
+    "Artvin": 8, "Aydın": 9, "Balıkesir": 10, "Bilecik": 11, "Bingöl": 12, "Bitlis": 13, "Bolu": 14,
+    "Burdur": 15, "Bursa": 16, "Çanakkale": 17, "Çankırı": 18, "Çorum": 19, "Denizli": 20,
+    "Diyarbakır": 21, "Edirne": 22, "Elazığ": 23, "Erzincan": 24, "Erzurum": 25, "Eskişehir": 26,
+    "Gaziantep": 27, "Giresun": 28, "Gümüşhane": 29, "Hakkari": 30, "Hatay": 31, "Isparta": 32,
+    "Mersin": 33, "İstanbul": 34, "İzmir": 35, "Kars": 36, "Kastamonu": 37, "Kayseri": 38,
+    "Kırklareli": 39, "Kırşehir": 40, "Kocaeli": 41, "Konya": 42, "Kütahya": 43, "Malatya": 44,
+    "Manisa": 45, "Kahramanmaraş": 46, "Mardin": 47, "Muğla": 48, "Muş": 49, "Nevşehir": 50,
+    "Niğde": 51, "Ordu": 52, "Rize": 53, "Sakarya": 54, "Samsun": 55, "Siirt": 56, "Sinop": 57,
+    "Sivas": 58, "Tekirdağ": 59, "Tokat": 60, "Trabzon": 61, "Tunceli": 62, "Şanlıurfa": 63,
+    "Uşak": 64, "Van": 65, "Yozgat": 66, "Zonguldak": 67, "Aksaray": 68, "Bayburt": 69,
+    "Karaman": 70, "Kırıkkale": 71, "Batman": 72, "Şırnak": 73, "Bartın": 74, "Ardahan": 75,
+    "Iğdır": 76, "Yalova": 77, "Karabük": 78, "Kilis": 79, "Osmaniye": 80, "Düzce": 81,
+}
+
+KISALTMALAR = [
+    ("anadoluimamhatiplisesi", "aihl"),
+    ("mesleki ve teknik anadolu lisesi", "mtal"),
+    ("meslekiveteknikanadolulisesi", "mtal"),
+    ("sosyalbilimlerlisesi", "sbl"),
+    ("anadolulisesi", "al"),
+    ("fenlisesi", "fl"),
+]
+
+
+def ascii_ad(s: str) -> str:
+    s = s.replace("ı", "i").replace("İ", "i")
+    s = unicodedata.normalize("NFKD", s.lower())
+    return re.sub(r"[^a-z0-9]", "", s.encode("ascii", "ignore").decode())
+
+
+def adaylar(il: str, ilce: str, okul: str) -> list[str]:
+    tam = ascii_ad(okul)
+    il_a, ilce_a = ascii_ad(il), ascii_ad(ilce)
+    govdeler = [tam]
+    for onek in (il_a, ilce_a, "sehit"):
+        if tam.startswith(onek) and len(tam) > len(onek) + 8:
+            govdeler.append(tam[len(onek):])
+    if ilce_a != "merkez" and not tam.startswith(ilce_a):
+        govdeler.append(ilce_a + tam)
+    sonuc: list[str] = []
+    plaka = f"{PLAKA.get(il, 0):02d}"
+    for g in govdeler:
+        for k_uzun, k_kisa in KISALTMALAR:
+            k_uzun = k_uzun.replace(" ", "")
+            if g.endswith(k_uzun):
+                sonuc += [g, g[: -len(k_uzun)] + k_kisa]
+                break
+        else:
+            sonuc.append(g)
+    sonuc += [s + plaka for s in list(sonuc)]
+    # Sıra koruyarak tekrarları at; DNS etiketi en fazla 63 karakter olabilir.
+    # "aihl16" gibi her okula uyabilecek kısa adlar denenmez.
+    return [s for i, s in enumerate(sonuc) if 8 <= len(s) <= 63 and s not in sonuc[:i]]
+
+
+def getir(url: str) -> str | None:
+    try:
+        istek = urllib.request.Request(url, headers={"User-Agent": AJAN})
+        with urllib.request.urlopen(istek, timeout=20) as y:
+            return y.read().decode("utf-8", errors="replace")
+    except Exception:
+        return None
+
+
+def metin(s: str) -> str:
+    s = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", s)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
+
+
+def kelimeler(s: str) -> set[str]:
+    durak = {"lisesi", "anadolu", "ve", "kiz", "erkek"}
+    return {w for w in re.findall(r"[a-z0-9]+", ascii_ad_bosluklu(s)) if w not in durak and len(w) > 1}
+
+
+def ascii_ad_bosluklu(s: str) -> str:
+    s = s.replace("ı", "i").replace("İ", "i")
+    s = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", " ", s)
+
+
+def dogrula(host: str, il: str, ilce: str, okul: str) -> tuple[bool, str | None]:
+    s = getir(f"https://{host}.meb.k12.tr/tema/okulumuz_hakkinda.php")
+    if not s:
+        return False, None
+    t = ascii_ad_bosluklu(metin(s))
+    il_tutar = f" {ascii_ad_bosluklu(il).strip()} " in f" {t} "
+    ilce_tutar = ilce == "Merkez" or f" {ascii_ad_bosluklu(ilce).strip()} " in f" {t} "
+    # Okul adının ayırt edici kelimelerinin çoğu sayfada geçmeli (eski şablonun başlığında ad yok).
+    bizim, sayfa = kelimeler(okul), set(t.split())
+    ortak = len(bizim & sayfa) / max(1, len(bizim))
+    kod = re.search(r"meb_iys_dosyalar/\d+/\d+/(\d{5,7})/", s)
+    return (il_tutar and ilce_tutar and ortak >= 0.8), (kod.group(1) if kod else None)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--il")
+    ap.add_argument("--en-fazla", type=int)
+    ap.add_argument("--yeniden", action="store_true", help="'bulunamadı' olanları tekrar dene")
+    ap.add_argument("--cikti", default=str(KOK / "veri" / "okul-adresleri.csv"))
+    a = ap.parse_args()
+
+    okullar = sorted({
+        (r["il"], r["ilce"], r["okul"])
+        for r in csv.DictReader(open(KOK / "veri" / "liseler.csv", encoding="utf-8-sig"), delimiter=";")
+    })
+    cikti = Path(a.cikti)
+    kayit: dict[tuple, dict] = {}
+    if cikti.exists():
+        for r in csv.DictReader(open(cikti, encoding="utf-8-sig"), delimiter=";"):
+            kayit[(r["il"], r["ilce"], r["okul"])] = r
+
+    def yaz() -> None:
+        with open(cikti, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, ALANLAR, delimiter=";")
+            w.writeheader()
+            for k in sorted(kayit):
+                w.writerow(kayit[k])
+
+    yapilacak = [
+        o for o in okullar
+        if (not a.il or o[0] == a.il)
+        and (o not in kayit or (a.yeniden and kayit[o]["durum"] == "bulunamadı"))
+    ][: a.en_fazla]
+    print(f"{len(yapilacak)} okul denenecek ({len(kayit)} okul daha önce yapılmış).")
+    for i, (il, ilce, okul) in enumerate(yapilacak, 1):
+        sonuc = {"il": il, "ilce": ilce, "okul": okul, "host": "", "kurum_kodu": "", "durum": "bulunamadı"}
+        for h in adaylar(il, ilce, okul):
+            tamam, kod = dogrula(h, il, ilce, okul)
+            time.sleep(BEKLE)
+            if tamam:
+                sonuc.update(host=h, kurum_kodu=kod or "", durum="bulundu")
+                break
+        kayit[(il, ilce, okul)] = sonuc
+        print(f"[{i}/{len(yapilacak)}] {sonuc['durum']:10} {il}/{ilce} {okul} {sonuc['host']}", flush=True)
+        if i % 25 == 0:
+            yaz()
+    yaz()
+    bulunan = sum(1 for r in kayit.values() if r["durum"] in ("bulundu", "elle"))
+    print(f"Toplam: {bulunan}/{len(kayit)} okulun adresi biliniyor. Yazıldı: {cikti}")
+
+
+if __name__ == "__main__":
+    main()
