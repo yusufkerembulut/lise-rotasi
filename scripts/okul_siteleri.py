@@ -2,8 +2,10 @@
 """
 Okulların kendi MEB sitelerinden (xxx.meb.k12.tr) olanak bilgisini okur.
 
-DENEME SÜRÜMÜ: yalnızca verilen okul adreslerine bakar.
-    python3 scripts/okul_siteleri.py ankarafenlisesi fatihfenlisesi ...
+Kullanım:
+    python3 scripts/okul_siteleri.py ankarafenlisesi fatihfenlisesi ...   # verilen adresler
+    python3 scripts/okul_siteleri.py --adresler veri/okul-adresleri-0.csv veri/okul-adresleri-1.csv
+      (okul_adresleri.py'nin bulduğu okullar; daha önce okunanlar atlanır)
 
 Her okulda en fazla 4 sayfa okunur (aralarında 2 saniye beklenir):
   1. /tema/okulumuz_hakkinda.php  MEB'in standart okul formu: öğrenci/öğretmen sayısı,
@@ -212,15 +214,31 @@ def okul_oku(host: str) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("hostlar", nargs="+", help="okul site adının .meb.k12.tr öncesi kısmı")
+    ap.add_argument("hostlar", nargs="*", help="okul site adının .meb.k12.tr öncesi kısmı")
+    ap.add_argument("--adresler", nargs="*", default=[], help="okul_adresleri.py çıktıları (CSV)")
     ap.add_argument("--cikti", default=str(KOK / "veri" / "okul-siteleri.json"))
     a = ap.parse_args()
-    sonuclar = []
-    for i, h in enumerate(a.hostlar, 1):
-        print(f"[{i}/{len(a.hostlar)}] {h}")
-        sonuclar.append(okul_oku(h))
-    Path(a.cikti).write_text(json.dumps(sonuclar, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Yazıldı: {a.cikti}")
+
+    # host -> bizim kayıttaki okul (il, ilçe, ad)
+    isler: dict[str, dict] = {h: {} for h in a.hostlar}
+    for yol in a.adresler:
+        import csv
+        for r in csv.DictReader(open(yol, encoding="utf-8-sig"), delimiter=";"):
+            if r["durum"] in ("bulundu", "elle") and r["host"]:
+                isler[r["host"]] = {"il": r["il"], "ilce": r["ilce"], "okul": r["okul"]}
+    cikti = Path(a.cikti)
+    sonuclar = json.loads(cikti.read_text(encoding="utf-8")) if cikti.exists() else []
+    yapilmis = {k["host"] for k in sonuclar if not k.get("hata")}
+    sonuclar = [k for k in sonuclar if k["host"] in yapilmis]
+    kalan = [h for h in isler if h not in yapilmis]
+    print(f"{len(kalan)} okul okunacak ({len(yapilmis)} daha önce okunmuş).")
+    for i, h in enumerate(kalan, 1):
+        print(f"[{i}/{len(kalan)}] {h}", flush=True)
+        sonuclar.append({**isler[h], **okul_oku(h)})
+        if i % 20 == 0:
+            cikti.write_text(json.dumps(sonuclar, ensure_ascii=False, indent=2), encoding="utf-8")
+    cikti.write_text(json.dumps(sonuclar, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Yazıldı: {cikti}")
 
 
 if __name__ == "__main__":

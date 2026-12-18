@@ -7,6 +7,9 @@ MEB okul siteleri çoğunlukla okulun adından türetilir:
     Eskişehir Fatih Fen Lisesi   -> fatihfenlisesi.meb.k12.tr       (il adı atılmış)
     Hasan Polatkan İlkokulu      -> hasanpolatkanilkokulu38.meb.k12.tr (plaka eklenmiş)
     ... Anadolu İmam Hatip Lisesi -> ...aihl.meb.k12.tr              (kısaltılmış)
+    Cemal Mümtaz Sosyal Bil. L.  -> cmsbl.meb.k12.tr                 (baş harfler)
+    Beylikova Fen Lisesi         -> beylikovafen.meb.k12.tr
+Olmayan bir adres MEB'in "HataliDns" sayfasına yönlenir; bu tek ve küçük bir istekle anlaşılır.
 Betik her okul için birkaç aday adres dener. Bir aday ancak sitenin "Okulumuz Hakkında"
 sayfasındaki il, ilçe ve okul adı bizim kayıtla tutuyorsa kabul edilir; yanlış okula
 bağlanmamak için emin olunamayan okullar "bulunamadı" kalır.
@@ -34,7 +37,8 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 AJAN = "LiseRotasiVeriBetigi/1.0"
-BEKLE = 1.0  # aynı sunuculara saniyede en fazla bir istek
+BEKLE = 1.0   # okul sayfası okunduktan sonra
+HIZLI = 0.4   # yalnızca "bu adres var mı" sorusundan sonra
 ALANLAR = ["il", "ilce", "okul", "host", "kurum_kodu", "durum"]
 
 PLAKA = {
@@ -69,29 +73,64 @@ def ascii_ad(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s.encode("ascii", "ignore").decode())
 
 
+TUR_KISA = [  # okul türü -> sitelerde görülen kısa biçimler
+    ("Mesleki ve Teknik Anadolu Lisesi", ["mtal"]),
+    ("Anadolu İmam Hatip Lisesi", ["aihl"]),
+    ("Sosyal Bilimler Lisesi", ["sbl", "sosyalbilimlerlisesi"]),
+    ("Çok Programlı Anadolu Lisesi", ["cpal"]),
+    ("Güzel Sanatlar Lisesi", ["gsl", "guzelsanatlarlisesi"]),
+    ("Spor Lisesi", ["sporlisesi"]),
+    ("Fen Lisesi", ["fenlisesi", "fen", "fl"]),
+    ("Anadolu Lisesi", ["anadolulisesi", "al"]),
+    ("Lisesi", ["lisesi"]),
+]
+
+
+def bas_harfler(s: str) -> str:
+    return "".join(ascii_ad(w)[:1] for w in re.split(r"[\s.\-]+", s) if ascii_ad(w))
+
+
 def adaylar(il: str, ilce: str, okul: str) -> list[str]:
-    tam = ascii_ad(okul)
     il_a, ilce_a = ascii_ad(il), ascii_ad(ilce)
-    govdeler = [tam]
-    for onek in (il_a, ilce_a, "sehit"):
-        if tam.startswith(onek) and len(tam) > len(onek) + 8:
-            govdeler.append(tam[len(onek):])
-    if ilce_a != "merkez" and not tam.startswith(ilce_a):
-        govdeler.append(ilce_a + tam)
-    sonuc: list[str] = []
+    sonuc: list[str] = [ascii_ad(okul)]
+    for uzun, kisalar in TUR_KISA:
+        if not okul.endswith(uzun):
+            continue
+        ad = okul[: -len(uzun)].strip()  # "Eskişehir Fatih", "Cemal Mümtaz"
+        govdeler = [ascii_ad(ad)]
+        for onek in (il_a, ilce_a, "sehit"):
+            if govdeler[0].startswith(onek) and len(govdeler[0]) > len(onek) + 3:
+                govdeler.append(govdeler[0][len(onek):])
+        if ilce_a != "merkez" and not govdeler[0].startswith(ilce_a):
+            govdeler.append(ilce_a + govdeler[0])
+        for g in govdeler:
+            sonuc += [g + k for k in kisalar]
+        bh = bas_harfler(okul)                 # cmsbl
+        sonuc += [bh, il_a + bh, il_a[:3] + bh]
+        if ad:
+            sonuc += [il_a + bas_harfler(ad) + kisalar[-1], ilce_a + bas_harfler(ad) + kisalar[-1]]
+        break
+    # Plaka eki (…38) liselerde az görülür; yalnızca ilk iki adaya eklenir.
     plaka = f"{PLAKA.get(il, 0):02d}"
-    for g in govdeler:
-        for k_uzun, k_kisa in KISALTMALAR:
-            k_uzun = k_uzun.replace(" ", "")
-            if g.endswith(k_uzun):
-                sonuc += [g, g[: -len(k_uzun)] + k_kisa]
-                break
-        else:
-            sonuc.append(g)
-    sonuc += [s + plaka for s in list(sonuc)]
-    # Sıra koruyarak tekrarları at; DNS etiketi en fazla 63 karakter olabilir.
-    # "aihl16" gibi her okula uyabilecek kısa adlar denenmez.
-    return [s for i, s in enumerate(sonuc) if 8 <= len(s) <= 63 and s not in sonuc[:i]]
+    sonuc += [s + plaka for s in sonuc[:2]]
+    # Çok kısa adlar her okula uyabilir; denenmez. DNS etiketi en fazla 63 karakter.
+    return [s for i, s in enumerate(sonuc) if 5 <= len(s) <= 63 and s not in sonuc[:i]]
+
+
+def adres_var(host: str) -> bool:
+    """Var olmayan adresler HataliDns sayfasına yönlenir. Yönlendirmeyi izlemeden bakılır."""
+    class Durdur(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    acici = urllib.request.build_opener(Durdur)
+    try:
+        istek = urllib.request.Request(f"https://{host}.meb.k12.tr/", method="HEAD", headers={"User-Agent": AJAN})
+        acici.open(istek, timeout=15)
+        return True
+    except urllib.error.HTTPError as e:
+        return not (300 <= e.code < 400 and "HataliDns" in (e.headers.get("Location") or ""))
+    except Exception:
+        return False
 
 
 def getir(url: str) -> str | None:
@@ -138,6 +177,7 @@ def main() -> None:
     ap.add_argument("--il")
     ap.add_argument("--en-fazla", type=int)
     ap.add_argument("--yeniden", action="store_true", help="'bulunamadı' olanları tekrar dene")
+    ap.add_argument("--parca", help="işi bölmek için: 0/2 ve 1/2 iki ayrı işlemde (ayrı --cikti ile)")
     ap.add_argument("--cikti", default=str(KOK / "veri" / "okul-adresleri.csv"))
     a = ap.parse_args()
 
@@ -163,10 +203,17 @@ def main() -> None:
         if (not a.il or o[0] == a.il)
         and (o not in kayit or (a.yeniden and kayit[o]["durum"] == "bulunamadı"))
     ][: a.en_fazla]
+    if a.parca:
+        n, m = map(int, a.parca.split("/"))
+        yapilacak = [o for i, o in enumerate(yapilacak) if i % m == n]
     print(f"{len(yapilacak)} okul denenecek ({len(kayit)} okul daha önce yapılmış).")
     for i, (il, ilce, okul) in enumerate(yapilacak, 1):
         sonuc = {"il": il, "ilce": ilce, "okul": okul, "host": "", "kurum_kodu": "", "durum": "bulunamadı"}
         for h in adaylar(il, ilce, okul):
+            var = adres_var(h)
+            time.sleep(HIZLI)
+            if not var:
+                continue
             tamam, kod = dogrula(h, il, ilce, okul)
             time.sleep(BEKLE)
             if tamam:

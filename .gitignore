@@ -15,3 +15,4 @@ veri/.onbellek/
 # Okul sitelerinden okunan deneme verisi (henüz yayımlanmıyor)
 veri/okul-siteleri.json
 __pycache__/
+veri/okul-adresleri*.csv
