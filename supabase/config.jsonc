@@ -282,8 +282,9 @@
       //   "sender_name": "Admin"
       // },
 
-      // Giriş e-postaları: bağlantının yanında 6 haneli kod da gösterilir. Aynı metin canlı
-      // projede Authentication > Emails > "Magic Link" ve "Confirm signup" şablonlarına yapıştırılır.
+      // Giriş e-postaları: bağlantının yanında 6 haneli kod da gösterilir. Canlı projede şablon
+      // ancak özel SMTP kurulunca değiştirilebilir (Authentication > Emails); o zamana kadar
+      // Supabase'in İngilizce, yalnızca bağlantılı varsayılan e-postası gider. Site ikisini de destekler.
       "template": {
         "magic_link": {
           "subject": "LGS Tercih Robotu giriş kodun",
