@@ -17,3 +17,4 @@ veri/okul-siteleri*.json
 __pycache__/
 veri/okul-adresleri*.csv
 veri/osm-konumlari.csv
+veri/ilce-merkezleri.csv

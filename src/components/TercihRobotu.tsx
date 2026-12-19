@@ -328,7 +328,7 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
                           <small>
                             {o.ilce}, {o.il}
                             {o.pansiyon && " · Pansiyonlu"}
-                            {km != null && <> · <span className="km">{kmYazi(km)}</span></>}
+                            {km != null && <> · <span className="km" title={o.konum_kaynagi === "ilce_merkezi" ? "Yaklaşık: okulun tam yeri bilinmiyor, ilçe merkezine göre" : undefined}>{o.konum_kaynagi === "ilce_merkezi" && "≈ "}{kmYazi(km)}</span></>}
                             {d.kod >= 0 && <> <span className={`tag t${d.kod}`}>{d.ad}</span></>}
                             {o.ornek && <> <span className="tag tx">örnek</span></>}
                           </small>

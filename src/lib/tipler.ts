@@ -1,6 +1,6 @@
 /** okul_ozet görünümünden okunan alanlar; OkulOzet ile aynı sırada. */
 export const OKUL_ALANLARI =
-  "id, kurum_kodu, ad, tur, pansiyon, yabanci_dil, lat, lng, ornek, il_plaka, il, bolge, ilce_id, ilce, yil, taban_puan, taban_yuzdelik, kontenjan, yildiz, yorum_sayisi, alan, program, ogrenim_suresi, meb_site";
+  "id, kurum_kodu, ad, tur, pansiyon, yabanci_dil, lat, lng, ornek, il_plaka, il, bolge, ilce_id, ilce, yil, taban_puan, taban_yuzdelik, kontenjan, yildiz, yorum_sayisi, alan, program, ogrenim_suresi, meb_site, konum_kaynagi";
 
 /** okul_ozet görünümünün bir satırı. Şema değişince burası da güncellenir. */
 export type OkulOzet = {
@@ -29,7 +29,11 @@ export type OkulOzet = {
   ogrenim_suresi: number | null;
   /** Okulun MEB sitesi (xxx.meb.k12.tr'nin xxx kısmı); olanak bilgisi okul_siteleri tablosunda. */
   meb_site: string | null;
+  /** ilce_merkezi: okulun yeri bilinmiyor, ilçe merkezi yaklaşık konum olarak kullanılıyor. */
+  konum_kaynagi: KonumKaynagi;
 };
+
+export type KonumKaynagi = "google" | "elle" | "ilce_merkezi" | "meb_sitesi" | "osm" | null;
 
 export type IlceMerkezi = { id: number; il: string; ilce: string; lat: number; lng: number };
 
@@ -49,7 +53,6 @@ export type OkulDetay = OkulOzet & {
   cinsiyet: string | null; adres: string | null;
   telefon: string | null; web: string | null; instagram: string | null;
   ozellikler: string[]; google_place_id: string | null;
-  konum_kaynagi: "google" | "elle" | "ilce_merkezi" | "meb_sitesi" | "osm" | null;
   sonuclar: LgsSonucu[]; universite: UniversiteYerlesmesi[]; yorumlar: Yorum[];
   site: OkulSitesi | null;
   /** Yorumların yazıldığı satır: okulun en küçük id'li programı. */

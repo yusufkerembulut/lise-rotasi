@@ -38,6 +38,7 @@ const KONUM_KAYNAGI: Record<string, React.ReactNode> = {
   meb_sitesi: "okulun kendi sitesindeki haritadan",
   osm: <>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap katkıcıları</a></>,
   google: "Google Haritalar",
+  ilce_merkezi: "yaklaşık: okulun tam yeri bilinmiyor, ilçe merkezi gösteriliyor",
 };
 const CINSIYET: Record<string, string> = { karma: "Kız/Erkek (karma)", kiz: "Kız", erkek: "Erkek" };
 
@@ -84,7 +85,7 @@ export default async function OkulSayfasi({ params }: Parametre) {
         <div className="wrap dg">
           <section className="box" aria-labelledby="b-uzaklik">
             <h2 id="b-uzaklik">Evine uzaklık</h2>
-            <Uzaklik lat={o.lat} lng={o.lng} ilceler={ilceler} />
+            <Uzaklik lat={o.lat} lng={o.lng} yaklasik={o.konum_kaynagi === "ilce_merkezi"} ilceler={ilceler} />
           </section>
 
           <section className="box" aria-labelledby="b-durum">

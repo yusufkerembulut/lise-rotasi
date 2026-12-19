@@ -5,7 +5,9 @@ import { useKonum } from "@/lib/konum";
 import { kmYazi, kusUcusu } from "@/lib/tercih";
 import type { IlceMerkezi } from "@/lib/tipler";
 
-export default function Uzaklik({ lat, lng, ilceler }: { lat: number | null; lng: number | null; ilceler: IlceMerkezi[] }) {
+export default function Uzaklik({ lat, lng, yaklasik = false, ilceler }: {
+  lat: number | null; lng: number | null; yaklasik?: boolean; ilceler: IlceMerkezi[];
+}) {
   const [konum] = useKonum();
 
   let ust: React.ReactNode;
@@ -21,7 +23,10 @@ export default function Uzaklik({ lat, lng, ilceler }: { lat: number | null; lng
     const harita = `https://www.google.com/maps/dir/?api=1&origin=${konum.lat},${konum.lng}&destination=${lat},${lng}`;
     ust = (
       <>
-        <div className="dist">{kmYazi(yol)} <small>tahmini yol</small></div>
+        <div className="dist">{yaklasik && "≈ "}{kmYazi(yol)} <small>tahmini yol</small></div>
+        {yaklasik && (
+          <p className="konum-kay">Okulun tam yeri bilinmiyor; uzaklık ilçe merkezine göre, birkaç km sapabilir.</p>
+        )}
         <div className="route">
           <i style={{ background: "var(--g)" }} /><span>{konum.ad}</span><hr /><span>Okul</span>
           <i style={{ background: "var(--coral)" }} />

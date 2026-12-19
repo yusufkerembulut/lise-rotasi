@@ -288,7 +288,8 @@ function YanYana({ okullar, b }: { okullar: KarsiOkul[]; b: Baglam }) {
             { deger: (o) => puanDegisimi(o)?.fark ?? null, buyukIyi: true })}
           {uzaklikVar && satir("Evine uzaklık", (o) => {
             const km = tahminiYol(b.konum, o);
-            return km == null ? "–" : kmYazi(km);
+            if (km == null) return "–";
+            return o.konum_kaynagi === "ilce_merkezi" ? `≈ ${kmYazi(km)} (ilçe merkezine göre)` : kmYazi(km);
           }, { deger: (o) => tahminiYol(b.konum, o), buyukIyi: false })}
           {satir("Öğrenci yıldızı", (o) => olcutBul("yildiz").yaz(o, b),
             { deger: (o) => (o.yorum_sayisi ? o.yildiz : null), buyukIyi: true })}
