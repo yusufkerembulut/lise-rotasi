@@ -54,6 +54,11 @@ export async function okulDetay(kurumKodu: string): Promise<VeriSonucu<OkulDetay
   if (ozet.error) return { durum: "hata", mesaj: ozet.error.message };
   if (!ozet.data) return { durum: "tamam", veri: null };
   const id = ozet.data.id;
+  // Aynı okulun bütün programları (aynı ad + ilçe) yorumları paylaşır; yorum en küçük id'ye yazılır.
+  const kardes = await db.from("okullar").select("id").eq("ilce_id", ozet.data.ilce_id).eq("ad", ozet.data.ad);
+  if (kardes.error) return { durum: "hata", mesaj: kardes.error.message };
+  const kardesIdler = kardes.data.map((k) => k.id as number);
+  const yorumOkulId = Math.min(id, ...kardesIdler);
   const site = ozet.data.meb_site
     ? db.from("okul_siteleri").select(SITE_ALANLARI).eq("host", ozet.data.meb_site).maybeSingle<OkulSitesi>()
     : Promise.resolve({ data: null, error: null });
@@ -69,7 +74,7 @@ export async function okulDetay(kurumKodu: string): Promise<VeriSonucu<OkulDetay
       .order("basari_sirasi", { ascending: true, nullsFirst: false }),
     db.from("yorumlar")
       .select("id, yildiz, metin, iliski, created_at, updated_at, profiller(gorunen_ad)")
-      .eq("okul_id", id).order("created_at", { ascending: false }).limit(200),
+      .in("okul_id", kardesIdler.length ? kardesIdler : [id]).order("created_at", { ascending: false }).limit(200),
     site,
   ]);
   const hata = ek.error ?? sonuclar.error ?? uni.error ?? yorumlar.error ?? olanak.error;
@@ -83,6 +88,7 @@ export async function okulDetay(kurumKodu: string): Promise<VeriSonucu<OkulDetay
       universite: uni.data ?? [],
       yorumlar: (yorumlar.data ?? []) as unknown as Yorum[],
       site: olanak.data ?? null,
+      yorumOkulId,
     },
   };
 }

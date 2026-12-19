@@ -51,6 +51,8 @@ export type OkulDetay = OkulOzet & {
   ozellikler: string[]; google_place_id: string | null;
   sonuclar: LgsSonucu[]; universite: UniversiteYerlesmesi[]; yorumlar: Yorum[];
   site: OkulSitesi | null;
+  /** Yorumların yazıldığı satır: okulun en küçük id'li programı. */
+  yorumOkulId: number;
 };
 
 /** Bir bulgunun sitede nerede geçtiği; elle kontrol edilebilsin diye saklanır. */

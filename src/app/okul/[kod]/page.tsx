@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import Durumum from "@/components/okul/Durumum";
 import Uzaklik from "@/components/okul/Uzaklik";
+import Yorumlar from "@/components/okul/Yorumlar";
 import { PROGRAMLAR, guncellik, ogretmenBasina } from "@/lib/olanak";
 import { programYazi, sayi, yildizlar } from "@/lib/tercih";
 import type { OkulDetay, OkulSitesi, UniversiteYerlesmesi } from "@/lib/tipler";
@@ -34,11 +35,6 @@ export async function generateMetadata({ params }: Parametre): Promise<Metadata>
 }
 
 const CINSIYET: Record<string, string> = { karma: "Kız/Erkek (karma)", kiz: "Kız", erkek: "Erkek" };
-const ILISKI: Record<string, string> = { ogrenci: "Öğrenci", mezun: "Mezun", veli: "Veli", diger: "" };
-
-function tarih(iso: string) {
-  return new Date(iso).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-}
 
 export default async function OkulSayfasi({ params }: Parametre) {
   const { kod } = await params;
@@ -113,23 +109,7 @@ export default async function OkulSayfasi({ params }: Parametre) {
 
           <section className="box" aria-labelledby="b-yorum">
             <h2 id="b-yorum">Yorumlar ve yıldızlar</h2>
-            <p className="lmsg">Yorum yazmak için üyelik yakında geliyor.</p>
-            <div className="cm">
-              {o.yorumlar.length === 0 ? (
-                <p style={{ color: "var(--mut)", margin: 0 }}>Bu okul için henüz yorum yok.</p>
-              ) : (
-                o.yorumlar.map((y) => (
-                  <div key={y.id}>
-                    <span className="st" aria-label={`${y.yildiz} yıldız`}>{yildizlar(y.yildiz)}</span>
-                    <p style={{ margin: "4px 0 0", whiteSpace: "pre-line" }}>{y.metin}</p>
-                    <small style={{ color: "var(--mut)" }}>
-                      {y.profiller?.gorunen_ad ?? "Kullanıcı"}
-                      {y.iliski && ILISKI[y.iliski] ? ` · ${ILISKI[y.iliski]}` : ""} · {tarih(y.created_at)}
-                    </small>
-                  </div>
-                ))
-              )}
-            </div>
+            <Yorumlar okulId={o.yorumOkulId} kurumKodu={o.kurum_kodu} yorumlar={o.yorumlar} />
           </section>
         </div>
       </div>

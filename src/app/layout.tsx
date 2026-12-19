@@ -7,6 +7,7 @@ import "@fontsource/inter-tight/600.css";
 import "@fontsource/inter-tight/700.css";
 import "./globals.css";
 import "./tasarim.css";
+import HesapDugmesi from "@/components/HesapDugmesi";
 import { GIRIS_BETIGI } from "@/lib/giris";
 import { yayinda } from "@/lib/yayin";
 
@@ -29,7 +30,10 @@ export default function KokDuzen({ children }: { children: React.ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: GIRIS_BETIGI }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <HesapDugmesi />
+        {children}
+      </body>
     </html>
   );
 }

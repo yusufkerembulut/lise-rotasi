@@ -71,4 +71,15 @@ do $$ begin insert into public.okul_siteleri (host, okundu) values ('sahte', cur
 exception when insufficient_privilege then raise notice 'tamam: ziyaretçi olanak ekleyemez'; end $$;
 reset role;
 
+-- Aynı okulun başka programı yıldızları paylaşır
+insert into public.okullar (kurum_kodu, ad, il_plaka, ilce_id, tur, ornek)
+  select 'ORNEK-001B', ad, il_plaka, ilce_id, tur, true from public.okullar where kurum_kodu='ORNEK-001';
+set role anon;
+select pg_temp.bekle(
+  (select (yildiz, yorum_sayisi) from public.okul_ozet where kurum_kodu='ORNEK-001B')
+  = (select (yildiz, yorum_sayisi) from public.okul_ozet where kurum_kodu='ORNEK-001')
+  and (select yorum_sayisi from public.okul_ozet where kurum_kodu='ORNEK-001') > 0,
+  'aynı okulun programları yorumları ve yıldızı paylaşır');
+reset role;
+
 \echo TÜM TESTLER GEÇTİ
