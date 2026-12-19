@@ -423,6 +423,13 @@ left join lateral (
   where k.ilce_id = o.ilce_id and k.ad = o.ad and not r.gizli
 ) y on true;
 
+-- ===== supabase/migrations/20261219020000_osm_konum.sql =====
+-- Konum OpenStreetMap'ten de gelebilir (scripts/osm_konum.py -> scripts/osm-aktar.mjs).
+-- Geri almak için: npm run osm:aktar -- --geri-al  (yalnızca 'osm' konumlarını siler).
+alter table public.okullar drop constraint if exists okullar_konum_kaynagi_check;
+alter table public.okullar add constraint okullar_konum_kaynagi_check
+  check (konum_kaynagi in ('google', 'elle', 'ilce_merkezi', 'meb_sitesi', 'osm'));
+
 -- ===== supabase/seed.sql (örnek veri) =====
 -- Deneme verisi. Gerçek veri scripts/ altındaki içe aktarma betikleriyle gelir.
 -- Buradaki okulların hepsi ornek = true: sitede "örnek veri" diye işaretlenir.

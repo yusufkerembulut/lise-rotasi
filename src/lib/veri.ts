@@ -64,8 +64,8 @@ export async function okulDetay(kurumKodu: string): Promise<VeriSonucu<OkulDetay
     : Promise.resolve({ data: null, error: null });
   const [ek, sonuclar, uni, yorumlar, olanak] = await Promise.all([
     db.from("okullar")
-      .select("cinsiyet, adres, telefon, web, instagram, ozellikler, google_place_id")
-      .eq("id", id).single<Pick<OkulDetay, "cinsiyet" | "adres" | "telefon" | "web" | "instagram" | "ozellikler" | "google_place_id">>(),
+      .select("cinsiyet, adres, telefon, web, instagram, ozellikler, google_place_id, konum_kaynagi")
+      .eq("id", id).single<Pick<OkulDetay, "cinsiyet" | "adres" | "telefon" | "web" | "instagram" | "ozellikler" | "google_place_id" | "konum_kaynagi">>(),
     db.from("lgs_sonuclari").select("yil, taban_puan, taban_yuzdelik, kontenjan")
       .eq("okul_id", id).order("yil", { ascending: false }),
     db.from("universite_yerlestirmeleri")

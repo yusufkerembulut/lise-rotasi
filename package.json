@@ -12,7 +12,8 @@
     "sql:birlestir": "bash scripts/sql-birlestir.sh",
     "veri:aktar": "node --env-file-if-exists=.env.local scripts/veri-aktar.mjs",
     "veri:cek": "python3 scripts/veri_cek.py",
-    "olanak:aktar": "node --env-file-if-exists=.env.local scripts/olanak-aktar.mjs"
+    "olanak:aktar": "node --env-file-if-exists=.env.local scripts/olanak-aktar.mjs",
+    "osm:aktar": "node --env-file-if-exists=.env.local scripts/osm-aktar.mjs"
   },
   "engines": {
     "node": ">=20.9"

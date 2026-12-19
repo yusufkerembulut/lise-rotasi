@@ -34,6 +34,11 @@ export async function generateMetadata({ params }: Parametre): Promise<Metadata>
   };
 }
 
+const KONUM_KAYNAGI: Record<string, React.ReactNode> = {
+  meb_sitesi: "okulun kendi sitesindeki haritadan",
+  osm: <>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap katkıcıları</a></>,
+  google: "Google Haritalar",
+};
 const CINSIYET: Record<string, string> = { karma: "Kız/Erkek (karma)", kiz: "Kız", erkek: "Erkek" };
 
 export default async function OkulSayfasi({ params }: Parametre) {
@@ -183,7 +188,12 @@ function OkulHakkinda({ o }: { o: OkulDetay }) {
     : null;
   const satirlar: [string, React.ReactNode][] = [
     ["Adres", o.adres],
-    ["Konum", o.lat != null && o.lng != null ? <span className="sayi">{o.lat.toFixed(5)}° K, {o.lng.toFixed(5)}° D</span> : null],
+    ["Konum", o.lat != null && o.lng != null ? (
+      <>
+        <span className="sayi">{o.lat.toFixed(5)}° K, {o.lng.toFixed(5)}° D</span>
+        {KONUM_KAYNAGI[o.konum_kaynagi ?? ""] && <small className="konum-kay"> · {KONUM_KAYNAGI[o.konum_kaynagi!]}</small>}
+      </>
+    ) : null],
     ["Telefon", o.telefon ? <a href={`tel:${o.telefon.replace(/[^\d+]/g, "")}`}>{o.telefon}</a> : null],
     ["Öğrenim", ogrenim || null],
     ["Yabancı dil", o.yabanci_dil],

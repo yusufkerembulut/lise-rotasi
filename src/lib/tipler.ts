@@ -49,6 +49,7 @@ export type OkulDetay = OkulOzet & {
   cinsiyet: string | null; adres: string | null;
   telefon: string | null; web: string | null; instagram: string | null;
   ozellikler: string[]; google_place_id: string | null;
+  konum_kaynagi: "google" | "elle" | "ilce_merkezi" | "meb_sitesi" | "osm" | null;
   sonuclar: LgsSonucu[]; universite: UniversiteYerlesmesi[]; yorumlar: Yorum[];
   site: OkulSitesi | null;
   /** Yorumların yazıldığı satır: okulun en küçük id'li programı. */
