@@ -299,13 +299,13 @@ function YanYana({ okullar, b }: { okullar: KarsiOkul[]; b: Baglam }) {
                 { deger: (o) => olcutBul("ogretmen").deger(o, b), buyukIyi: false })}
               {satir("Proje ve etkinlikler", (o) => olcutBul("olanak").yaz(o, b),
                 { deger: (o) => olcutBul("olanak").deger(o, b), buyukIyi: true })}
-              {PROGRAMLAR.filter((p) => okullar.some((o) => o.site?.programlar[p.ad])).map((p) =>
-                satir(p.ad, (o) => (!o.site ? "bilinmiyor" : o.site.programlar[p.ad] ? <span className="ks-var">✓ Var</span> : "Sitede yok")),
+              {PROGRAMLAR.map((p) =>
+                satir(p.ad, (o) => (!o.site ? "bilinmiyor" : o.site.programlar[p.ad] ? <span className="ks-var">✓ Var</span> : "Okulun sitesinde geçmiyor")),
               )}
               {satir("Spor takımları", (o) => {
                 if (!o.site) return "bilinmiyor";
                 const sp = Object.keys(o.site.sporlar);
-                return sp.length ? sp.join(", ") : "Sitede yok";
+                return sp.length ? sp.join(", ") : "Okulun sitesinde geçmiyor";
               })}
               {satir("Site en son güncellendi", (o) => {
                 const g = o.site && guncellik(o.site);

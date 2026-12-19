@@ -260,9 +260,9 @@ function Olanaklar({ site }: { site: OkulSitesi | null }) {
               <span>
                 <b>{p.ad}</b> <small>{p.aciklama}</small>
                 {k ? (
-                  <details><summary>Sitede nerede geçiyor?</summary><q>{k.kanit}</q> <small>({k.sayfa})</small></details>
+                  <details><summary>Okulun sitesinde nerede geçiyor?</summary><q>{k.kanit}</q> <small>({k.sayfa})</small></details>
                 ) : (
-                  <small className="ol-bil">Sitede bulunamadı</small>
+                  <small className="ol-bil">Okulun sitesinde geçmiyor</small>
                 )}
               </span>
             </li>
@@ -274,7 +274,7 @@ function Olanaklar({ site }: { site: OkulSitesi | null }) {
       {sporlar.length ? (
         <div className="pills">{sporlar.map((x) => <span key={x}>{x}</span>)}</div>
       ) : (
-        <p className="ol-bil">Sitede spor bilgisi bulunamadı.</p>
+        <p className="ol-bil">Okulun sitesinde spor takımı geçmiyor.</p>
       )}
 
       {fiziki.length > 0 && (
