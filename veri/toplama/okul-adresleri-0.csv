@@ -12,10 +12,10 @@ Adana;Seyhan;Adana Kıvanç Anadolu İmam Hatip Lisesi;adanaihl;111823;bulundu
 Adana;Seyhan;Adana Seyhan Şehit Bora Süelkan Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Adana;Seyhan;Gazi Anadolu Lisesi;;;bulunamadı
 Adana;Seyhan;Seyhan Borsa İstanbul Fen Lisesi;;;bulunamadı
-Adana;Seyhan;Tepebağ Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
+Adana;Seyhan;Tepebağ Kız Anadolu İmam Hatip Lisesi;tepebagihl;363828;bulundu
 Adana;Yüreğir;75.Yıl Anadolu Lisesi;;;bulunamadı
 Adana;Yüreğir;Karşıyaka Atatürk Anadolu Lisesi;kaal01;767207;bulundu
-Adana;Yüreğir;Seyhan Rotary Anadolu Lisesi;;;bulunamadı
+Adana;Yüreğir;Seyhan Rotary Anadolu Lisesi;sral;323528;bulundu
 Adana;Yüreğir;Yüreğir Halıcılar Anadolu Lisesi;;;bulunamadı
 Adana;Çukurova;Adana Kız Lisesi;adanakizlisesi;973792;bulundu
 Adana;Çukurova;Kurttepe Şehit Ali Öztaş Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -59,7 +59,7 @@ Amasya;Merkez;Şehit Gültekin Tırpan Mesleki ve Teknik Anadolu Lisesi;;;buluna
 Amasya;Merzifon;Merzifon Fen Lisesi;merzifonfenlisesi;973669;bulundu
 Amasya;Merzifon;Şehit Ahmet Özsoy Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Amasya;Suluova;Şehit Osman Karakuş Anadolu İmam Hatip Lisesi;suluovasehitosmankarakusaihl;117988;bulundu
-Amasya;Taşova;Şehit Bekir Özdemir Anadolu İmam Hatip Lisesi;;;bulunamadı
+Amasya;Taşova;Şehit Bekir Özdemir Anadolu İmam Hatip Lisesi;tasovaimamhatip;118144;bulundu
 Ankara;Akyurt;Muhammed Hamdi Yazır Anadolu İmam Hatip Lisesi;muhammedhamdiyaziraihl;762620;bulundu
 Ankara;Altındağ;Altındağ Anadolu İmam Hatip Lisesi;altindaganadoluimamhatiplisesi;761644;bulundu
 Ankara;Altındağ;Altındağ Yıldırım Beyazıt Fen Lisesi;;;bulunamadı
@@ -77,13 +77,13 @@ Ankara;Etimesgut;Elvanköy Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi;elva
 Ankara;Etimesgut;Etimesgut Şehit Kaymakam Muhammed Fatih Safitürk Anadolu İmam Hatip Lisesi;;;bulunamadı
 Ankara;Etimesgut;Sezai Karakoç Anadolu Lisesi;;;bulunamadı
 Ankara;Etimesgut;Şehit Oğuzhan Yaşar Anadolu Lisesi;sehitoguzhanyasaranadolulisesi;964415;bulundu
-Ankara;Gölbaşı;Gölbaşı Anadolu Lisesi;;;bulunamadı
-Ankara;Gölbaşı;Karaali Tarım Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+Ankara;Gölbaşı;Gölbaşı Anadolu Lisesi;gal;300936;bulundu
+Ankara;Gölbaşı;Karaali Tarım Mesleki ve Teknik Anadolu Lisesi;karaalimtal;767584;bulundu
 Ankara;Gölbaşı;Mogan Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Gölbaşı;Şehit Sebahattin Koçak Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Ankara;Haymana;Haymana Anadolu İmam Hatip Lisesi;haymanaaihl;372851;bulundu
 Ankara;Kahramankazan;Kahramankazan Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
-Ankara;Kalecik;Mehmet Doğan Fen Lisesi;;;bulunamadı
+Ankara;Kalecik;Mehmet Doğan Fen Lisesi;mdfl;965144;bulundu
 Ankara;Keçiören;Atatürk Anadolu İmam Hatip Lisesi;ataturkaihl;763549;bulundu
 Ankara;Keçiören;Aydınlıkevler Ticaret Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Keçiören;Bağlum Şehit Yakup Çapat Anadolu İmam Hatip Lisesi;baglumsehityakupcapataihl;751695;bulundu
@@ -91,13 +91,13 @@ Ankara;Keçiören;Kanuni Mesleki ve Teknik Anadolu Lisesi;kanunimtal;745616;bulu
 Ankara;Keçiören;Keçiören Sosyal Bilimler Lisesi;keciorensbl;765381;bulundu
 Ankara;Keçiören;Keçiören İbn-i Sina Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Keçiören;Mustafa Asım Köksal Anadolu İmam Hatip Lisesi;;;bulunamadı
-Ankara;Keçiören;Vecihi Hürkuş Anadolu lisesi;;;bulunamadı
+Ankara;Keçiören;Vecihi Hürkuş Anadolu lisesi;vhal;218216;bulundu
 Ankara;Keçiören;Şehit Mehmet Karakaşoğlu Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Kızılcahamam;TUSAŞ Şehit Hakan Gülşen Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Mamak;Abidinpaşa Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Mamak;Başkent Anadolu Lisesi;baskentanadolulisesi;972475;bulundu
-Ankara;Mamak;Mamak Anadolu İmam Hatip Lisesi;;;bulunamadı
-Ankara;Mamak;Ortatepe Anadolu İmam Hatip Lisesi;;;bulunamadı
+Ankara;Mamak;Mamak Anadolu İmam Hatip Lisesi;mamakimamhatip;122006;bulundu
+Ankara;Mamak;Ortatepe Anadolu İmam Hatip Lisesi;ortatepeihl;241141;bulundu
 Ankara;Mamak;Prof. Dr. Rağıp Üner Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Mamak;Yavuz Sultan Selim Anadolu Lisesi;;;bulunamadı
 Ankara;Nallıhan;Bilal Güngör Fen Lisesi;nallihanbgfl;964564;bulundu
@@ -109,7 +109,7 @@ Ankara;Pursaklar;Pursaklar Anadolu İmam Hatip Lisesi;pursaklaraihl;969356;bulun
 Ankara;Pursaklar;Pursaklar Kız Mesleki ve Teknik Anadolu Lisesi;pursaklarmtal;973123;bulundu
 Ankara;Sincan;Başkent OSB Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Sincan;Fatih Anadolu Lisesi;sincananadolulisesi;122449;bulundu
-Ankara;Sincan;Sincan Ahmet Andiçen Ticaret Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+Ankara;Sincan;Sincan Ahmet Andiçen Ticaret Mesleki ve Teknik Anadolu Lisesi;ahmetandicenmtal;256625;bulundu
 Ankara;Sincan;Sincan Anadolu İmam Hatip Lisesi;sincanaihl;122486;bulundu
 Ankara;Sincan;Şehit Erdal Koçak Mesleki ve Teknik Anadolu Lisesi;sehiterdalkocakmtal;122450;bulundu
 Ankara;Yenimahalle;ASELSAN Mesleki ve Teknik Anadolu Lisesi;aselsanmtal;765999;bulundu
@@ -119,19 +119,19 @@ Ankara;Yenimahalle;Gazi Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Yenimahalle;Mimar Sinan Mesleki ve Teknik Anadolu Lisesi;mimarsinanmtal;123168;bulundu
 Ankara;Yenimahalle;Necip Fazıl Kısakürek Anadolu İmam Hatip Lisesi;;;bulunamadı
 Ankara;Yenimahalle;Ostim Şehit Alper Zor Mesleki ve Teknik Anadolu Lisesi;ostimsehitalperzormtal;876805;bulundu
-Ankara;Yenimahalle;Tevfik İleri Anadolu İmam Hatip Lisesi;;;bulunamadı
+Ankara;Yenimahalle;Tevfik İleri Anadolu İmam Hatip Lisesi;tevfikileriihl;123264;bulundu
 Ankara;Yenimahalle;Yenimahalle Fen Lisesi;yenimahallefenlisesi;768991;bulundu
 Ankara;Yenimahalle;Yenimahalle Şehit Mehmet Şengül Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Yenimahalle;Şehit Cengiz Polat Anadolu İmam Hatip Lisesi;;;bulunamadı
 Ankara;Yenimahalle;Şehit Ömer Halisdemir Anadolu İmam Hatip Lisesi;;;bulunamadı
 Ankara;Çankaya;Ankara Fen Lisesi;ankarafenlisesi;119664;bulundu
-Ankara;Çankaya;Ayhan Sümer Anadolu Lisesi;;;bulunamadı
+Ankara;Çankaya;Ayhan Sümer Anadolu Lisesi;ayhansumeranadolu;967210;bulundu
 Ankara;Çankaya;Balgat Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Çankaya;Borsa İstanbul Mehmet Akif Ersoy Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Çankaya;Dr.Binnaz Ege-Dr.Rıdvan Ege Anadolu Lisesi;;;bulunamadı
 Ankara;Çankaya;Hacı Ömer Tarman Anadolu Lisesi;hotal;352317;bulundu
 Ankara;Çankaya;Mehmet Emin Resulzade Anadolu Lisesi;mehmeteminresulzadeal;300159;bulundu
-Ankara;Çankaya;Prof. Dr. Aziz Sancar Fen Lisesi;;;bulunamadı
+Ankara;Çankaya;Prof. Dr. Aziz Sancar Fen Lisesi;azizsancarfenlisesi;768963;bulundu
 Ankara;Çankaya;Türk Telekom Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Ankara;Çankaya;Özel Harekat Şehitleri Anadolu İmam Hatip Lisesi;ozelharekatsehitleriaihl;762142;bulundu
 Ankara;Çankaya;Ümitköy Anadolu İmam Hatip Lisesi;;;bulunamadı
@@ -164,14 +164,14 @@ Antalya;Konyaaltı;Hayme Ana Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Antalya;Konyaaltı;Konyaaltı Mehmet Zeki Balcı Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Antalya;Korkuteli;Şehit Yasin Naci Ağaroğlu Anadolu İmam Hatip Lisesi;;;bulunamadı
 Antalya;Kumluca;Kumluca Anadolu İmam Hatip Lisesi;kumlucaihl;124843;bulundu
-Antalya;Manavgat;Manavgat Anadolu Lisesi;;;bulunamadı
+Antalya;Manavgat;Manavgat Anadolu Lisesi;manavgatanadolu;280925;bulundu
 Antalya;Manavgat;Manavgat Evliya Çelebi Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Antalya;Manavgat;Mehmet Akif Ersoy Anadolu Lisesi;mehmetakifersoyanadolulisesi;767157;bulundu
 Antalya;Manavgat;Şule-Muzaffer Büyük Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Antalya;Muratpaşa;Antalya Anadolu Lisesi;;;bulunamadı
+Antalya;Muratpaşa;Antalya Anadolu Lisesi;aal;969463;bulundu
 Antalya;Muratpaşa;Antalya Barosu Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Antalya;Muratpaşa;Antalya Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Antalya;Muratpaşa;Falez Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+Antalya;Muratpaşa;Falez Turizm Mesleki ve Teknik Anadolu Lisesi;falezmtal;969917;bulundu
 Antalya;Muratpaşa;Tez-Tur Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Antalya;Serik;Ertuğrul Gazi Anadolu Lisesi;serikertugrulgazianadolulisesi;765267;bulundu
 Antalya;Serik;Serik Borsa İstanbul Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -190,9 +190,9 @@ Aydın;Efeler;Adnan Menderes Anadolu İmam Hatip Lisesi;;;bulunamadı
 Aydın;Efeler;Aydın Lisesi;aydinlisesi;967667;bulundu
 Aydın;Efeler;Aydın Sosyal Bilimler Lisesi;aydinsbl;962150;bulundu
 Aydın;Efeler;Mimar Sinan Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Aydın;Germencik;Ortaklar Fen Lisesi;;;bulunamadı
+Aydın;Germencik;Ortaklar Fen Lisesi;ofl;757853;bulundu
 Aydın;Kuşadası;Kuşadası Makbule Hasan Uçar Anadolu Lisesi;;;bulunamadı
-Aydın;Nazilli;Nazilli Anadolu Lisesi;;;bulunamadı
+Aydın;Nazilli;Nazilli Anadolu Lisesi;nal;127382;bulundu
 Aydın;Nazilli;Nazilli Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Aydın;Söke;Söke Fen Lisesi;;;bulunamadı
 Aydın;Çine;Çine Anadolu İmam Hatip Lisesi;;;bulunamadı
@@ -210,9 +210,9 @@ Balıkesir;Altıeylül;100. Yıl Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Balıkesir;Altıeylül;Gülser-Mehmet Bolluk Anadolu Lisesi;;;bulunamadı
 Balıkesir;Altıeylül;Organize Sanayi Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Balıkesir;Ayvalık;Ayvalık Zeynep Perkit Fen Lisesi;ayvalikzeynepperkitfenlisesi;776228;bulundu
-Balıkesir;Ayvalık;Ustalı Anadolu İmam Hatip Lisesi;;;bulunamadı
+Balıkesir;Ayvalık;Ustalı Anadolu İmam Hatip Lisesi;ustaliihl;761373;bulundu
 Balıkesir;Bandırma;Bandırma Yavuz Sultan Selim Anadolu Lisesi;;;bulunamadı
-Balıkesir;Bandırma;Enerjisa Bandırma Fen Lisesi;;;bulunamadı
+Balıkesir;Bandırma;Enerjisa Bandırma Fen Lisesi;ebfl;972634;bulundu
 Balıkesir;Bigadiç;Bigadiç Mesleki ve Teknik Anadolu Lisesi;bigadicmtal;906940;bulundu
 Balıkesir;Burhaniye;Burhaniye Kuvâ-yı Milliye Fen Lisesi;burhaniyekuvayimilliyefenlisesi;766120;bulundu
 Balıkesir;Dursunbey;Dursunbey Sarı Hoca Anadolu İmam Hatip Lisesi;dursunbeyihl;129116;bulundu
@@ -223,7 +223,7 @@ Balıkesir;Gönen;Gönen Ömer Seyfettin Fen Lisesi;;;bulunamadı
 Balıkesir;Karesi;Balıkesir Anadolu İmam Hatip Lisesi;balikesirihl;128184;bulundu
 Balıkesir;Karesi;Balıkesir Lisesi;balikesirlisesi;972798;bulundu
 Balıkesir;Karesi;Gazi Mustafa Kemal Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Balıkesir;Karesi;Sırrı Yırcalı Anadolu Lisesi;;;bulunamadı
+Balıkesir;Karesi;Sırrı Yırcalı Anadolu Lisesi;syal;128135;bulundu
 Balıkesir;Karesi;Şehit Turgut Solak Fen Lisesi;;;bulunamadı
 Balıkesir;Manyas;Salur Mesleki ve Teknik Anadolu Lisesi;salurmtal;377651;bulundu
 Balıkesir;Susurluk;Susurluk Anadolu Lisesi;susurlukanadolulisesi;130383;bulundu
@@ -255,7 +255,7 @@ Bingöl;Merkez;Yunus Emre Anadolu Lisesi;;;bulunamadı
 Bingöl;Solhan;Solhan Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Bitlis;Ahlat;Ahlat Selçuklu Fen Lisesi;ahlatselcuklufenlisesi;750757;bulundu
 Bitlis;Merkez;Bitlis Said Nursi Anadolu İmam Hatip Lisesi;saidnursiaihl;131878;bulundu
-Bitlis;Merkez;Hikmet Kiler Fen Lisesi;;;bulunamadı
+Bitlis;Merkez;Hikmet Kiler Fen Lisesi;hkfl;966309;bulundu
 Bitlis;Tatvan;Sadullah Gencer Sosyal Bilimler Lisesi;;;bulunamadı
 Bitlis;Tatvan;Tatvan Fen Lisesi;tatvanfenlisesi;967462;bulundu
 Bitlis;Tatvan;Tatvan Mesleki ve Teknik Anadolu Lisesi;tatvanmtal;965564;bulundu
@@ -263,25 +263,25 @@ Bolu;Gerede;Gerede Fen Lisesi;geredefenlisesi;759721;bulundu
 Bolu;Mengen;Aşcılar Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Bolu;Merkez;Bolu Anadolu İmam Hatip Lisesi;;;bulunamadı
 Bolu;Merkez;Bolu Sosyal Bilimler Lisesi;bolusbl;244013;bulundu
-Bolu;Merkez;İzzet Baysal Anadolu Lisesi;;;bulunamadı
+Bolu;Merkez;İzzet Baysal Anadolu Lisesi;ibal;223444;bulundu
 Burdur;Bucak;Bucak Adem Tolunay Fen Lisesi;;;bulunamadı
 Burdur;Bucak;Mehmet Cadıl Anadolu Lisesi;;;bulunamadı
-Burdur;Gölhisar;Gölhisar Fen Lisesi;;;bulunamadı
+Burdur;Gölhisar;Gölhisar Fen Lisesi;gfl;760029;bulundu
 Burdur;Merkez;15 Temmuz Şehitler Anadolu Lisesi;;;bulunamadı
 Burdur;Merkez;Ercan Akın Fen Lisesi;ercanakinfenlisesi;972195;bulundu
 Burdur;Merkez;Recep Tayyip Erdoğan Anadolu İmam Hatip Lisesi;;;bulunamadı
 Burdur;Tefenni;Barutlusu Şehit Ömer Kızılkaya Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Bursa;Gemlik;Gemlik Fen Lisesi;gemlikfenlisesi;774024;bulundu
-Bursa;Gemlik;Gemport Gemlik Anadolu Lisesi;;;bulunamadı
+Bursa;Gemlik;Gemport Gemlik Anadolu Lisesi;ggal;135075;bulundu
 Bursa;Gürsu;Yıldız Anadolu Lisesi;yildizanadolulisesi;966104;bulundu
 Bursa;Karacabey;Karacabey Anadolu İmam Hatip Lisesi;karacabeyihl;135482;bulundu
 Bursa;Karacabey;Karacabey Ulviye Matlı Fen Lisesi;karacabeyfenlisesi;750300;bulundu
 Bursa;Kestel;Şehit Emre Karaaslan Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Bursa;Mudanya;Turhan Tayan Anadolu Lisesi;;;bulunamadı
+Bursa;Mudanya;Turhan Tayan Anadolu Lisesi;ttal;970494;bulundu
 Bursa;Mustafakemalpaşa;Mustafakemalpaşa Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Bursa;Mustafakemalpaşa;İbrahim Önal Fen Lisesi;ibrahimonalfenlisesi;253371;bulundu
 Bursa;Nilüfer;Ali Kuşçu Anadolu İmam Hatip Lisesi;alikuscuaihl;761223;bulundu
-Bursa;Nilüfer;Havva Aslanoba Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+Bursa;Nilüfer;Havva Aslanoba Turizm Mesleki ve Teknik Anadolu Lisesi;havvaaslanobamtal;748554;bulundu
 Bursa;Nilüfer;M. Kemal Coşkunöz Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Bursa;Nilüfer;Nilüfer Borsa İstanbul Fen Lisesi;niluferborsaistanbulfenlisesi;974049;bulundu
 Bursa;Nilüfer;Tofaş Fen Lisesi;;;bulunamadı
@@ -294,18 +294,18 @@ Bursa;Osmangazi;Bursa Kız Lisesi;;;bulunamadı
 Bursa;Osmangazi;Cavit Çağlar Mesleki ve Teknik Anadolu Lisesi;cavitcaglarmtal;763032;bulundu
 Bursa;Osmangazi;Gökmen Uzay Havacılık Eğitim Merkezi (GUHEM) Havacılık ve Uzay Teknolojileri Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Bursa;Osmangazi;Hürriyet Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Bursa;Osmangazi;Muradiye Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+Bursa;Osmangazi;Muradiye Turizm Mesleki ve Teknik Anadolu Lisesi;muradiyemtal;134846;bulundu
 Bursa;Osmangazi;Necatibey Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Bursa;Osmangazi;Osmangazi Gazi Anadolu Lisesi;;;bulunamadı
 Bursa;Osmangazi;Türk Eğitim Vakfı Hayri Tokaman Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Bursa;Osmangazi;Öztimurlar Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Bursa;Osmangazi;Şehit Hakan Ünver Mesleki ve Teknik Anadolu Lisesi;sehithakanunvermtal;758332;bulundu
-Bursa;Osmangazi;Şükrü Şankaya Anadolu Lisesi;;;bulunamadı
+Bursa;Osmangazi;Şükrü Şankaya Anadolu Lisesi;ssal;316530;bulundu
 Bursa;Yenişehir;Yenişehir Şişecam Mesleki ve Teknik Anadolu Lisesi;sisecammtal;136152;bulundu
 Bursa;Yıldırım;Bursa Ahmet Vefik Paşa Anadolu Lisesi;;;bulunamadı
 Bursa;Yıldırım;Bursa İpekçilik Anadolu İmam Hatip Lisesi;;;bulunamadı
 Bursa;Yıldırım;Mimar Sinan Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Bursa;Yıldırım;Yeşil Devlet Hatun Anadolu İmam Hatip Lisesi;;;bulunamadı
+Bursa;Yıldırım;Yeşil Devlet Hatun Anadolu İmam Hatip Lisesi;devlethatunaihl;973970;bulundu
 Bursa;Yıldırım;Yıldırım Fen Lisesi;yildirimfenlisesi;776241;bulundu
 Bursa;İnegöl;Hacı Sevim Yıldız-1 Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Bursa;İnegöl;Hacı Sevim Yıldız-4 Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -322,7 +322,7 @@ Denizli;Merkezefendi;Necla-Ergun Abalıoğlu Ticaret Mesleki ve Teknik Anadolu L
 Denizli;Merkezefendi;İbrahim Cinkaya Sosyal Bilimler Lisesi;ibrahimcinkayasbl;974001;bulundu
 Denizli;Pamukkale;Atatürk Mesleki ve Teknik Anadolu Lisesi;pamukkalemtal;966518;bulundu
 Denizli;Pamukkale;Gülay Kaynak Sarıkaya Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Denizli;Pamukkale;Osman Aydınlı Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+Denizli;Pamukkale;Osman Aydınlı Kız Mesleki ve Teknik Anadolu Lisesi;osmanaydinlimtal;748890;bulundu
 Denizli;Pamukkale;Sema-Abdurrahman Karamanlıoğlu Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Denizli;Tavas;Tavas Anadolu İmam Hatip Lisesi;tavasihl;141691;bulundu
 Denizli;Çivril;Çivril Anadolu İmam Hatip Lisesi;civrilaihl;340136;bulundu
@@ -368,7 +368,7 @@ Elazığ;Merkez;Cumhuriyet Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Elazığ;Merkez;Elazığ Anadolu Lisesi;elaziganadolulisesi;144609;bulundu
 Elazığ;Merkez;Elazığ Lisesi;elaziglisesi;973782;bulundu
 Elazığ;Merkez;Gazi Mesleki ve Teknik Anadolu Lisesi;gazimtal;144610;bulundu
-Elazığ;Merkez;Kaya Karakaya Fen Lisesi;;;bulunamadı
+Elazığ;Merkez;Kaya Karakaya Fen Lisesi;karakayafenlisesi;811855;bulundu
 Elazığ;Merkez;Necip Güngör KISAPARMAK Ticaret Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Elazığ;Merkez;Şehit Eyyüp Oğuz Anadolu İmam Hatip Lisesi;;;bulunamadı
 Erzincan;Merkez;15 Temmuz Şehitleri Anadolu İmam Hatip Lisesi;;;bulunamadı
@@ -400,8 +400,8 @@ Eskişehir;Tepebaşı;Cemal Mümtaz Sosyal Bilimler Lisesi;cmsbl;967797;bulundu
 Eskişehir;Tepebaşı;Eskişehir Anadolu Lisesi;eskisehiranadolulisesi;967985;bulundu
 Eskişehir;Tepebaşı;Sabiha Gökçen Mesleki ve Teknik Anadolu Lisesi;sabihagokcenmtal;967492;bulundu
 Eskişehir;Tepebaşı;Şehit Mehmet Şengül Fen Lisesi;smsfl;762455;bulundu
-Gaziantep;Nizip;Abdulhamit Han Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
-Gaziantep;Nizip;Hasan Çapan Anadolu Lisesi;;;bulunamadı
+Gaziantep;Nizip;Abdulhamit Han Kız Anadolu İmam Hatip Lisesi;abdulhamithanaihl;758719;bulundu
+Gaziantep;Nizip;Hasan Çapan Anadolu Lisesi;hcal;218290;bulundu
 Gaziantep;Nizip;Necibe Kemal Akdoğan Anadolu İmam Hatip Lisesi;necibekemalakdoganaihl;760016;bulundu
 Gaziantep;Nizip;Nizip Fen Lisesi;nizipfenlisesi;973934;bulundu
 Gaziantep;Nizip;Nizip Sosyal Bilimler Lisesi;nizipsosyalbilimlerlisesi;970956;bulundu
@@ -413,7 +413,7 @@ Gaziantep;Şahinbey;Bedreddin Ayni Anadolu İmam Hatip Lisesi;;;bulunamadı
 Gaziantep;Şahinbey;Borsa İstanbul Anadolu Lisesi;;;bulunamadı
 Gaziantep;Şahinbey;Gülşen Batar Anadolu Lisesi;gulsenbataranadolulisesi;751207;bulundu
 Gaziantep;Şahinbey;Mehmet Rüştü Uzel Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Gaziantep;Şahinbey;Mustafa Gürbüz Necat Bayel Anadolu Lisesi;;;bulunamadı
+Gaziantep;Şahinbey;Mustafa Gürbüz Necat Bayel Anadolu Lisesi;bayelanadolu;964226;bulundu
 Gaziantep;Şahinbey;Sevinç Bahattin Teymur Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Gaziantep;Şahinbey;Uluslararası Gaziantep Anadolu İmam Hatip Lisesi;uluslararasigaziantepaihl;768297;bulundu
 Gaziantep;Şahinbey;Şahinbey Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -426,7 +426,7 @@ Gaziantep;Şehitkamil;Gaziantep Anadolu Lisesi;gaziantepanadolulisesi;149613;bul
 Gaziantep;Şehitkamil;Hacı Sani Konukoğlu Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Gaziantep;Şehitkamil;Kanuni Sultan Süleyman Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Gaziantep;Şehitkamil;Mehmet Akif Ersoy Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Gaziantep;Şehitkamil;Servi Erdemoğlu Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+Gaziantep;Şehitkamil;Servi Erdemoğlu Kız Mesleki ve Teknik Anadolu Lisesi;servierdemoglumtal;974495;bulundu
 Gaziantep;Şehitkamil;Vehbi Dinçerler Fen Lisesi;;;bulunamadı
 Gaziantep;Şehitkamil;Şehit Mehmet Demir Kız Anadolu İmam Hatip Lisesi;smdkaihl;762173;bulundu
 Gaziantep;Şehitkamil;Şehitkamil Belediyesi Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
@@ -457,24 +457,24 @@ Hatay;Antakya;Antakya Hz.Ayşe Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Hatay;Antakya;Habib-i Neccar Kız Anadolu İmam Hatip Lisesi;habibineccarkizaihl;757001;bulundu
 Hatay;Antakya;Hatay Besim Ömer Akalın Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Hatay;Antakya;Hatay Fen Lisesi;hatayfenlisesi;970502;bulundu
-Hatay;Antakya;Hatay Sosyal Bilimler Lisesi;;;bulunamadı
+Hatay;Antakya;Hatay Sosyal Bilimler Lisesi;hsbl;757842;bulundu
 Hatay;Antakya;Hüsnü Özyeğin Anadolu Lisesi;husnuozyeginanadolulisesi;153548;bulundu
 Hatay;Antakya;Yıldız-Selahattin Mıstıkoğlu Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Hatay;Arsuz;Ayla-Naci Uyar Anadolu Lisesi;aylanaciuyaral;750269;bulundu
 Hatay;Defne;Selim Nevzat Şahin Anadolu Lisesi;snsal;325983;bulundu
 Hatay;Dörtyol;Dörtyol Cennet Ana Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Hatay;Dörtyol;Dörtyol Mevlana Anadolu İmam Hatip Lisesi;;;bulunamadı
-Hatay;Dörtyol;Süleyman Demirel Anadolu Lisesi;;;bulunamadı
+Hatay;Dörtyol;Süleyman Demirel Anadolu Lisesi;sdal;345284;bulundu
 Hatay;Erzin;Erzin Fen Lisesi;erzinfenlisesi;774105;bulundu
 Hatay;Hassa;Ardıçlı Anadolu Lisesi;;;bulunamadı
-Hatay;Kırıkhan;Naim Atakaş Anadolu Lisesi;;;bulunamadı
+Hatay;Kırıkhan;Naim Atakaş Anadolu Lisesi;naal;218312;bulundu
 Hatay;Kırıkhan;Zübeyde Hanım Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Hatay;Payas;Payas Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Hatay;Reyhanlı;Mehmet Fatih Tosyalı Anadolu İmam Hatip Lisesi;reyhanliihl;373043;bulundu
 Hatay;Reyhanlı;Yahya Turan Fen Lisesi;;;bulunamadı
 Hatay;Samandağ;Adem Nural Mesleki ve Teknik Anadolu Lisesi;ademnuralmtal;971958;bulundu
 Hatay;Samandağ;Samandağ Atatürk Anadolu Lisesi;samandagataturkal;972853;bulundu
-Hatay;İskenderun;Sefa Atakaş Denizcilik Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+Hatay;İskenderun;Sefa Atakaş Denizcilik Mesleki ve Teknik Anadolu Lisesi;sefaatakasmtal;970013;bulundu
 Hatay;İskenderun;İskenderun Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Hatay;İskenderun;İskenderun Tosçelik Fen Lisesi;toscelikfenlisesi;965080;bulundu
 Isparta;Gönen;Gönen Fen Lisesi;gonenfenlisesi;758480;bulundu
@@ -501,7 +501,7 @@ Kahramanmaraş;Onikişubat;Kahramanmaraş Fen Lisesi;;;bulunamadı
 Kahramanmaraş;Onikişubat;Kahramanmaraş Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Kahramanmaraş;Onikişubat;Kahramanmaraş TOBB Fen Lisesi;;;bulunamadı
 Kahramanmaraş;Onikişubat;Nezihe Öksüz Mesleki ve Teknik Anadolu Lisesi;neziheoksuzmtal;967792;bulundu
-Kahramanmaraş;Onikişubat;Çukurova Elektrik Anadolu Lisesi;;;bulunamadı
+Kahramanmaraş;Onikişubat;Çukurova Elektrik Anadolu Lisesi;ceal;184157;bulundu
 Kahramanmaraş;Onikişubat;Şehit İdari Ataşe Galip Özmen Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Kahramanmaraş;Türkoğlu;Yedi Güzel Adam Anadolu İmam Hatip Lisesi;;;bulunamadı
 Karabük;Merkez;Demir Çelik Anadolu Lisesi;;;bulunamadı
@@ -512,14 +512,14 @@ Karabük;Safranbolu;Şehit Murat Akdemir Anadolu İmam Hatip Lisesi;sehitmuratak
 Karaman;Ermenek;Ermenek Uysal-Hasan Kalan Fen Lisesi;ermenekfenlisesi;974082;bulundu
 Karaman;Merkez;Ahi Evran Ticaret Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Karaman;Merkez;Karaman Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Karaman;Merkez;Prof. Dr. Ömer Dinçer Anadolu İmam Hatip Lisesi;;;bulunamadı
+Karaman;Merkez;Prof. Dr. Ömer Dinçer Anadolu İmam Hatip Lisesi;omerdinceraihl;758207;bulundu
 Karaman;Merkez;Türkiye Odalar ve Borsalar Birliği Fen Lisesi;karamanfen;322261;bulundu
-Kars;Arpaçay;Mihralibey Anadolu İmam Hatip Lisesi;;;bulunamadı
+Kars;Arpaçay;Mihralibey Anadolu İmam Hatip Lisesi;arpacayimamhatip;974754;bulundu
 Kars;Kağızman;Kağızman Anadolu İmam Hatip Lisesi;kagizmanihl;972460;bulundu
 Kars;Merkez;Haydar Aliyev Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Kars;Merkez;Kars Alpaslan Anadolu Lisesi;karsalpaslananadolulisesi;973815;bulundu
 Kars;Merkez;Kars Fen Lisesi;karsfenlisesi;324152;bulundu
-Kars;Sarıkamış;Sarıkamış Anadolu İmam Hatip Lisesi;;;bulunamadı
+Kars;Sarıkamış;Sarıkamış Anadolu İmam Hatip Lisesi;sarikamisimamhatip;167789;bulundu
 Kastamonu;Cide;Şehit Onur Ensar Ayanoğlu Anadolu İmam Hatip Lisesi;cideaihl;168555;bulundu
 Kastamonu;Merkez;Hüma Hatun Kız Anadolu İmam Hatip Lisesi;hhkaihl;763548;bulundu
 Kastamonu;Merkez;Kastamonu Fen Lisesi;kastamonufenlisesi;953939;bulundu
@@ -533,7 +533,7 @@ Kayseri;Develi;Develi Borsa İstanbul Fen Lisesi;develifen;950648;bulundu
 Kayseri;Kocasinan;Arif Molu Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Kayseri;Kocasinan;Nuh Mehmet Küçükçalık Anadolu Lisesi;;;bulunamadı
 Kayseri;Kocasinan;Sami Yangın Anadolu Lisesi;samiyanginal;323803;bulundu
-Kayseri;Kocasinan;Taceddin Veli Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
+Kayseri;Kocasinan;Taceddin Veli Kız Anadolu İmam Hatip Lisesi;taceddinveliaihl;759652;bulundu
 Kayseri;Kocasinan;Şehit Ömer Halisdemir Anadolu İmam Hatip Lisesi;sehitomerhalisdemiraihl;972172;bulundu
 Kayseri;Melikgazi;Ali Rıza Özderici Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Kayseri;Melikgazi;Erciyes Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -552,12 +552,12 @@ Kayseri;Yahyalı;Mustafa Koyuncu Fen Lisesi;;;bulunamadı
 Kayseri;Yeşilhisar;Yeşilhisar Anadolu İmam Hatip Lisesi;;;bulunamadı
 Kayseri;İncesu;Mustafa Özkan Anadolu Lisesi;;;bulunamadı
 Kilis;Merkez;Ekrem Çetin Kız Anadolu İmam Hatip Lisesi;ekremcetinkizaihl;751729;bulundu
-Kilis;Merkez;Kilis Anadolu İmam Hatip Lisesi;;;bulunamadı
+Kilis;Merkez;Kilis Anadolu İmam Hatip Lisesi;kilisimamhatip;150257;bulundu
 Kilis;Merkez;Kilis Mehmet Zelzele Fen Lisesi;;;bulunamadı
 Kilis;Merkez;Mübeccel-Suphi Yavaşça Sosyal Bilimler Lisesi;;;bulunamadı
 Kocaeli;Başiskele;Bahçecik Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Kocaeli;Başiskele;Başiskele Şehit Ozan Özen Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
-Kocaeli;Başiskele;Müzehhibe Fatma Aydın Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
+Kocaeli;Başiskele;Başiskele Şehit Ozan Özen Kız Anadolu İmam Hatip Lisesi;ozanozenihl;762207;bulundu
+Kocaeli;Başiskele;Müzehhibe Fatma Aydın Kız Anadolu İmam Hatip Lisesi;fatmaaydinaihl;775229;bulundu
 Kocaeli;Başiskele;Şehit Fatih Sultan Karaaslan Anadolu İmam Hatip Lisesi;fatihsultankaraaslanaihl;973263;bulundu
 Kocaeli;Darıca;Darıca Fen Lisesi;daricafenlisesi;974109;bulundu
 Kocaeli;Darıca;Sırasöğütler Anadolu Lisesi;sirasogutleranadolulisesi;766196;bulundu
@@ -574,12 +574,12 @@ Kocaeli;Gölcük;Anadolu Kalkınma Vakfı Kız Mesleki ve Teknik Anadolu Lisesi;
 Kocaeli;Gölcük;Gölcük Anadolu Lisesi;golcukanadolulisesi;972722;bulundu
 Kocaeli;Gölcük;Gölcük Kız Anadolu İmam Hatip Lisesi;golcukaihl;174321;bulundu
 Kocaeli;Kandıra;Kandıra Akçakoca Anadolu Lisesi;kandiraakcakocaal;174382;bulundu
-Kocaeli;Karamürsel;Karamürsel Anadolu Lisesi;;;bulunamadı
+Kocaeli;Karamürsel;Karamürsel Anadolu Lisesi;karamurselanadolu;269501;bulundu
 Kocaeli;Kartepe;Ertuğrulgazi Anadolu Lisesi;kartepeertugrulgazianadolulisesi;766192;bulundu
 Kocaeli;Kartepe;Kartepe Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Kocaeli;Körfez;Hereke Nuh Çimento Mesleki ve Teknik Anadolu Lisesi;herekenuhcimentomtal;173817;bulundu
 Kocaeli;Körfez;Körfez Mesleki ve Teknik Anadolu Lisesi;korfezmtal;173795;bulundu
-Kocaeli;Körfez;Yarımca Anadolu Lisesi;;;bulunamadı
+Kocaeli;Körfez;Yarımca Anadolu Lisesi;yarimcalisesi;173734;bulundu
 Kocaeli;Çayırova;GOSB-TADIM Jale Yücel Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Kocaeli;Çayırova;Çayırova Anadolu Lisesi;cayirovaanadolulisesi;767213;bulundu
 Kocaeli;İzmit;24 Kasım Anadolu Lisesi;24kasimal;317584;bulundu
@@ -616,17 +616,17 @@ Konya;Meram;Konya Mesleki ve Teknik Anadolu Lisesi;konyamtal;174967;bulundu
 Konya;Meram;Meram Fen Lisesi;meramfenlisesi;218133;bulundu
 Konya;Meram;Tahir Büyükkörükçü Anadolu İmam Hatip Lisesi;;;bulunamadı
 Konya;Meram;Şükrü Doruk Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
-Konya;Sarayönü;Sarayönü Mehmet-Emine Akdoğan Anadolu Lisesi;;;bulunamadı
+Konya;Sarayönü;Sarayönü Mehmet-Emine Akdoğan Anadolu Lisesi;sarayonuanadolu;325779;bulundu
 Konya;Selçuklu;Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Konya;Selçuklu;Ayşe - Kemal İnanç Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
-Konya;Selçuklu;Dolapoğlu Anadolu Lisesi;;;bulunamadı
+Konya;Selçuklu;Dolapoğlu Anadolu Lisesi;dolapogluanadolu;325767;bulundu
 Konya;Selçuklu;Mahmud Celaleddin Ökten Anadolu İmam Hatip Lisesi;;;bulunamadı
 Konya;Selçuklu;Mehmet Tuza Pakpen Mesleki ve Teknik Anadolu Lisesi;mehmettuzapakpenmtal;974427;bulundu
-Konya;Selçuklu;Osman Nuri Hekimoğlu Anadolu Lisesi;;;bulunamadı
+Konya;Selçuklu;Osman Nuri Hekimoğlu Anadolu Lisesi;hekimoglual;964122;bulundu
 Konya;Selçuklu;Selçuklu Fen Lisesi;selcuklufenlisesi;761792;bulundu
 Konya;Selçuklu;Türk Telekom Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Konya;Seydişehir;Seydişehir Anadolu İmam Hatip Lisesi;seydisehiraihl;178139;bulundu
-Konya;Seydişehir;Seydişehir Seyyid Harun Anadolu Lisesi;;;bulunamadı
+Konya;Seydişehir;Seydişehir Seyyid Harun Anadolu Lisesi;seyyidharunanadolu;966330;bulundu
 Konya;Yunak;Yunak Anadolu İmam Hatip Lisesi;yunakihl;178331;bulundu
 Konya;Çumra;Çumra Anadolu İmam Hatip Lisesi;cumraihl;176332;bulundu
 Konya;Çumra;Çumra Çatalhöyük Tarım Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -634,7 +634,7 @@ Kütahya;Gediz;Gediz Anadolu İmam Hatip Lisesi;;;bulunamadı
 Kütahya;Gediz;Gediz Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Kütahya;Merkez;Ali Güral Lisesi;aligurallisesi;178583;bulundu
 Kütahya;Merkez;Aysel-Selahattin Erkasap Sosyal Bilimler Lisesi;kutahyasbl;972635;bulundu
-Kütahya;Merkez;Kütahya Akşemsettin Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
+Kütahya;Merkez;Kütahya Akşemsettin Kız Anadolu İmam Hatip Lisesi;aksemsettinaihl;972364;bulundu
 Kütahya;Merkez;Kütahya Nafi Güral Fen Lisesi;;;bulunamadı
 Kütahya;Merkez;Necip Fazıl Kısakürek Anadolu Lisesi;;;bulunamadı
 Kütahya;Merkez;TOBB Kütahya OSB Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -673,7 +673,7 @@ Malatya;Yeşilyurt;Şehriban Günata Anadolu Lisesi;sehribangunataal;769493;bulu
 Manisa;Akhisar;Akhisar Şeyh İsa Anadolu Lisesi;seyhisaanadolulisesi;800319;bulundu
 Manisa;Akhisar;Hilaliye Kız Anadolu İmam Hatip Lisesi;hilaliyekizaihl;768176;bulundu
 Manisa;Akhisar;Kayhan Ergun Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Manisa;Alaşehir;Ahmet Altan Anadolu Lisesi;;;bulunamadı
+Manisa;Alaşehir;Ahmet Altan Anadolu Lisesi;altananadolu;300865;bulundu
 Manisa;Alaşehir;Alaşehir Borsa İstanbul Ticaret Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Manisa;Alaşehir;Alaşehir Şehit Evren Kara Mesleki ve Teknik Anadolu Lisesi;sehitevrenkaramtal;182624;bulundu
 Manisa;Demirci;Ahi Evran Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -683,7 +683,7 @@ Manisa;Kırkağaç;Kırkağaç Anadolu İmam Hatip Lisesi;kirkagacaihl;183032;bu
 Manisa;Salihli;Salihli Necip Fazıl Kısakürek Sosyal Bilimler Lisesi;;;bulunamadı
 Manisa;Salihli;Şahin Şen Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Manisa;Saruhanlı;Saruhanlı Anadolu Lisesi;saruhanlial;325802;bulundu
-Manisa;Soma;Ali Uzunoğlu Anadolu İmam Hatip Lisesi;;;bulunamadı
+Manisa;Soma;Ali Uzunoğlu Anadolu İmam Hatip Lisesi;aliuzunogluihl;971865;bulundu
 Manisa;Soma;Soma Cemil Meriç Anadolu Lisesi;;;bulunamadı
 Manisa;Turgutlu;Cahit Gönlübol Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Manisa;Turgutlu;Hasan Ferdi Turgutlu Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -693,7 +693,7 @@ Manisa;Yunusemre;Manisa TOBB Bülent Koşmaz Fen Lisesi;;;bulunamadı
 Manisa;Yunusemre;Polinas Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Manisa;Yunusemre;Çukurova Kimya Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Manisa;Şehzadeler;Arif Çeler Kız Anadolu İmam Hatip Lisesi;manisaihl;182146;bulundu
-Manisa;Şehzadeler;Şehzadeler Gediz Anadolu Lisesi;;;bulunamadı
+Manisa;Şehzadeler;Şehzadeler Gediz Anadolu Lisesi;sgal;263278;bulundu
 Mardin;Artuklu;Borsa İstanbul Anadolu Lisesi;;;bulunamadı
 Mardin;Artuklu;Mardin Anadolu Lisesi;mardinanadolulisesi;185378;bulundu
 Mardin;Artuklu;Mardin Fen Lisesi;mardinfenlisesi;965214;bulundu
@@ -705,7 +705,7 @@ Mardin;Kızıltepe;Mimar Sinan Mesleki ve Teknik Anadolu Lisesi;kiziltepemimarsi
 Mardin;Kızıltepe;Türkiye Odalar ve Borsalar Birliği İzzettin Dündar Anadolu Lisesi;;;bulunamadı
 Mardin;Mazıdağı;Mazıdağı Anadolu İmam Hatip Lisesi;mazidagiihl;748820;bulundu
 Mardin;Midyat;Midyat Anadolu İmam Hatip Lisesi;midyataihl;185964;bulundu
-Mardin;Nusaybin;Nusaybin Anadolu Lisesi;;;bulunamadı
+Mardin;Nusaybin;Nusaybin Anadolu Lisesi;nusaybinanadolu;964104;bulundu
 Mardin;Nusaybin;Seyit Mustafa Çelik Fen Lisesi;seyitmustafacelikfenlisesi;774139;bulundu
 Mersin;Akdeniz;75.Yıl Fen Lisesi;;;bulunamadı
 Mersin;Akdeniz;Akdeniz Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -719,10 +719,10 @@ Mersin;Erdemli;Prof. Dr. Nebi Bozkurt Kız Anadolu İmam Hatip Lisesi;;;bulunama
 Mersin;Gülnar;Gülnar Mesleki ve Teknik Anadolu Lisesi;gulnarmtal;965577;bulundu
 Mersin;Mezitli;Mersin Yusuf Kalkavan Anadolu Lisesi;;;bulunamadı
 Mersin;Mezitli;Mezitli Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Mersin;Mezitli;İçel Anadolu Lisesi;;;bulunamadı
+Mersin;Mezitli;İçel Anadolu Lisesi;ial;967897;bulundu
 Mersin;Mut;Mut Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Mersin;Mut;Mut Özdemirler Mesleki ve Teknik Anadolu Lisesi;mutozdemirlermtal;775423;bulundu
-Mersin;Silifke;Silifke Anadolu Lisesi;;;bulunamadı
+Mersin;Silifke;Silifke Anadolu Lisesi;silifkeanadolu;280185;bulundu
 Mersin;Silifke;Silifke Fen Lisesi;silifkefen;972497;bulundu
 Mersin;Silifke;Taşucu Turizm Mesleki ve Teknik Anadolu Lisesi;silifketasucuturizmmtal;365590;bulundu
 Mersin;Tarsus;Tarsus Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi;tarsusborsaistanbulmtal;888690;bulundu
@@ -802,7 +802,7 @@ Sakarya;Adapazarı;Sezginler Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamad
 Sakarya;Akyazı;Akyazı Eyyup Genç Fen Lisesi;akyazieyyupgencfenlisesi;974065;bulundu
 Sakarya;Arifiye;Necmettin Erbakan Fen Lisesi;necmettinerbakanfenlisesi;970202;bulundu
 Sakarya;Erenler;Figen Sakallıoğlu Anadolu Lisesi;;;bulunamadı
-Sakarya;Erenler;Halit Evin Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
+Sakarya;Erenler;Halit Evin Kız Anadolu İmam Hatip Lisesi;halitevinihl;751847;bulundu
 Sakarya;Geyve;Geyve Şehit Serdar Gökbayrak Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Sakarya;Hendek;Hendek Anadolu İmam Hatip Lisesi;hendekanadoluimamhatiplisesi;194614;bulundu
 Sakarya;Karasu;Karasu Atatürk Anadolu Lisesi;kaal54;950888;bulundu
@@ -835,7 +835,7 @@ Siirt;Merkez;Marmara Anadolu Lisesi;marmaraanadolulisesi;767140;bulundu
 Siirt;Merkez;Siirt Lisesi;siirtlisesi;972179;bulundu
 Siirt;Merkez;Siirt Mesleki ve Teknik Anadolu Lisesi;siirtmtal;196770;bulundu
 Siirt;Merkez;Siirt Türk Telekom Fen Lisesi;sttfl;954754;bulundu
-Siirt;Merkez;İsmail Fakirullah Anadolu İmam Hatip Lisesi;;;bulunamadı
+Siirt;Merkez;İsmail Fakirullah Anadolu İmam Hatip Lisesi;ismailfakirullahihl;749447;bulundu
 Sinop;Boyabat;Boyabat Anadolu İmam Hatip Lisesi;boyabataihl;197942;bulundu
 Sinop;Boyabat;Türk Telekom Fen Lisesi;turktelekomfenlisesi;759963;bulundu
 Sinop;Merkez;Seydi Ali Reis Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -843,7 +843,7 @@ Sinop;Merkez;Sinop Sarı Saltuk Anadolu Lisesi;sinopsarisaltukal;343883;bulundu
 Sinop;Merkez;Şehit Ömer Can Açıkgöz Anadolu İmam Hatip Lisesi;sinopaihl;197726;bulundu
 Sivas;Kangal;Koç Anadolu Lisesi;kocanadolulisesi;972422;bulundu
 Sivas;Merkez;Atatürk Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Sivas;Merkez;Selçuk Anadolu Lisesi;;;bulunamadı
+Sivas;Merkez;Selçuk Anadolu Lisesi;selcukanadolu;198600;bulundu
 Sivas;Merkez;Sivas Bilişim Teknolojileri Mesleki ve Teknik Anadolu Lisesi;sivasbilisimteknolojilerimtal;748765;bulundu
 Sivas;Merkez;Sivas Lisesi;sivaslisesi;966462;bulundu
 Sivas;Merkez;Sultanşehir Turizm Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -853,13 +853,13 @@ Sivas;Zara;Zara Anadolu İmam Hatip Lisesi;zaraihl;200099;bulundu
 Sivas;Şarkışla;İsmet Yılmaz Fen Lisesi;ismetyilmazfenlisesi;973886;bulundu
 Sivas;Şarkışla;Şehit Özgür Gencer Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Tekirdağ;Kapaklı;Kapaklı Anadolu Lisesi;;;bulunamadı
-Tekirdağ;Malkara;Malkara Anadolu Lisesi;;;bulunamadı
+Tekirdağ;Malkara;Malkara Anadolu Lisesi;malkaraanadolu;300566;bulundu
 Tekirdağ;Saray;Şehit Nihat Kara Anadolu İmam Hatip Lisesi;sehitnihatkaraaihl;761721;bulundu
 Tekirdağ;Süleymanpaşa;Kumbağ Denizcilik Mesleki ve Teknik Anadolu Lisesi;kumbagdenizcilikmtal;973600;bulundu
 Tekirdağ;Süleymanpaşa;Süleymanpaşa Turizm Mesleki ve Teknik Anadolu Lisesi;suleymanpasamtal;200278;bulundu
 Tekirdağ;Süleymanpaşa;Tekirdağ Belediyesi Mehmet Serez Sosyal Bilimler Lisesi;;;bulunamadı
 Tekirdağ;Süleymanpaşa;Trakya Anadolu İmam Hatip Lisesi;trakyaaihl;759984;bulundu
-Tekirdağ;Çerkezköy;Enesler Anadolu İmam Hatip Lisesi;;;bulunamadı
+Tekirdağ;Çerkezköy;Enesler Anadolu İmam Hatip Lisesi;eneslerihl;752433;bulundu
 Tekirdağ;Çerkezköy;Veliköy Organize Sanayi Bölgesi Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Tekirdağ;Çerkezköy;Çerkezköy Halit Narin Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Tekirdağ;Çorlu;Ahi Evran Mesleki ve Teknik Anadolu Lisesi;corluahievranmtal;763529;bulundu
@@ -885,12 +885,12 @@ Trabzon;Araklı;Saffet Çebi Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Trabzon;Beşikdüzü;Ahmet Gün Anadolu İmam Hatip Lisesi;besikduzuaihl;373271;bulundu
 Trabzon;Maçka;Maçka Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Trabzon;Of;Of Anadolu İmam Hatip Lisesi;;;bulunamadı
-Trabzon;Of;Of Hacı Mehmet Bahattin Ulusoy Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+Trabzon;Of;Of Hacı Mehmet Bahattin Ulusoy Mesleki ve Teknik Anadolu Lisesi;ulusoymtal;366140;bulundu
 Trabzon;Ortahisar;Dursun Ali Kurt Anadolu İmam Hatip Lisesi;dursunalikurtaihl;761723;bulundu
 Trabzon;Ortahisar;Mahmud Celaleddin Ökten Anadolu İmam Hatip Lisesi;;;bulunamadı
 Trabzon;Ortahisar;Tevfik Serdar Anadolu Lisesi;;;bulunamadı
 Trabzon;Ortahisar;Trabzon Merkez Fen Lisesi;trabzonfenlisesi;972632;bulundu
-Trabzon;Ortahisar;Trabzon Sosyal Bilimler Lisesi;;;bulunamadı
+Trabzon;Ortahisar;Trabzon Sosyal Bilimler Lisesi;tsbl;972425;bulundu
 Trabzon;Vakfıkebir;Vakfıkebir Anadolu İmam Hatip Lisesi;vakfikebiraihl;204837;bulundu
 Trabzon;Vakfıkebir;Vakfıkebir Turizm Mesleki ve Teknik Anadolu Lisesi;vakfikebirturizmmtal;760007;bulundu
 Trabzon;Yomra;Trabzon Yomra Fen Lisesi;trabzonfenlisesi;972632;bulundu
@@ -910,7 +910,7 @@ Van;Erciş;Sevim Kürüm Anadolu Lisesi;;;bulunamadı
 Van;Erciş;Şehit Polis Halil Hamuryen Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 Van;Gürpınar;Şehit Haluk Varlı Anadolu İmam Hatip Lisesi;gurpinarihl;749676;bulundu
 Van;Muradiye;Muradiye Anadolu İmam Hatip Lisesi;muradiyeaihl;973325;bulundu
-Van;Tuşba;Hüseyin Çelik Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
+Van;Tuşba;Hüseyin Çelik Kız Anadolu İmam Hatip Lisesi;huseyincelikaihl;974475;bulundu
 Van;Tuşba;Tuşba Tarım Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Van;Tuşba;Tuşba Şehit Ferhat Arslan Anadolu İmam Hatip Lisesi;sehitferhatarslanaihl;761411;bulundu
 Van;Özalp;Özalp Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
@@ -949,7 +949,7 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 Çanakkale;Biga;Biga İÇDAŞ Fen Lisesi;bigaicdasfenlisesi;281490;bulundu
 Çanakkale;Gelibolu;Gelibolu Fen Lisesi;gelibolufenlisesi;762530;bulundu
 Çanakkale;Merkez;Tacettin Aslan Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-Çanakkale;Merkez;Çanakkale Fen Lisesi;;;bulunamadı
+Çanakkale;Merkez;Çanakkale Fen Lisesi;cfl;345331;bulundu
 Çanakkale;Merkez;Çanakkale Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 Çanakkale;Yenice;Yenice Vali Muhterem İnce Fen Lisesi;;;bulunamadı
 Çankırı;Ilgaz;Ilgaz Şehit Nizamettin Yaman Anadolu Lisesi;;;bulunamadı
@@ -975,16 +975,16 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 İstanbul;Avcılar;Avcılar Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Avcılar;Mehmet Emin Horoz Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Avcılar;Şehit Murat Kocatürk Anadolu İmam Hatip Lisesi;sehitmuratkocaturkaihl;762179;bulundu
-İstanbul;Bahçelievler;Adnan Menderes Anadolu Lisesi;;;bulunamadı
+İstanbul;Bahçelievler;Adnan Menderes Anadolu Lisesi;bahcelievleradnanmenderes;344469;elle
 İstanbul;Bahçelievler;Bahçelievler Anadolu Lisesi;bahcelievleral;344516;bulundu
 İstanbul;Bahçelievler;Bahçelievler Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Bahçelievler;Kocasinan Şehit Samet Kırbaş Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-İstanbul;Bahçelievler;Siyavuşpaşa Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+İstanbul;Bahçelievler;Siyavuşpaşa Kız Mesleki ve Teknik Anadolu Lisesi;siyavuspasamtal;344624;bulundu
 İstanbul;Bahçelievler;İHKİB Yenibosna Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Bahçelievler;Şehit Erol Olçok Mesleki ve Teknik Anadolu Lisesi;sehiterololcokmtal;752722;bulundu
 İstanbul;Bakırköy;Bakırköy Anadolu İmam Hatip Lisesi;bakirkoyihl;158611;bulundu
 İstanbul;Bakırköy;Hasan Polatkan Anadolu Lisesi;hasanpolatkananadolulisesi;964192;bulundu
-İstanbul;Bakırköy;Yeşilköy Anadolu Lisesi;;;bulunamadı
+İstanbul;Bakırköy;Yeşilköy Anadolu Lisesi;yesilkoyanadolu;300399;bulundu
 İstanbul;Bayrampaşa;Bayrampaşa Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Bayrampaşa;Suat Terimer Anadolu Lisesi;;;bulunamadı
 İstanbul;Bayrampaşa;İnönü Mesleki ve Teknik Anadolu Lisesi;inonumtal;235280;bulundu
@@ -997,50 +997,50 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 İstanbul;Başakşehir;Akif İnan Anadolu İmam Hatip Lisesi;;;bulunamadı
 İstanbul;Başakşehir;Bahçeşehir Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Başakşehir;Hacı Şöhret Demiröz Fen Lisesi;hacisohretdemirozfl;768366;bulundu
-İstanbul;Başakşehir;TOKİ Aliya İzzetbegoviç Anadolu İmam Hatip Lisesi;;;bulunamadı
+İstanbul;Başakşehir;TOKİ Aliya İzzetbegoviç Anadolu İmam Hatip Lisesi;aliyaizzetbegovicaihl;761397;bulundu
 İstanbul;Başakşehir;Şehit Haki Aras Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 İstanbul;Beykoz;Beykoz Barbaros Hayrettin Paşa Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Beykoz;Boğaziçi Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
-İstanbul;Beykoz;Paşabahçe Ahmet Ferit İnal Anadolu Lisesi;;;bulunamadı
+İstanbul;Beykoz;Paşabahçe Ahmet Ferit İnal Anadolu Lisesi;feritinalanadolu;974869;bulundu
 İstanbul;Beylikdüzü;Beylikdüzü Azem Yükseloğlu Anadolu İmam Hatip Lisesi;beylikduzuihl;973575;bulundu
 İstanbul;Beylikdüzü;Beylikdüzü Şehit Şafak Evran Ticaret Mesleki ve Teknik Anadolu Lisesi;beylikduzumtal;972176;bulundu
 İstanbul;Beylikdüzü;Gürpınar Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi;beylikduzumtal;972176;bulundu
 İstanbul;Beylikdüzü;Musa Efendi Kız Anadolu İmam Hatip Lisesi;musaefendikizaihl;768044;bulundu
 İstanbul;Beylikdüzü;Yaşar Acar Fen Lisesi;;;bulunamadı
-İstanbul;Beyoğlu;Beyoğlu Anadolu Lisesi;;;bulunamadı
+İstanbul;Beyoğlu;Beyoğlu Anadolu Lisesi;beyogluanadolu;159283;bulundu
 İstanbul;Beyoğlu;Galata Mesleki ve Teknik Anadolu Lisesi;galatamtal;159305;bulundu
 İstanbul;Beyoğlu;Kabatas Ticaret Mesleki ve Teknik Anadolu Lisesi;kabatasticaretmtal;159354;bulundu
 İstanbul;Beyoğlu;İstanbul Ticaret Odası Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-İstanbul;Beşiktaş;Beşiktaş Anadolu Lisesi;;;bulunamadı
+İstanbul;Beşiktaş;Beşiktaş Anadolu Lisesi;besiktasanadolu;964189;bulundu
 İstanbul;Beşiktaş;Beşiktaş Atatürk Anadolu Lisesi;besiktasataturkal;158838;bulundu
-İstanbul;Beşiktaş;Beşiktaş Sakıp Sabancı Anadolu Lisesi;;;bulunamadı
+İstanbul;Beşiktaş;Beşiktaş Sakıp Sabancı Anadolu Lisesi;sabancilisesi;455908;bulundu
 İstanbul;Beşiktaş;Kabataş Erkek Lisesi;kabataserkeklisesi;456448;bulundu
 İstanbul;Beşiktaş;Ortaköy Zübeyde Hanım Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Beşiktaş;Ziya Kalkavan Denizcilik Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Beşiktaş;İstanbul Teknik Üniversitesi Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-İstanbul;Büyükçekmece;Büyükçekmece Hayriye Duruk Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+İstanbul;Büyükçekmece;Büyükçekmece Hayriye Duruk Kız Mesleki ve Teknik Anadolu Lisesi;hayriyedurukmtal;971807;bulundu
 İstanbul;Büyükçekmece;Doç. Dr. Burhan Bahriyeli Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Büyükçekmece;Nedim Erkan Anadolu İmam Hatip Lisesi;;;bulunamadı
 İstanbul;Büyükçekmece;Şehit Kemal Ekşi Anadolu İmam Hatip Lisesi;sehitkemaleksiaihl;762186;bulundu
 İstanbul;Büyükçekmece;Şehit Şirin Diril Kız Anadolu İmam hatip Lisesi;;;bulunamadı
 İstanbul;Esenler;Esenler Mesleki ve Teknik Anadolu Lisesi;esenlermtal;974283;bulundu
-İstanbul;Esenler;Şehit Türkmen Tekin Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
+İstanbul;Esenler;Şehit Türkmen Tekin Kız Anadolu İmam Hatip Lisesi;turkmentekinihl;762635;bulundu
 İstanbul;Esenyurt;Alkop Mesleki ve Teknik Anadolu Lisesi;alkopmtal;766326;bulundu
 İstanbul;Esenyurt;Borusan Asım Kocabıyık Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Esenyurt;Esenyurt Nakipoğlu Cumhuriyet Anadolu Lisesi;;;bulunamadı
-İstanbul;Esenyurt;Güzelyurt Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
+İstanbul;Esenyurt;Güzelyurt Kız Anadolu İmam Hatip Lisesi;guzelyurtaihl;749197;bulundu
 İstanbul;Esenyurt;Recep Tayyip Erdoğan Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 İstanbul;Eyüpsultan;Alibeyköy Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Eyüpsultan;Eyüpsultan Hacı Osman Torun Anadolu İmam Hatip Lisesi;eyupsultanhaciosmantorunaihl;765366;bulundu
 İstanbul;Eyüpsultan;Eyüpsultan Şehit Furkan Doğan Anadolu İmam Hatip Lisesi;sehitfurkandoganaihl;760293;bulundu
-İstanbul;Eyüpsultan;Kemerburgaz Halis Kutmangil Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+İstanbul;Eyüpsultan;Kemerburgaz Halis Kutmangil Mesleki ve Teknik Anadolu Lisesi;haliskutmangilmtal;954729;bulundu
 İstanbul;Fatih;Cağaloğlu Hüsamettin Yivlik Geleneksel Türk Sanatları Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Fatih;Fatih Kız Anadolu İmam Hatip Lisesi;fatihkizaihl;160319;bulundu
 İstanbul;Fatih;Pertevniyal Lisesi;pertevniyallisesi;456341;bulundu
 İstanbul;Fatih;Uluslararası Fatih Sultan Mehmet Anadolu İmam Hatip Lisesi;;;bulunamadı
 İstanbul;Fatih;Çapa Fen Lisesi;;;bulunamadı
 İstanbul;Fatih;İstanbul Erkek Lisesi;istanbulerkeklisesi;970255;bulundu
-İstanbul;Fatih;Şehremini Anadolu Lisesi;;;bulunamadı
+İstanbul;Fatih;Şehremini Anadolu Lisesi;sehremini;964180;elle
 İstanbul;Gaziosmanpaşa;Gaziosmanpaşa Anadolu İmam Hatip Lisesi;;;bulunamadı
 İstanbul;Gaziosmanpaşa;Kadri Yörükoğlu Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
 İstanbul;Gaziosmanpaşa;Kazım Karabekir Anadolu İmam Hatip Lisesi;kkaihl;363770;bulundu
@@ -1048,11 +1048,11 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 İstanbul;Güngören;Cemil Meriç Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Güngören;Güngören Mesleki ve Teknik Anadolu Lisesi;gungorenmtal;307784;bulundu
 İstanbul;Güngören;İzzet Ünver Anadolu İmam Hatip Lisesi;izzetunveraihl;749474;bulundu
-İstanbul;Kadıköy;Erenköy Kız Lisesi;;;bulunamadı
-İstanbul;Kadıköy;Hayrullah Kefoğlu Anadolu Lisesi;;;bulunamadı
+İstanbul;Kadıköy;Erenköy Kız Lisesi;ekl;974880;bulundu
+İstanbul;Kadıköy;Hayrullah Kefoğlu Anadolu Lisesi;hkal;964175;bulundu
 İstanbul;Kadıköy;Kadıköy Anadolu İmam Hatip Lisesi;kadikoyaihl;362752;bulundu
 İstanbul;Kadıköy;Kadıköy Çok Programlı Anadolu Lisesi;;;bulunamadı
-İstanbul;Kadıköy;İstanbul Atatürk Fen Lisesi;;;bulunamadı
+İstanbul;Kadıköy;İstanbul Atatürk Fen Lisesi;iafl;161002;bulundu
 İstanbul;Kartal;Burak Bora Anadolu Lisesi;;;bulunamadı
 İstanbul;Kartal;Kartal Anadolu İmam Hatip Lisesi;kartalaihl;249352;bulundu
 İstanbul;Kartal;Kartal Sabiha Gökçen Kız Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -1060,8 +1060,8 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 İstanbul;Kartal;Yakacık Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Kartal;Şehit Koray Karaca Anadolu İmam Hatip Lisesi;sehitkoraykaracaaihl;769361;bulundu
 İstanbul;Kağıthane;Ekrem Cevahir Anadolu İmam Hatip Lisesi;ekremcevahiraihl;973994;bulundu
-İstanbul;Kağıthane;Hasbahçe Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
-İstanbul;Kağıthane;Kağıthane Anadolu İmam Hatip Lisesi;;;bulunamadı
+İstanbul;Kağıthane;Hasbahçe Kız Anadolu İmam Hatip Lisesi;hasbahceaihl;758711;bulundu
+İstanbul;Kağıthane;Kağıthane Anadolu İmam Hatip Lisesi;kagithaneimamhatip;162451;bulundu
 İstanbul;Kağıthane;Profilo Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Kağıthane;İstanbul Vali Hayri Kozakçıoğlu Ticaret Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Küçükçekmece;Dr.Oktay Duran Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
@@ -1082,7 +1082,7 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 İstanbul;Pendik;Nuri Demirağ Mesleki ve Teknik Anadolu Lisesi;nuridemiragmtal;765514;bulundu
 İstanbul;Pendik;Pendik Borsa İstanbul Mesleki ve Teknik Anadolu Lisesi;pendikmtal;960162;bulundu
 İstanbul;Pendik;Pendik Halil Kaya Gedik Metal Teknolojisi Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-İstanbul;Pendik;Pendik Nuh Kuşçulu Seramik ve Cam Teknolojisi Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+İstanbul;Pendik;Pendik Nuh Kuşçulu Seramik ve Cam Teknolojisi Mesleki ve Teknik Anadolu Lisesi;nuhkusculumtal;964652;bulundu
 İstanbul;Pendik;Pendik İTO Ticaret Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Pendik;Rauf Denktaş Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Pendik;Uluslararası Pendik Kız Anadolu İmam Hatip Lisesi;pendikaihl;161648;bulundu
@@ -1090,14 +1090,14 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 İstanbul;Sancaktepe;Fehmi Yılmaz Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Sancaktepe;Samandıra Mesleki ve Teknik Anadolu Lisesi;samandiramtal;967499;bulundu
 İstanbul;Sancaktepe;Sancaktepe Aziz Bayraktar Anadolu İmam Hatip Lisesi;;;bulunamadı
-İstanbul;Sancaktepe;Sancaktepe Teknoloji Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
+İstanbul;Sancaktepe;Sancaktepe Teknoloji Kız Anadolu İmam Hatip Lisesi;teknolojiaihl;766892;bulundu
 İstanbul;Sarıyer;Ali Akkanat Anadolu Lisesi;;;bulunamadı
 İstanbul;Sarıyer;Mehmet Rıfat Evyap Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Sarıyer;Özdemir Sabancı Emirgan Anadolu Lisesi;oseal;972876;bulundu
 İstanbul;Silivri;Hasan-Sabriye Gümüş Anadolu lisesi;;;bulunamadı
 İstanbul;Silivri;Selimpaşa Anadolu İmam Hatip Lisesi;selimpasaaihl;973181;bulundu
 İstanbul;Silivri;Silivri Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
-İstanbul;Sultanbeyli;Aziz Sancar Anadolu Lisesi;;;bulunamadı
+İstanbul;Sultanbeyli;Aziz Sancar Anadolu Lisesi;asal;764855;bulundu
 İstanbul;Sultanbeyli;Nilüfer Hatun Kız Anadolu İmam Hatip Lisesi;niluferhatunkizaihl;759729;bulundu
 İstanbul;Sultanbeyli;Sultanbeyli Sabiha Gökçen Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Sultangazi;Cumhuriyet Anadolu Lisesi;;;bulunamadı
@@ -1108,7 +1108,7 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 İstanbul;Tuzla;Piri Reis Denizcilik Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Tuzla;Tuzla Mahir İz Anadolu İmam Hatip Lisesi;tuzlamahirizaihl;757705;bulundu
 İstanbul;Tuzla;Yunus Emre Anadolu İmam Hatip Lisesi;;;bulunamadı
-İstanbul;Zeytinburnu;Adile Mermerci Anadolu Lisesi;;;bulunamadı
+İstanbul;Zeytinburnu;Adile Mermerci Anadolu Lisesi;amal;246671;bulundu
 İstanbul;Zeytinburnu;Büyükyalı Mesleki ve Teknik Anadolu Lisesi;buyukyalimtal;769515;bulundu
 İstanbul;Zeytinburnu;Zeytinburnu Anadolu İmam Hatip Lisesi;;;bulunamadı
 İstanbul;Zeytinburnu;Zeytinburnu Merkezefendi Anadolu İmam Hatip Lisesi;;;bulunamadı
@@ -1122,18 +1122,18 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 İstanbul;Ümraniye;Prof. Dr. Nabi Avcı Fen Lisesi;;;bulunamadı
 İstanbul;Ümraniye;TEV Uğuz Tarık Demirağ Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Ümraniye;Ümraniye Atatürk Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-İstanbul;Ümraniye;Ümraniye Şehit Erol Olçok Kız Anadolu İmam Hatip Lisesi;;;bulunamadı
-İstanbul;Üsküdar;Bağlarbaşı Pazarlama ve Perakende Ticaret Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+İstanbul;Ümraniye;Ümraniye Şehit Erol Olçok Kız Anadolu İmam Hatip Lisesi;erololcokaihl;762197;bulundu
+İstanbul;Üsküdar;Bağlarbaşı Pazarlama ve Perakende Ticaret Mesleki ve Teknik Anadolu Lisesi;baglarbasimtal;973066;bulundu
 İstanbul;Üsküdar;Hacı Sabancı Anadolu Lisesi;;;bulunamadı
 İstanbul;Üsküdar;Haydarpaşa Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-İstanbul;Üsküdar;Kandilli Kız Lisesi;;;bulunamadı
+İstanbul;Üsküdar;Kandilli Kız Lisesi;kkl;967222;bulundu
 İstanbul;Üsküdar;Selimiye Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İstanbul;Üsküdar;Validebağ Fen Lisesi;validebagfenlisesi;765375;bulundu
 İstanbul;Üsküdar;Çamlıca Kız Lisesi;;;bulunamadı
 İstanbul;Üsküdar;Üsküdar Anadolu İmam Hatip Lisesi;;;bulunamadı
 İstanbul;Üsküdar;Üsküdar Mihrimah Sultan Kız Anadolu İmam Hatip Lisesi;mihrimahsultankizaihl;763881;bulundu
 İstanbul;Üsküdar;Üsküdar Zeynep Kamil Mesleki ve Teknik Anadolu Lisesi;zeynepkamilmtal;962990;bulundu
-İstanbul;Üsküdar;İstanbul Üsküdar Lisesi;;;bulunamadı
+İstanbul;Üsküdar;İstanbul Üsküdar Lisesi;iul;964158;bulundu
 İstanbul;Şile;Şile Anadolu İmam Hatip Lisesi;sileaihl;758714;bulundu
 İstanbul;Şile;Şile Borsa İstanbul 50. Yıl Çok Programlı Anadolu Lisesi;;;bulunamadı
 İstanbul;Şile;Şile Oya-Ali Osman Keçici Sosyal Bilimler Lisesi;silesbl;966324;bulundu
@@ -1144,16 +1144,16 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 İstanbul;Şişli;Şişli Anadolu İmam Hatip Lisesi;sisliaihl;748794;bulundu
 İzmir;Aliağa;Aliağa Heydar Aliyev Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İzmir;Aliağa;Alp Oğuz Anadolu Lisesi;alpoguzanadolulisesi;351922;bulundu
-İzmir;Aliağa;Türkiye Odalar ve Borsalar Birliği ALOSBİ Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
+İzmir;Aliağa;Türkiye Odalar ve Borsalar Birliği ALOSBİ Mesleki ve Teknik Anadolu Lisesi;alosbimtal;769521;bulundu
 İzmir;Balçova;Balçova Anadolu Lisesi;balcovaanadolulisesi;964155;bulundu
 İzmir;Bayraklı;Bayraklı Hisar Anadolu İmam Hatip Lisesi;hisaraihl;762545;bulundu
 İzmir;Bayındır;Ülfet Onart Anadolu Lisesi;;;bulunamadı
-İzmir;Bergama;Bergamalı Kadri Anadolu İmam Hatip Lisesi;;;bulunamadı
+İzmir;Bergama;Bergamalı Kadri Anadolu İmam Hatip Lisesi;bergamalikadriihl;761424;bulundu
 İzmir;Bergama;Yusuf Kemalettin Perin Fen Lisesi;;;bulunamadı
 İzmir;Bornova;Bornova Mazhar Zorlu Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
 İzmir;Bornova;Bornova Mimar Sinan Mesleki ve Teknik Anadolu Lisesi;;;bulunamadı
-İzmir;Bornova;Yunus Emre Anadolu Lisesi;;;bulunamadı
-İzmir;Bornova;İzmir Fen Lisesi;;;bulunamadı
+İzmir;Bornova;Yunus Emre Anadolu Lisesi;yeal;339996;bulundu
+İzmir;Bornova;İzmir Fen Lisesi;ifl;164785;bulundu
 İzmir;Buca;Buca Fatma Saygın Anadolu Lisesi;fatmasayginanadolulisesi;964091;bulundu
 İzmir;Buca;Buca Mehmet Akif Ersoy Sosyal Bilimler Lisesi;;;bulunamadı
 İzmir;Buca;Buca İnci-Özer Tırnaklı Fen Lisesi;;;bulunamadı
@@ -1208,7 +1208,7 @@ Zonguldak;Çaycuma;Çaycuma Ticaret ve Sanayi Odası Fen Lisesi;;;bulunamadı
 Şanlıurfa;Haliliye;TOBB Fen Lisesi;;;bulunamadı
 Şanlıurfa;Haliliye;Yahya Kemal Beyatlı Anadolu Lisesi;ykbal;967678;bulundu
 Şanlıurfa;Haliliye;Şanlıurfa Anadolu Lisesi;;;bulunamadı
-Şanlıurfa;Haliliye;Şanlıurfa Fen Lisesi;;;bulunamadı
+Şanlıurfa;Haliliye;Şanlıurfa Fen Lisesi;sfl;962242;bulundu
 Şanlıurfa;Haliliye;Şehit Onur Kılıç Anadolu İmam Hatip Lisesi;;;bulunamadı
 Şanlıurfa;Hilvan;El Cezeri Anadolu İmam Hatip Lisesi;elcezeriaihl;774373;bulundu
 Şanlıurfa;Hilvan;Hilvan Şair Nabi Anadolu Lisesi;hilvansairnabianadolulisesi;751182;bulundu
