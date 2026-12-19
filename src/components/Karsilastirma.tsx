@@ -11,7 +11,8 @@ import {
 import { useKonum } from "@/lib/konum";
 import { tarayiciIstemcisi } from "@/lib/supabase/tarayici";
 import { durum, kmYazi, programYazi, sayi, tahminiYol } from "@/lib/tercih";
-import { OKUL_ALANLARI, type IlceMerkezi, type LgsSonucu, type OkulOzet } from "@/lib/tipler";
+import { PROGRAMLAR, SITE_ALANLARI, guncellik } from "@/lib/olanak";
+import { OKUL_ALANLARI, type IlceMerkezi, type LgsSonucu, type OkulOzet, type OkulSitesi } from "@/lib/tipler";
 
 type Yukleme =
   | { durum: "bekliyor" }
@@ -31,12 +32,22 @@ async function okullariGetir(kodlar: string[]): Promise<KarsiOkul[]> {
     .order("yil", { ascending: false })
     .returns<(LgsSonucu & { okul_id: number })[]>();
   if (s.error) throw new Error(s.error.message);
+  const hostlar = [...new Set(o.data.map((x) => x.meb_site).filter((h): h is string => !!h))];
+  const site = hostlar.length
+    ? await db.from("okul_siteleri").select(SITE_ALANLARI).in("host", hostlar).returns<OkulSitesi[]>()
+    : { data: [] as OkulSitesi[], error: null };
+  if (site.error) throw new Error(site.error.message);
+  const siteler = new Map(site.data.map((x) => [x.host, x]));
   const kodaGore = new Map(o.data.map((x) => [x.kurum_kodu, x]));
   // Tercih listesindeki sırayı koru.
   return kodlar
     .map((k) => kodaGore.get(k))
     .filter((x): x is OkulOzet => !!x)
-    .map((x) => ({ ...x, gecmis: s.data.filter((r) => r.okul_id === x.id) }));
+    .map((x) => ({
+      ...x,
+      gecmis: s.data.filter((r) => r.okul_id === x.id),
+      site: (x.meb_site && siteler.get(x.meb_site)) || null,
+    }));
 }
 
 /** Satırdaki en iyi değerlerin sırası; hepsi eşitse ya da değer yoksa boş. */
@@ -228,7 +239,7 @@ function YanYana({ okullar, b }: { okullar: KarsiOkul[]; b: Baglam }) {
   ) => {
     const iyi = sayisal ? enIyiler(okullar.map(sayisal.deger), sayisal.buyukIyi) : new Set<number>();
     return (
-      <tr>
+      <tr key={baslik}>
         <th scope="row">{baslik}</th>
         {okullar.map((o, i) => (
           <td key={o.id} className={iyi.has(i) ? "ks-iyi" : undefined}>{hucre(o)}</td>
@@ -238,6 +249,7 @@ function YanYana({ okullar, b }: { okullar: KarsiOkul[]; b: Baglam }) {
   };
   const yilPuani = (o: KarsiOkul, yil: number) => o.gecmis.find((s) => s.yil === yil)?.taban_puan ?? null;
   const uzaklikVar = okullar.some((o) => tahminiYol(b.konum, o) != null);
+  const siteVar = okullar.some((o) => o.site);
 
   return (
     <div className="ks-kay" tabIndex={0} role="region" aria-label="Okulların yan yana karşılaştırması">
@@ -281,6 +293,26 @@ function YanYana({ okullar, b }: { okullar: KarsiOkul[]; b: Baglam }) {
           {satir("Öğrenci yıldızı", (o) => olcutBul("yildiz").yaz(o, b),
             { deger: (o) => (o.yorum_sayisi ? o.yildiz : null), buyukIyi: true })}
           {satir("Pansiyon", (o) => (o.pansiyon == null ? "–" : o.pansiyon ? "Var" : "Yok"))}
+          {siteVar && (
+            <>
+              {satir("Öğretmen başına öğrenci", (o) => olcutBul("ogretmen").yaz(o, b),
+                { deger: (o) => olcutBul("ogretmen").deger(o, b), buyukIyi: false })}
+              {satir("Proje ve etkinlikler", (o) => olcutBul("olanak").yaz(o, b),
+                { deger: (o) => olcutBul("olanak").deger(o, b), buyukIyi: true })}
+              {PROGRAMLAR.filter((p) => okullar.some((o) => o.site?.programlar[p.ad])).map((p) =>
+                satir(p.ad, (o) => (!o.site ? "bilinmiyor" : o.site.programlar[p.ad] ? <span className="ks-var">✓ Var</span> : "Sitede yok")),
+              )}
+              {satir("Spor takımları", (o) => {
+                if (!o.site) return "bilinmiyor";
+                const sp = Object.keys(o.site.sporlar);
+                return sp.length ? sp.join(", ") : "Sitede yok";
+              })}
+              {satir("Site en son güncellendi", (o) => {
+                const g = o.site && guncellik(o.site);
+                return g ? <span className={g.eski ? "ol-eski" : undefined}>{g.yazi}</span> : "–";
+              })}
+            </>
+          )}
         </tbody>
       </table>
     </div>

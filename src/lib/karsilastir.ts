@@ -6,12 +6,18 @@
  * en ağır sayılır: 3 ölçüt seçilince ağırlıklar 3, 2, 1 olur.
  */
 import { durum, kmYazi, sayi, tahminiYol, type Konum } from "./tercih";
-import type { LgsSonucu, OkulOzet } from "./tipler";
+import { PROGRAMLAR, ogretmenBasina } from "./olanak";
+import type { LgsSonucu, OkulOzet, OkulSitesi } from "./tipler";
 
-export type KarsiOkul = OkulOzet & { gecmis: LgsSonucu[] };
+/** site: okulun kendi MEB sitesinden okunanlar; sitesi bulunamayan okulda null. */
+export type KarsiOkul = OkulOzet & { gecmis: LgsSonucu[]; site: OkulSitesi | null };
+
+/** Sitede geçen program/etkinlik sayısı (IB, Erasmus+, eTwinning, TÜBİTAK ...). */
+export const programSayisi = (o: KarsiOkul) =>
+  o.site ? PROGRAMLAR.filter((p) => o.site!.programlar[p.ad]).length : null;
 export type Baglam = { yuzdelik: number | null; konum: Konum | null };
 
-export type OlcutKodu = "puan" | "sans" | "yakin" | "yukselis" | "kontenjan" | "yildiz";
+export type OlcutKodu = "puan" | "sans" | "yakin" | "yukselis" | "kontenjan" | "yildiz" | "olanak" | "ogretmen";
 
 type Olcut = {
   kod: OlcutKodu;
@@ -82,6 +88,22 @@ export const OLCUTLER: Olcut[] = [
     deger: (o) => (o.yorum_sayisi ? o.yildiz : null),
     yaz: (o) => (o.yorum_sayisi ? `${sayi(o.yildiz, 1)}★ (${o.yorum_sayisi})` : "–"),
   },
+  {
+    kod: "olanak", ad: "Proje ve etkinlikler", enIyi: "En çok proje ve etkinlik", buyukIyi: true,
+    deger: programSayisi,
+    yaz: (o) => {
+      const n = programSayisi(o);
+      return n == null ? "bilinmiyor" : `${n} / ${PROGRAMLAR.length}`;
+    },
+  },
+  {
+    kod: "ogretmen", ad: "Öğretmen başına az öğrenci", enIyi: "Öğretmen başına en az öğrenci", buyukIyi: false,
+    deger: (o) => ogretmenBasina(o.site),
+    yaz: (o) => {
+      const n = ogretmenBasina(o.site);
+      return n == null ? "bilinmiyor" : sayi(n, 1);
+    },
+  },
 ];
 
 export const olcutBul = (k: OlcutKodu) => OLCUTLER.find((o) => o.kod === k)!;
@@ -96,6 +118,10 @@ export function olcutEngeli(kod: OlcutKodu, okullar: KarsiOkul[], b: Baglam): st
       return b.konum ? null : "Aşağıdan evinin konumunu seç.";
     case "yildiz":
       return okullar.some((o) => o.yorum_sayisi > 0) ? null : "Bu okullara henüz yorum yapılmadı.";
+    case "olanak":
+    case "ogretmen":
+      return okullar.some((o) => olcutBul(kod).deger(o, b) != null)
+        ? null : "Bu okulların sitesinden bilgi alınamadı.";
     case "yukselis":
       return okullar.some((o) => puanDegisimi(o)) ? null : "Bu okulların geçmiş yıl verisi yok.";
     default:

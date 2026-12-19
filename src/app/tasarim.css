@@ -181,3 +181,27 @@ a.ks-git{width:100%;justify-content:center;margin-bottom:8px;background:var(--co
 .ks-t td.ks-iyi{background:color-mix(in srgb,var(--ok) 10%,transparent)}
 .ks-t tr:last-child th,.ks-t tr:last-child td{border-bottom:0}
 @media(max-width:700px){.ks-t thead{display:table-header-group}.ks-t{display:table}.ks-t tbody{display:table-row-group}.ks-t tbody tr{display:table-row}.ks-t td,.ks-t th{display:table-cell}}
+
+/* Olanaklar (okulun kendi MEB sitesinden) */
+.ol-kutu{grid-column:1/-1}
+.ol-say{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:6px}
+.ol-say div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ol-say b{display:block;font:700 22px/1.1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.ol-say span{font-size:13px;color:var(--mut)}
+.ol-h{font-size:16px;margin:18px 0 8px}
+.ol-prg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 18px}
+.ol-prg li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ol-prg li small{color:var(--mut);font-size:13px}
+.ol-prg li.var .ol-i{color:var(--ok);font-weight:700}
+.ol-prg li.yok{color:var(--mut)}.ol-prg li.yok b{font-weight:500}
+.ol-prg details{font-size:13px;margin-top:2px}.ol-prg summary{cursor:pointer;color:var(--ok)}
+.ol-prg q{display:block;margin-top:4px;color:var(--mut);overflow-wrap:anywhere}
+.ol-bil{display:block;color:var(--mut);font-size:13px}
+.ol-detay{margin-top:16px}.ol-detay summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+.ol-detay .ab div{grid-template-columns:minmax(110px,180px) minmax(0,1fr)}
+.ol-detay .ab .d{white-space:pre-line;overflow-wrap:anywhere}
+.ol-kaynak{margin-top:16px!important;font-size:13px;color:var(--mut)}
+.ol-eski{color:var(--coral);font-weight:600}
+.ol-belge{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+@media(max-width:700px){.ol-detay .ab div{grid-template-columns:1fr;gap:2px}}
+.ks-var{color:var(--ok);font-weight:600}

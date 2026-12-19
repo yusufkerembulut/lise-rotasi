@@ -1,6 +1,6 @@
 /** okul_ozet görünümünden okunan alanlar; OkulOzet ile aynı sırada. */
 export const OKUL_ALANLARI =
-  "id, kurum_kodu, ad, tur, pansiyon, yabanci_dil, lat, lng, ornek, il_plaka, il, bolge, ilce_id, ilce, yil, taban_puan, taban_yuzdelik, kontenjan, yildiz, yorum_sayisi, alan, program, ogrenim_suresi";
+  "id, kurum_kodu, ad, tur, pansiyon, yabanci_dil, lat, lng, ornek, il_plaka, il, bolge, ilce_id, ilce, yil, taban_puan, taban_yuzdelik, kontenjan, yildiz, yorum_sayisi, alan, program, ogrenim_suresi, meb_site";
 
 /** okul_ozet görünümünün bir satırı. Şema değişince burası da güncellenir. */
 export type OkulOzet = {
@@ -27,6 +27,8 @@ export type OkulOzet = {
   alan: string | null;
   program: string | null;
   ogrenim_suresi: number | null;
+  /** Okulun MEB sitesi (xxx.meb.k12.tr'nin xxx kısmı); olanak bilgisi okul_siteleri tablosunda. */
+  meb_site: string | null;
 };
 
 export type IlceMerkezi = { id: number; il: string; ilce: string; lat: number; lng: number };
@@ -48,4 +50,21 @@ export type OkulDetay = OkulOzet & {
   telefon: string | null; web: string | null; instagram: string | null;
   ozellikler: string[]; google_place_id: string | null;
   sonuclar: LgsSonucu[]; universite: UniversiteYerlesmesi[]; yorumlar: Yorum[];
+  site: OkulSitesi | null;
+};
+
+/** Bir bulgunun sitede nerede geçtiği; elle kontrol edilebilsin diye saklanır. */
+export type Kanit = { sayfa: string; kanit: string };
+
+/** okul_siteleri tablosunun bir satırı: okulun kendi MEB sitesinden okunanlar. */
+export type OkulSitesi = {
+  host: string;
+  programlar: Record<string, Kanit>;
+  sporlar: Record<string, Kanit>;
+  fiziki: Record<string, number>;
+  durum: Record<string, number>;
+  bilgiler: Record<string, string>;
+  belgeler: Record<string, string>;
+  son_hareket: string | null;
+  okundu: string;
 };

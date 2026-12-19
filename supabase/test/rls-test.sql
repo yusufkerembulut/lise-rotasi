@@ -64,4 +64,11 @@ insert into public.ice_aktarim_kayitlari (betik) values ('test');
 update public.okullar set ad = ad where kurum_kodu = 'ORNEK-001';
 select pg_temp.bekle(true, 'betikler (service_role) tablolara yazabilir');
 reset role;
+-- Okul siteleri (olanaklar): herkes okur, kimse yazamaz
+set role anon;
+select pg_temp.bekle((select count(*) from public.okul_siteleri) >= 0, 'ziyaretçi okul sitelerini okuyabilir');
+do $$ begin insert into public.okul_siteleri (host, okundu) values ('sahte', current_date); raise exception 'BAŞARISIZ: ziyaretçi olanak ekledi';
+exception when insufficient_privilege then raise notice 'tamam: ziyaretçi olanak ekleyemez'; end $$;
+reset role;
+
 \echo TÜM TESTLER GEÇTİ

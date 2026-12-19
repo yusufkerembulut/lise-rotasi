@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import Durumum from "@/components/okul/Durumum";
 import Uzaklik from "@/components/okul/Uzaklik";
+import { PROGRAMLAR, guncellik, ogretmenBasina } from "@/lib/olanak";
 import { programYazi, sayi, yildizlar } from "@/lib/tercih";
-import type { OkulDetay, UniversiteYerlesmesi } from "@/lib/tipler";
+import type { OkulDetay, OkulSitesi, UniversiteYerlesmesi } from "@/lib/tipler";
 import { ilceMerkezleri, okulDetay } from "@/lib/veri";
 
 export const revalidate = 600;
@@ -103,6 +104,11 @@ export default async function OkulSayfasi({ params }: Parametre) {
           <section className="box" aria-labelledby="b-hakkinda">
             <h2 id="b-hakkinda">Okul hakkında</h2>
             <OkulHakkinda o={o} />
+          </section>
+
+          <section className="box ol-kutu" aria-labelledby="b-olanak">
+            <h2 id="b-olanak">Olanaklar ve programlar</h2>
+            <Olanaklar site={o.site} />
           </section>
 
           <section className="box" aria-labelledby="b-yorum">
@@ -220,6 +226,100 @@ function OkulHakkinda({ o }: { o: OkulDetay }) {
         {harita && <a className="btn gh" href={harita} target="_blank" rel="noopener noreferrer">Google Haritalar&apos;da aç</a>}
         {o.web && <a className="btn gh" href={o.web} target="_blank" rel="noopener noreferrer">Okul sitesi</a>}
       </div>
+    </>
+  );
+}
+
+function Olanaklar({ site }: { site: OkulSitesi | null }) {
+  if (!site)
+    return (
+      <p style={{ color: "var(--mut)" }}>
+        Bu okulun sitesinden henüz bilgi alınamadı. Spor, Erasmus, eTwinning gibi olanakları okulun kendisine sormanı öneririz.
+      </p>
+    );
+  const g = guncellik(site);
+  const oran = ogretmenBasina(site);
+  const d = site.durum;
+  const sayilar: [string, number | string | undefined][] = [
+    ["Öğrenci", d["Öğrenci"]],
+    ["Öğretmen", d["Öğretmen"]],
+    ["Öğretmen başına öğrenci", oran != null ? sayi(oran, 1) : undefined],
+    ["Derslik", d["Derslik"]],
+    ["Kütüphanede kitap", d["Kütüphane Kitap Sayısı"]],
+  ];
+  const sporlar = Object.keys(site.sporlar);
+  const fiziki = Object.entries(site.fiziki);
+  const bilgiler = Object.entries(site.bilgiler).filter(([k]) => k !== "Yabancı Dil");
+  const belgeler = Object.entries(site.belgeler);
+  const adres = `https://${site.host}.meb.k12.tr`;
+  return (
+    <>
+      <div className="ol-say">
+        {sayilar.filter(([, v]) => v != null).map(([k, v]) => (
+          <div key={k}><b>{typeof v === "number" ? v.toLocaleString("tr-TR") : v}</b><span>{k}</span></div>
+        ))}
+      </div>
+
+      <h3 className="ol-h">Programlar ve etkinlikler</h3>
+      <ul className="ol-prg">
+        {PROGRAMLAR.map((p) => {
+          const k = site.programlar[p.ad];
+          return (
+            <li key={p.ad} className={k ? "var" : "yok"}>
+              <span className="ol-i" aria-hidden>{k ? "✓" : "–"}</span>
+              <span>
+                <b>{p.ad}</b> <small>{p.aciklama}</small>
+                {k ? (
+                  <details><summary>Sitede nerede geçiyor?</summary><q>{k.kanit}</q> <small>({k.sayfa})</small></details>
+                ) : (
+                  <small className="ol-bil">Sitede bulunamadı</small>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+
+      <h3 className="ol-h">Spor takımları ve etkinlikleri</h3>
+      {sporlar.length ? (
+        <div className="pills">{sporlar.map((x) => <span key={x}>{x}</span>)}</div>
+      ) : (
+        <p className="ol-bil">Sitede spor bilgisi bulunamadı.</p>
+      )}
+
+      {fiziki.length > 0 && (
+        <>
+          <h3 className="ol-h">Okulda neler var?</h3>
+          <div className="pills">
+            {fiziki.map(([k, v]) => <span key={k}>{k}{v > 1 ? ` ×${v}` : ""}</span>)}
+          </div>
+        </>
+      )}
+
+      {bilgiler.length > 0 && (
+        <details className="ol-detay">
+          <summary>Okulun kendi yazdıkları ({bilgiler.length})</summary>
+          <div className="ab">
+            {bilgiler.map(([k, v]) => <div key={k}><span>{k}</span><span className="d">{v}</span></div>)}
+          </div>
+        </details>
+      )}
+
+      <p className="ol-kaynak">
+        Bu bilgiler okulun kendi sitesinden (<a href={adres} target="_blank" rel="noopener noreferrer">{site.host}.meb.k12.tr</a>){" "}
+        {new Date(site.okundu).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })} tarihinde
+        otomatik okundu. Sitede yazmayan bir olanak okulda yine de olabilir.
+        {g && (
+          <span className={g.eski ? "ol-eski" : undefined}>
+            {" "}Site en son {g.yazi} ayında güncellenmiş{g.eski ? "; bilgiler eski olabilir." : "."}
+          </span>
+        )}
+        {belgeler.length > 0 && (
+          <span className="ol-belge">
+            {belgeler.map(([k, u]) => <a key={k} href={u} target="_blank" rel="noopener noreferrer">{k} →</a>)}
+          </span>
+        )}
+      </p>
     </>
   );
 }

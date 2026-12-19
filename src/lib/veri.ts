@@ -1,6 +1,7 @@
 import "server-only";
 import { genelIstemci } from "./supabase/genel";
-import { OKUL_ALANLARI, type IlceMerkezi, type OkulDetay, type OkulOzet, type Yorum } from "./tipler";
+import { SITE_ALANLARI } from "./olanak";
+import { OKUL_ALANLARI, type IlceMerkezi, type OkulDetay, type OkulOzet, type OkulSitesi, type Yorum } from "./tipler";
 
 export type VeriSonucu<T> = { durum: "tamam"; veri: T } | { durum: "ayar-yok" } | { durum: "hata"; mesaj: string };
 
@@ -53,7 +54,10 @@ export async function okulDetay(kurumKodu: string): Promise<VeriSonucu<OkulDetay
   if (ozet.error) return { durum: "hata", mesaj: ozet.error.message };
   if (!ozet.data) return { durum: "tamam", veri: null };
   const id = ozet.data.id;
-  const [ek, sonuclar, uni, yorumlar] = await Promise.all([
+  const site = ozet.data.meb_site
+    ? db.from("okul_siteleri").select(SITE_ALANLARI).eq("host", ozet.data.meb_site).maybeSingle<OkulSitesi>()
+    : Promise.resolve({ data: null, error: null });
+  const [ek, sonuclar, uni, yorumlar, olanak] = await Promise.all([
     db.from("okullar")
       .select("cinsiyet, adres, telefon, web, instagram, ozellikler, google_place_id")
       .eq("id", id).single<Pick<OkulDetay, "cinsiyet" | "adres" | "telefon" | "web" | "instagram" | "ozellikler" | "google_place_id">>(),
@@ -66,8 +70,9 @@ export async function okulDetay(kurumKodu: string): Promise<VeriSonucu<OkulDetay
     db.from("yorumlar")
       .select("id, yildiz, metin, iliski, created_at, updated_at, profiller(gorunen_ad)")
       .eq("okul_id", id).order("created_at", { ascending: false }).limit(200),
+    site,
   ]);
-  const hata = ek.error ?? sonuclar.error ?? uni.error ?? yorumlar.error;
+  const hata = ek.error ?? sonuclar.error ?? uni.error ?? yorumlar.error ?? olanak.error;
   if (hata) return { durum: "hata", mesaj: hata.message };
   return {
     durum: "tamam",
@@ -77,6 +82,7 @@ export async function okulDetay(kurumKodu: string): Promise<VeriSonucu<OkulDetay
       sonuclar: sonuclar.data ?? [],
       universite: uni.data ?? [],
       yorumlar: (yorumlar.data ?? []) as unknown as Yorum[],
+      site: olanak.data ?? null,
     },
   };
 }
