@@ -1,0 +1,543 @@
+﻿id;il;ilce;lat;lng;osm_ad;durum
+10;Adana;Ceyhan;37.0259117;35.8169997;Ceyhan, Adana, Akdeniz Bölgesi, Türkiye;bulundu
+11;Adana;Kozan;37.4477857;35.8166308;Kozan, Adana, Akdeniz Bölgesi, Türkiye;bulundu
+12;Adana;Sarıçam;37.0197412;35.3989919;Sarıçam, Adana, Akdeniz Bölgesi, Türkiye;bulundu
+13;Adana;Seyhan;36.9863599;35.3252861;Adana, Seyhan, Adana, Akdeniz Bölgesi, 01010, Türkiye;bulundu
+14;Adana;Yüreğir;36.9894584;35.3408834;Yüreğir, Adana, Akdeniz Bölgesi, Türkiye;bulundu
+15;Adana;Çukurova;37.0468862;35.2823275;Çukurova, Adana, Akdeniz Bölgesi, Türkiye;bulundu
+16;Adana;İmamoğlu;37.2577128;35.6613373;İmamoğlu, Adana, Akdeniz Bölgesi, 01700, Türkiye;bulundu
+17;Adıyaman;Besni;37.6910896;37.8622739;Besni, Adıyaman, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+18;Adıyaman;Gölbaşı;37.7844045;37.6395601;Gölbaşı, Adıyaman, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+19;Adıyaman;Kahta;37.7860716;38.6217178;Kâhta, Adıyaman, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+20;Adıyaman;Merkez;37.7602985;38.2772986;Adıyaman Merkez, Adıyaman, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+21;Adıyaman;Çelikhan;38.0333091;38.2423891;Çelikhan, Adıyaman, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+22;Afyonkarahisar;Bolvadin;38.7115866;31.0454865;Bolvadin, Afyonkarahisar, Ege Bölgesi, 03300, Türkiye;bulundu
+23;Afyonkarahisar;Dinar;38.0676295;30.1662478;Dinar, Afyonkarahisar, Ege Bölgesi, 03400, Türkiye;bulundu
+24;Afyonkarahisar;Emirdağ;39.0195014;31.1502583;Emirdağ, Afyonkarahisar, Ege Bölgesi, Türkiye;bulundu
+25;Afyonkarahisar;Merkez;38.7568597;30.5387044;Afyonkarahisar Merkez, Afyonkarahisar, Ege Bölgesi, Türkiye;bulundu
+26;Afyonkarahisar;Sandıklı;38.4647643;30.2725420;Sandıklı, Afyonkarahisar, Ege Bölgesi, Türkiye;bulundu
+27;Afyonkarahisar;Çay;38.5925661;31.0273739;Çay, Afyonkarahisar, Ege Bölgesi, Türkiye;bulundu
+28;Afyonkarahisar;İscehisar;38.8620854;30.7509711;İscehisar, Afyonkarahisar, Ege Bölgesi, 03750, Türkiye;bulundu
+29;Afyonkarahisar;Şuhut;38.5339612;30.5461288;Şuhut, Afyonkarahisar, Ege Bölgesi, Türkiye;bulundu
+30;Aksaray;Eskil;38.4017027;33.4128230;Eskil, Aksaray, İç Anadolu Bölgesi, Türkiye;bulundu
+31;Aksaray;Merkez;38.3705416;34.0269070;Aksaray Merkez, Aksaray, İç Anadolu Bölgesi, Türkiye;bulundu
+32;Aksaray;Ortaköy;38.7366240;34.0412195;Ortaköy, Aksaray, İç Anadolu Bölgesi, 68601, Türkiye;bulundu
+33;Amasya;Merkez;40.6503248;35.8329148;Amasya, Dere Mahallesi, Amasya Merkez, Amasya, Karadeniz Bölgesi, 05100, Türkiye;bulundu
+34;Amasya;Merzifon;40.8721392;35.4635383;Merzifon, Amasya, Karadeniz Bölgesi, Türkiye;bulundu
+35;Amasya;Suluova;40.8364128;35.6455569;Suluova, Amasya, Karadeniz Bölgesi, 05500, Türkiye;bulundu
+36;Amasya;Taşova;40.7603491;36.3219730;Taşova, Amasya, Karadeniz Bölgesi, Türkiye;bulundu
+37;Ankara;Akyurt;40.1307529;33.0870676;Akyurt, Ankara, İç Anadolu Bölgesi, 06750, Türkiye;bulundu
+38;Ankara;Altındağ;39.9523587;32.8662025;Altındağ, Ankara, İç Anadolu Bölgesi, Türkiye;bulundu
+39;Ankara;Ayaş;40.0151440;32.3324224;Ayaş, Ankara, İç Anadolu Bölgesi, 06710, Türkiye;bulundu
+40;Ankara;Beypazarı;40.1656491;31.9204553;Beypazarı, Ankara, İç Anadolu Bölgesi, 06730, Türkiye;bulundu
+41;Ankara;Elmadağ;39.9173198;33.2343945;Elmadağ, Ankara, İç Anadolu Bölgesi, Türkiye;bulundu
+42;Ankara;Etimesgut;39.9489423;32.6620792;Etimesgut, Ankara, İç Anadolu Bölgesi, Türkiye;bulundu
+43;Ankara;Gölbaşı;39.7925289;32.8066652;Gölbaşı, Ankara, İç Anadolu Bölgesi, 06830, Türkiye;bulundu
+44;Ankara;Güdül;40.2104614;32.2432252;Güdül, Ankara, İç Anadolu Bölgesi, 06840, Türkiye;bulundu
+45;Ankara;Haymana;39.4341352;32.4987922;Haymana, Ankara, İç Anadolu Bölgesi, 06860, Türkiye;bulundu
+46;Ankara;Kahramankazan;40.2054445;32.6813148;Kahramankazan, Ankara, İç Anadolu Bölgesi, 06980, Türkiye;bulundu
+47;Ankara;Kalecik;40.1038289;33.4102343;Kalecik, Ankara, İç Anadolu Bölgesi, Türkiye;bulundu
+49;Ankara;Kızılcahamam;40.4700945;32.6528555;Kızılcahamam, Ankara, İç Anadolu Bölgesi, 06890, Türkiye;bulundu
+50;Ankara;Mamak;39.9329813;32.9082154;Mamak, Ankara, İç Anadolu Bölgesi, Türkiye;bulundu
+51;Ankara;Nallıhan;40.1888220;31.3503453;Nallıhan, Ankara, İç Anadolu Bölgesi, 06920, Türkiye;bulundu
+52;Ankara;Polatlı;39.5852226;32.1436995;Polatlı, Ankara, İç Anadolu Bölgesi, 06900, Türkiye;bulundu
+53;Ankara;Pursaklar;40.0381052;32.8969080;Pursaklar, Ankara, İç Anadolu Bölgesi, Türkiye;bulundu
+54;Ankara;Sincan;39.9655078;32.5794438;Sincan, Ankara, İç Anadolu Bölgesi, Türkiye;bulundu
+55;Ankara;Yenimahalle;39.9661061;32.8087786;Yenimahalle, Ankara, İç Anadolu Bölgesi, Türkiye;bulundu
+57;Ankara;Çubuk;40.2388964;33.0289470;Çubuk, Ankara, İç Anadolu Bölgesi, Türkiye;bulundu
+58;Ankara;Şereflikoçhisar;38.9389329;33.5438843;Şereflikoçhisar, Ankara, İç Anadolu Bölgesi, 06950, Türkiye;bulundu
+59;Antalya;Akseki;37.0456391;31.7896760;Akseki, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+60;Antalya;Aksu;36.9475051;30.8477050;Aksu, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+61;Antalya;Alanya;36.5436680;32.0019387;Alanya, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+62;Antalya;Demre;36.2445690;29.9876151;Demre, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+63;Antalya;Döşemealtı;37.0229560;30.6013333;Döşemealtı, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+64;Antalya;Elmalı;36.7383786;29.9183623;Elmalı, Antalya, Akdeniz Bölgesi, 07700, Türkiye;bulundu
+65;Antalya;Finike;36.3046148;30.1445334;Finike, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+66;Antalya;Gazipaşa;36.2682712;32.3175066;Gazipaşa, Antalya, Akdeniz Bölgesi, 07900, Türkiye;bulundu
+67;Antalya;Kaş;36.1993752;29.6413365;Kaş, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+68;Antalya;Kemer;36.6013823;30.5638561;Kemer, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+69;Antalya;Kepez;36.9176296;30.7149914;Kepez, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+70;Antalya;Konyaaltı;36.8726128;30.6503649;Konyaaltı, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+71;Antalya;Korkuteli;37.0666523;30.1970497;Korkuteli, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+72;Antalya;Kumluca;36.3669046;30.2858418;Kumluca, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+73;Antalya;Manavgat;36.7870124;31.4406667;Manavgat, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+74;Antalya;Muratpaşa;36.8865728;30.7030242;Antalya, Muratpaşa, Antalya, Akdeniz Bölgesi, 07050, Türkiye;bulundu
+75;Antalya;Serik;36.9168682;31.1047478;Serik, Antalya, Akdeniz Bölgesi, Türkiye;bulundu
+76;Ardahan;Göle;40.7930546;42.6078403;Göle, Ardahan, Doğu Anadolu Bölgesi, 75700, Türkiye;bulundu
+77;Ardahan;Merkez;41.1102966;42.7035585;Ardahan Merkez, Ardahan, Doğu Anadolu Bölgesi, 75000, Türkiye;bulundu
+78;Artvin;Arhavi;41.3520702;41.3093534;Arhavi, Artvin, Karadeniz Bölgesi, Türkiye;bulundu
+79;Artvin;Hopa;41.3853867;41.4631932;Hopa, Artvin, Karadeniz Bölgesi, 08600, Türkiye;bulundu
+80;Artvin;Merkez;41.1830811;41.8287448;Artvin Merkez, Artvin, Karadeniz Bölgesi, 08000, Türkiye;bulundu
+81;Artvin;Murgul;41.2796807;41.5641260;Murgul, Artvin, Karadeniz Bölgesi, Türkiye;bulundu
+82;Aydın;Bozdoğan;37.6739133;28.3132041;Bozdoğan, Aydın, Ege Bölgesi, 09760, Türkiye;bulundu
+83;Aydın;Didim;37.3696865;27.2684841;Didim, Aydın, Ege Bölgesi, Türkiye;bulundu
+84;Aydın;Efeler;37.8483767;27.8435878;Aydın, Efeler, Aydın, Ege Bölgesi, 09110, Türkiye;bulundu
+85;Aydın;Germencik;37.8725158;27.6046766;Germencik, Aydın, Ege Bölgesi, 09700, Türkiye;bulundu
+86;Aydın;Kuşadası;37.8632398;27.2668730;Kuşadası, Aydın, Ege Bölgesi, Türkiye;bulundu
+87;Aydın;Nazilli;37.9097512;28.3242062;Nazilli, Aydın, Ege Bölgesi, Türkiye;bulundu
+88;Aydın;Söke;37.7519762;27.4056294;Söke, Aydın, Ege Bölgesi, 09200, Türkiye;bulundu
+89;Aydın;Çine;37.6124716;28.0623096;Çine, Aydın, Ege Bölgesi, 09500, Türkiye;bulundu
+90;Aydın;İncirliova;37.8537995;27.7234565;İncirliova, Aydın, Ege Bölgesi, Türkiye;bulundu
+91;Ağrı;Diyadin;39.5397685;43.6712030;Diyadin, Ağrı, Doğu Anadolu Bölgesi, Türkiye;bulundu
+92;Ağrı;Doğubayazıt;39.5483366;44.0793593;Doğubayazıt, Ağrı, Doğu Anadolu Bölgesi, 04400, Türkiye;bulundu
+93;Ağrı;Eleşkirt;39.7983792;42.6754699;Eleşkirt, Ağrı, Doğu Anadolu Bölgesi, Türkiye;bulundu
+94;Ağrı;Merkez;39.7191250;43.0504894;Ağrı Merkez, Ağrı, Doğu Anadolu Bölgesi, Türkiye;bulundu
+95;Ağrı;Patnos;39.2334202;42.8612338;Patnos, Ağrı, Doğu Anadolu Bölgesi, 04500, Türkiye;bulundu
+96;Ağrı;Tutak;39.5393558;42.7727501;Tutak, Ağrı, Doğu Anadolu Bölgesi, Türkiye;bulundu
+97;Balıkesir;Altıeylül;39.6446327;27.8834414;Altıeylül, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+98;Balıkesir;Ayvalık;39.3180962;26.6916708;Ayvalık, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+99;Balıkesir;Bandırma;40.3554705;27.9697603;Bandırma, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+100;Balıkesir;Bigadiç;39.3913047;28.1319584;Bigadiç, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+101;Balıkesir;Burhaniye;39.5030179;26.9807391;Burhaniye, Balıkesir, Marmara Bölgesi, 10700, Türkiye;bulundu
+102;Balıkesir;Dursunbey;39.5880141;28.6253818;Dursunbey, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+103;Balıkesir;Edremit;39.5938352;27.0156844;Edremit, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+104;Balıkesir;Erdek;40.3974352;27.7909871;Erdek, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+105;Balıkesir;Gönen;40.1044116;27.6563981;Gönen, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+106;Balıkesir;Karesi;39.6473917;27.8879787;Balıkesir, Karesi, Balıkesir, Marmara Bölgesi, 10100, Türkiye;bulundu
+107;Balıkesir;Manyas;40.0476916;27.9679904;Manyas, Balıkesir, Marmara Bölgesi, 10470, Türkiye;bulundu
+108;Balıkesir;Savaştepe;39.3855971;27.6559932;Savaştepe, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+109;Balıkesir;Susurluk;39.9183805;28.1531894;Susurluk, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+110;Balıkesir;Sındırgı;39.2387054;28.1749129;Sındırgı, Balıkesir, Marmara Bölgesi, 10330, Türkiye;bulundu
+111;Balıkesir;İvrindi;39.5820160;27.4852585;İvrindi, Balıkesir, Marmara Bölgesi, Türkiye;bulundu
+112;Bartın;Amasra;41.7489175;32.3866959;Amasra, Bartın, Karadeniz Bölgesi, 74300, Türkiye;bulundu
+113;Bartın;Merkez;41.6350461;32.3366205;Bartın Merkez, Bartın, Karadeniz Bölgesi, Türkiye;bulundu
+114;Batman;Kozluk;38.1925850;41.4882901;Kozluk, Batman, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+115;Batman;Merkez;37.8835738;41.1277565;Batman Merkez, Batman, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+116;Bayburt;Merkez;40.2551608;40.2205036;Bayburt Merkez, Bayburt, Karadeniz Bölgesi, 69000, Türkiye;bulundu
+117;Bilecik;Bozüyük;39.9067759;30.0346207;Bozüyük, Bilecik, Marmara Bölgesi, Türkiye;bulundu
+118;Bilecik;Merkez;40.1435101;29.9752911;Bilecik Merkez, Bilecik, Marmara Bölgesi, Türkiye;bulundu
+119;Bingöl;Genç;38.7495382;40.5566119;Genç, Bingöl, Doğu Anadolu Bölgesi, 12500, Türkiye;bulundu
+120;Bingöl;Merkez;38.8861265;40.4972333;Bingöl Merkez, Bingöl, Doğu Anadolu Bölgesi, 12000, Türkiye;bulundu
+121;Bingöl;Solhan;38.9659351;41.0518147;Solhan, Bingöl, Doğu Anadolu Bölgesi, Türkiye;bulundu
+122;Bitlis;Ahlat;38.7546534;42.4833266;Ahlat, Bitlis, Doğu Anadolu Bölgesi, Türkiye;bulundu
+123;Bitlis;Merkez;38.4020539;42.1084568;Bitlis Merkez, Bitlis, Doğu Anadolu Bölgesi, 13000, Türkiye;bulundu
+124;Bitlis;Tatvan;38.4931961;42.2878112;Tatvan, Bitlis, Doğu Anadolu Bölgesi, 13200, Türkiye;bulundu
+125;Bolu;Gerede;40.7987548;32.2009075;Gerede, Bolu, Karadeniz Bölgesi, Türkiye;bulundu
+126;Bolu;Mengen;40.9396618;32.0748327;Mengen, Bolu, Karadeniz Bölgesi, Türkiye;bulundu
+127;Bolu;Merkez;40.7332953;31.6110479;Bolu Merkez, Bolu, Karadeniz Bölgesi, Türkiye;bulundu
+128;Burdur;Bucak;37.4567447;30.5855392;Bucak, Burdur, Akdeniz Bölgesi, 15300, Türkiye;bulundu
+129;Burdur;Gölhisar;37.1510866;29.5107155;Gölhisar, Burdur, Akdeniz Bölgesi, 15400, Türkiye;bulundu
+130;Burdur;Karamanlı;37.3709275;29.8225951;Karamanlı, Burdur, Akdeniz Bölgesi, Türkiye;bulundu
+131;Burdur;Merkez;37.7248394;30.2887286;Burdur Merkez, Burdur, Akdeniz Bölgesi, Türkiye;bulundu
+132;Burdur;Tefenni;37.3132492;29.7759765;Tefenni, Burdur, Akdeniz Bölgesi, Türkiye;bulundu
+133;Bursa;Gemlik;40.4301652;29.1570698;Gemlik, Bursa, Marmara Bölgesi, 16600, Türkiye;bulundu
+134;Bursa;Gürsu;40.2175842;29.1935635;Gürsu, Bursa, Marmara Bölgesi, 16580, Türkiye;bulundu
+135;Bursa;Karacabey;40.2159844;28.3590588;Karacabey, Bursa, Marmara Bölgesi, 16700, Türkiye;bulundu
+136;Bursa;Kestel;40.2007544;29.2128704;Kestel, Bursa, Marmara Bölgesi, 16450, Türkiye;bulundu
+137;Bursa;Mudanya;40.3752582;28.8837929;Mudanya, Bursa, Marmara Bölgesi, Türkiye;bulundu
+138;Bursa;Mustafakemalpaşa;40.0350481;28.4132707;Mustafakemalpaşa, Bursa, Marmara Bölgesi, 16500, Türkiye;bulundu
+139;Bursa;Nilüfer;40.2169975;28.9847907;Nilüfer, Bursa, Marmara Bölgesi, Türkiye;bulundu
+140;Bursa;Orhangazi;40.4955352;29.3108324;Orhangazi, Bursa, Marmara Bölgesi, Türkiye;bulundu
+141;Bursa;Osmangazi;40.1825734;29.0675039;Bursa, Osmangazi, Bursa, Marmara Bölgesi, 16010, Türkiye;bulundu
+142;Bursa;Yenişehir;40.2626316;29.6521948;Yenişehir, Bursa, Marmara Bölgesi, 16900, Türkiye;bulundu
+143;Bursa;Yıldırım;40.1866362;29.1281910;Yıldırım, Bursa, Marmara Bölgesi, Türkiye;bulundu
+144;Bursa;İnegöl;40.0800359;29.5096528;İnegöl, Bursa, Marmara Bölgesi, 16400, Türkiye;bulundu
+145;Bursa;İznik;40.4303445;29.7223732;İznik, Bursa, Marmara Bölgesi, 16860, Türkiye;bulundu
+146;Denizli;Acıpayam;37.4273777;29.3505097;Acıpayam, Denizli, Ege Bölgesi, 20800, Türkiye;bulundu
+147;Denizli;Babadağ;37.8077123;28.8563830;Babadağ, Denizli, Ege Bölgesi, Türkiye;bulundu
+148;Denizli;Baklan;37.9766758;29.6069683;Baklan, Denizli, Ege Bölgesi, Türkiye;bulundu
+149;Denizli;Merkezefendi;37.7843869;29.0841721;Merkezefendi, Denizli, Ege Bölgesi, Türkiye;bulundu
+150;Denizli;Pamukkale;37.7827875;29.0966476;Denizli, Pamukkale, Denizli, Ege Bölgesi, 20175, Türkiye;bulundu
+151;Denizli;Tavas;37.5729263;29.0712601;Tavas, Denizli, Ege Bölgesi, Türkiye;bulundu
+152;Denizli;Çivril;38.3005877;29.7373813;Çivril, Denizli, Ege Bölgesi, 20600, Türkiye;bulundu
+153;Diyarbakır;Bağlar;37.9173215;40.2082907;Bağlar, Diyarbakır, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+154;Diyarbakır;Bismil;37.8481232;40.6634404;Bismil, Diyarbakır, Güneydoğu Anadolu Bölgesi, 21500, Türkiye;bulundu
+155;Diyarbakır;Dicle;38.3728128;40.0718167;Dicle, Diyarbakır, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+156;Diyarbakır;Ergani;38.2689763;39.7609219;Ergani, Diyarbakır, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+157;Diyarbakır;Kayapınar;37.9437832;40.1845788;Kayapınar, Diyarbakır, Güneydoğu Anadolu Bölgesi, 21070, Türkiye;bulundu
+158;Diyarbakır;Kulp;38.5004269;41.0119973;Kulp, Diyarbakır, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+159;Diyarbakır;Silvan;38.1411514;41.0056103;Silvan, Diyarbakır, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+160;Diyarbakır;Sur;37.9162222;40.2363542;Diyarbakır, Sur, Diyarbakır, Güneydoğu Anadolu Bölgesi, 21300, Türkiye;bulundu
+161;Diyarbakır;Yenişehir;37.9200463;40.2298991;Yenişehir, Diyarbakır, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+162;Diyarbakır;Çermik;38.1354868;39.4496840;Çermik, Diyarbakır, Güneydoğu Anadolu Bölgesi, 21600, Türkiye;bulundu
+163;Diyarbakır;Çınar;37.7236768;40.4151087;Çınar, Diyarbakır, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+164;Düzce;Akçakoca;41.0882278;31.1239833;Akçakoca, Düzce, Karadeniz Bölgesi, 81650, Türkiye;bulundu
+165;Düzce;Merkez;40.8391531;31.1595361;Düzce Merkez, Düzce, Karadeniz Bölgesi, Türkiye;bulundu
+166;Edirne;Keşan;40.8548793;26.6303057;Keşan, Edirne, Marmara Bölgesi, Türkiye;bulundu
+167;Edirne;Merkez;41.6759327;26.5587225;Edirne Merkez, Edirne, Marmara Bölgesi, Türkiye;bulundu
+168;Edirne;Uzunköprü;41.2625897;26.6855961;Uzunköprü, Edirne, Marmara Bölgesi, Türkiye;bulundu
+169;Elazığ;Karakoçan;38.9564458;40.0380269;Karakoçan, Elâzığ, Doğu Anadolu Bölgesi, 23600, Türkiye;bulundu
+170;Elazığ;Kovancılar;38.7189254;39.8659125;Kovancılar, Elâzığ, Doğu Anadolu Bölgesi, 23850, Türkiye;bulundu
+171;Elazığ;Merkez;38.6747164;39.2227135;Elâzığ Merkez, Elâzığ, Doğu Anadolu Bölgesi, Türkiye;bulundu
+172;Erzincan;Merkez;39.7467552;39.4910300;Erzincan Merkez, Erzincan, Doğu Anadolu Bölgesi, Türkiye;bulundu
+173;Erzincan;Refahiye;39.9027528;38.7681749;Refahiye, Erzincan, Doğu Anadolu Bölgesi, Türkiye;bulundu
+174;Erzurum;Aziziye;39.9454672;41.1060051;Aziziye, Erzurum, Doğu Anadolu Bölgesi, Türkiye;bulundu
+175;Erzurum;Aşkale;39.9217247;40.6943124;Aşkale, Erzurum, Doğu Anadolu Bölgesi, 25500, Türkiye;bulundu
+176;Erzurum;Horasan;40.0400073;42.1690102;Horasan, Erzurum, Doğu Anadolu Bölgesi, 25800, Türkiye;bulundu
+177;Erzurum;Hınıs;39.3584857;41.7003273;Hınıs, Erzurum, Doğu Anadolu Bölgesi, 25600, Türkiye;bulundu
+178;Erzurum;Oltu;40.5459405;41.9959769;Oltu, Erzurum, Doğu Anadolu Bölgesi, 25400, Türkiye;bulundu
+179;Erzurum;Palandöken;39.8869983;41.2705934;Palandöken, Erzurum, Doğu Anadolu Bölgesi, Türkiye;bulundu
+180;Erzurum;Pasinler;39.9773129;41.6744910;Pasinler, Erzurum, Doğu Anadolu Bölgesi, Türkiye;bulundu
+181;Erzurum;Yakutiye;39.9063200;41.2727715;Erzurum, Yakutiye, Erzurum, Doğu Anadolu Bölgesi, 25050, Türkiye;bulundu
+182;Eskişehir;Beylikova;39.6922233;31.2075631;Beylikova, Eskişehir, İç Anadolu Bölgesi, Türkiye;bulundu
+183;Eskişehir;Odunpazarı;39.7743941;30.5191160;Eskişehir, Odunpazarı, Eskişehir, İç Anadolu Bölgesi, 26120, Türkiye;bulundu
+184;Eskişehir;Sarıcakaya;40.0389485;30.6189477;Sarıcakaya, Eskişehir, İç Anadolu Bölgesi, Türkiye;bulundu
+185;Eskişehir;Sivrihisar;39.4510335;31.5367967;Sivrihisar, Eskişehir, İç Anadolu Bölgesi, 26600, Türkiye;bulundu
+186;Eskişehir;Tepebaşı;39.7809893;30.5140549;Tepebaşı, Eskişehir, İç Anadolu Bölgesi, Türkiye;bulundu
+187;Gaziantep;Nizip;37.0101095;37.7971978;Nizip, Gaziantep, Güneydoğu Anadolu Bölgesi, 27700, Türkiye;bulundu
+188;Gaziantep;Nurdağı;37.1779131;36.7409447;Nurdağı, Gaziantep, Güneydoğu Anadolu Bölgesi, 27840, Türkiye;bulundu
+189;Gaziantep;Oğuzeli;36.9651081;37.5085487;Oğuzeli, Gaziantep, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+190;Gaziantep;İslahiye;37.0251090;36.6331302;İslahiye, Gaziantep, Güneydoğu Anadolu Bölgesi, 27800, Türkiye;bulundu
+191;Gaziantep;Şahinbey;37.0628317;37.3792617;Gaziantep, Şahinbey, Gaziantep, Güneydoğu Anadolu Bölgesi, 27220, Türkiye;bulundu
+192;Gaziantep;Şehitkamil;37.0727587;37.3949769;Şehitkamil, Gaziantep, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+193;Giresun;Bulancak;40.9389231;38.2318776;Bulancak, Giresun, Karadeniz Bölgesi, 28300, Türkiye;bulundu
+194;Giresun;Espiye;40.9483226;38.7117215;Espiye, Giresun, Karadeniz Bölgesi, Türkiye;bulundu
+195;Giresun;Eynesil;41.0646879;39.1434047;Eynesil, Giresun, Karadeniz Bölgesi, 28850, Türkiye;bulundu
+196;Giresun;Görele;41.0335207;38.9986240;Görele, Giresun, Karadeniz Bölgesi, 28800, Türkiye;bulundu
+197;Giresun;Keşap;40.9151484;38.5138559;Keşap, Giresun, Karadeniz Bölgesi, Türkiye;bulundu
+198;Giresun;Merkez;40.9176346;38.3841534;Giresun Merkez, Giresun, Karadeniz Bölgesi, 28100, Türkiye;bulundu
+199;Giresun;Piraziz;40.9525735;38.1247570;Piraziz, Giresun, Karadeniz Bölgesi, Türkiye;bulundu
+200;Giresun;Tirebolu;41.0072009;38.8146309;Tirebolu, Giresun, Karadeniz Bölgesi, 28500, Türkiye;bulundu
+201;Giresun;Şebinkarahisar;40.2886007;38.4236116;Şebinkarahisar, Giresun, Karadeniz Bölgesi, 28400, Türkiye;bulundu
+202;Gümüşhane;Kelkit;40.1255234;39.4359784;Kelkit, Gümüşhane, Karadeniz Bölgesi, 29600, Türkiye;bulundu
+203;Gümüşhane;Merkez;40.4617844;39.4757339;Gümüşhane Merkez, Gümüşhane, Karadeniz Bölgesi, Türkiye;bulundu
+204;Gümüşhane;Şiran;40.1898258;39.1252323;Şiran, Gümüşhane, Karadeniz Bölgesi, Türkiye;bulundu
+205;Hakkari;Derecik;37.0812795;44.3119308;Derecik, Hakkâri, Doğu Anadolu Bölgesi, 30802, Türkiye;bulundu
+206;Hakkari;Merkez;37.5766959;43.7377862;Hakkari Merkez, Hakkâri, Doğu Anadolu Bölgesi, 30000, Türkiye;bulundu
+207;Hakkari;Yüksekova;37.5717687;44.2821698;Yüksekova, Hakkâri, Doğu Anadolu Bölgesi, Türkiye;bulundu
+208;Hakkari;Şemdinli;37.3067629;44.5725083;Şemdinli, Hakkâri, Doğu Anadolu Bölgesi, 30800, Türkiye;bulundu
+209;Hatay;Altınözü;36.1143379;36.2495604;Altınözü, Hatay, Akdeniz Bölgesi, Türkiye;bulundu
+210;Hatay;Antakya;36.2025471;36.1602908;Hatay, Antakya, Hatay, Akdeniz Bölgesi, 31040, Türkiye;bulundu
+211;Hatay;Arsuz;36.4196254;35.9905236;Arsuz, Hatay, Akdeniz Bölgesi, Türkiye;bulundu
+212;Hatay;Defne;36.1951853;36.1476639;Defne, Hatay, Akdeniz Bölgesi, Türkiye;bulundu
+213;Hatay;Dörtyol;36.8353120;36.2274080;Dörtyol, Hatay, Akdeniz Bölgesi, 31600, Türkiye;bulundu
+214;Hatay;Erzin;36.9558796;36.1991080;Erzin, Hatay, Akdeniz Bölgesi, 31960, Türkiye;bulundu
+215;Hatay;Hassa;36.8001098;36.5172243;Hassa, Hatay, Akdeniz Bölgesi, Türkiye;bulundu
+216;Hatay;Kırıkhan;36.4989553;36.3621728;Kırıkhan, Hatay, Akdeniz Bölgesi, 31440, Türkiye;bulundu
+217;Hatay;Payas;36.7559322;36.2151957;Payas, Hatay, Akdeniz Bölgesi, 31900, Türkiye;bulundu
+218;Hatay;Reyhanlı;36.2684483;36.5672311;Reyhanlı, Hatay, Akdeniz Bölgesi, 31500, Türkiye;bulundu
+219;Hatay;Samandağ;36.0851597;35.9799375;Samandağ, Hatay, Akdeniz Bölgesi, Türkiye;bulundu
+220;Hatay;Yayladağı;35.9029545;36.0625987;Yayladağı, Hatay, Akdeniz Bölgesi, 31550, Türkiye;bulundu
+221;Hatay;İskenderun;36.5902266;36.1710354;İskenderun, Hatay, Akdeniz Bölgesi, Türkiye;bulundu
+222;Isparta;Gönen;37.9575448;30.5128626;Gönen, Isparta, Akdeniz Bölgesi, 32092, Türkiye;bulundu
+223;Isparta;Keçiborlu;37.9448799;30.3003582;Keçiborlu, Isparta, Akdeniz Bölgesi, 32700, Türkiye;bulundu
+224;Isparta;Merkez;37.7636722;30.5550569;Isparta Merkez, Isparta, Akdeniz Bölgesi, Türkiye;bulundu
+225;Isparta;Yalvaç;38.3002867;31.1743457;Yalvaç, Isparta, Akdeniz Bölgesi, 32400, Türkiye;bulundu
+226;Isparta;Şarkikaraağaç;38.0807120;31.3660929;Şarkikaraağaç, Isparta, Akdeniz Bölgesi, Türkiye;bulundu
+227;Iğdır;Merkez;39.9218784;44.0467957;Iğdır Merkez, Iğdır, Doğu Anadolu Bölgesi, 76000, Türkiye;bulundu
+228;Kahramanmaraş;Afşin;38.2438548;36.9152873;Afşin, Kahramanmaraş, Akdeniz Bölgesi, 46500, Türkiye;bulundu
+229;Kahramanmaraş;Andırın;37.5750172;36.3552480;Andırın, Kahramanmaraş, Akdeniz Bölgesi, 46400, Türkiye;bulundu
+230;Kahramanmaraş;Dulkadiroğlu;37.5812744;36.9275090;Kahramanmaraş, Dulkadiroğlu, Kahramanmaraş, Akdeniz Bölgesi, 36002, Türkiye;bulundu
+231;Kahramanmaraş;Elbistan;38.2022294;37.1903006;Elbistan, Kahramanmaraş, Akdeniz Bölgesi, 46300, Türkiye;bulundu
+232;Kahramanmaraş;Göksun;38.0213126;36.4945631;Göksun, Kahramanmaraş, Akdeniz Bölgesi, 46600, Türkiye;bulundu
+233;Kahramanmaraş;Onikişubat;37.5777575;36.9237350;Onikişubat, Kahramanmaraş, Akdeniz Bölgesi, Türkiye;bulundu
+234;Kahramanmaraş;Pazarcık;37.4894912;37.2935151;Pazarcık, Kahramanmaraş, Akdeniz Bölgesi, 46700, Türkiye;bulundu
+235;Kahramanmaraş;Türkoğlu;37.3864782;36.8474237;Türkoğlu, Kahramanmaraş, Akdeniz Bölgesi, 46800, Türkiye;bulundu
+236;Karabük;Merkez;41.1955402;32.6231154;Karabük Merkez, Karabük, Karadeniz Bölgesi, Türkiye;bulundu
+237;Karabük;Safranbolu;41.2456658;32.6929575;Safranbolu, Karabük, Karadeniz Bölgesi, 78600, Türkiye;bulundu
+238;Karaman;Ermenek;36.6389037;32.8888721;Ermenek, Karaman, İç Anadolu Bölgesi, 70400, Türkiye;bulundu
+239;Karaman;Merkez;37.1808502;33.2194554;Karaman Merkez, Karaman, İç Anadolu Bölgesi, Türkiye;bulundu
+240;Kars;Arpaçay;40.8464295;43.3290055;Arpaçay, Kars, Doğu Anadolu Bölgesi, Türkiye;bulundu
+241;Kars;Kağızman;40.1406770;43.1204632;Kağızman, Kars, Doğu Anadolu Bölgesi, 36700, Türkiye;bulundu
+242;Kars;Merkez;40.6070761;43.0947521;Kars Merkez, Kars, Doğu Anadolu Bölgesi, Türkiye;bulundu
+243;Kars;Sarıkamış;40.3337398;42.5894682;Sarıkamış, Kars, Doğu Anadolu Bölgesi, 36500, Türkiye;bulundu
+244;Kastamonu;Cide;41.8915711;33.0037120;Cide, Kastamonu, Karadeniz Bölgesi, Türkiye;bulundu
+245;Kastamonu;Merkez;41.3765359;33.7770087;Kastamonu Merkez, Kastamonu, Karadeniz Bölgesi, Türkiye;bulundu
+246;Kastamonu;Taşköprü;41.5074775;34.2128338;Taşköprü, Kastamonu, Karadeniz Bölgesi, 37400, Türkiye;bulundu
+247;Kastamonu;Tosya;41.0164957;34.0386079;Tosya, Kastamonu, Karadeniz Bölgesi, 37300, Türkiye;bulundu
+248;Kastamonu;İnebolu;41.9785763;33.7599031;İnebolu, Kastamonu, Karadeniz Bölgesi, Türkiye;bulundu
+249;Kayseri;Bünyan;38.8458209;35.8577439;Bünyan, Kayseri, İç Anadolu Bölgesi, 38600, Türkiye;bulundu
+250;Kayseri;Develi;38.3879285;35.4900997;Develi, Kayseri, İç Anadolu Bölgesi, 38400, Türkiye;bulundu
+251;Kayseri;Kocasinan;38.7362583;35.4949806;Kocasinan, Kayseri, İç Anadolu Bölgesi, Türkiye;bulundu
+252;Kayseri;Melikgazi;38.7219011;35.4873214;Kayseri, Melikgazi, Kayseri, İç Anadolu Bölgesi, 38010, Türkiye;bulundu
+253;Kayseri;Pınarbaşı;38.7214464;36.3941324;Pınarbaşı, Kayseri, İç Anadolu Bölgesi, 38700, Türkiye;bulundu
+254;Kayseri;Talas;38.6929489;35.5494551;Talas, Kayseri, İç Anadolu Bölgesi, Türkiye;bulundu
+255;Kayseri;Tomarza;38.4476867;35.8009143;Tomarza, Kayseri, İç Anadolu Bölgesi, 38900, Türkiye;bulundu
+256;Kayseri;Yahyalı;38.1003432;35.3541006;Yahyalı, Kayseri, İç Anadolu Bölgesi, 38500, Türkiye;bulundu
+257;Kayseri;Yeşilhisar;38.3522777;35.0886827;Yeşilhisar, Kayseri, İç Anadolu Bölgesi, 38800, Türkiye;bulundu
+258;Kayseri;İncesu;38.6233834;35.1838195;İncesu, Kayseri, İç Anadolu Bölgesi, 38560, Türkiye;bulundu
+259;Kilis;Merkez;36.7165552;37.1146069;Kilis Merkez, Kilis, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+260;Kocaeli;Başiskele;40.7129276;29.9286975;Başiskele, Kocaeli, Marmara Bölgesi, Türkiye;bulundu
+261;Kocaeli;Darıca;40.7574799;29.3840563;Darıca, Kocaeli, Marmara Bölgesi, 41700, Türkiye;bulundu
+262;Kocaeli;Derince;40.7574495;29.8307628;Derince, Kocaeli, Marmara Bölgesi, 41900, Türkiye;bulundu
+263;Kocaeli;Dilovası;40.7756061;29.5260959;Dilovası, Kocaeli, Marmara Bölgesi, 41455, Türkiye;bulundu
+264;Kocaeli;Gebze;40.8006696;29.4317670;Gebze, Kocaeli, Marmara Bölgesi, 41400, Türkiye;bulundu
+265;Kocaeli;Gölcük;40.7169247;29.8195880;Gölcük, Kocaeli, Marmara Bölgesi, Türkiye;bulundu
+266;Kocaeli;Kandıra;41.0703914;30.1523298;Kandıra, Kocaeli, Marmara Bölgesi, 41600, Türkiye;bulundu
+267;Kocaeli;Karamürsel;40.6912501;29.6165859;Karamürsel, Kocaeli, Marmara Bölgesi, 41500, Türkiye;bulundu
+268;Kocaeli;Kartepe;40.7454357;30.0112827;Kartepe, Kocaeli, Marmara Bölgesi, Türkiye;bulundu
+269;Kocaeli;Körfez;40.7607560;29.7839402;Körfez, Kocaeli, Marmara Bölgesi, Türkiye;bulundu
+270;Kocaeli;Çayırova;40.8336901;29.3815130;Çayırova, Kocaeli, Marmara Bölgesi, 41420, Türkiye;bulundu
+271;Kocaeli;İzmit;40.7653892;29.9407361;Kocaeli, İzmit, Kocaeli, Marmara Bölgesi, 41040, Türkiye;bulundu
+272;Konya;Akşehir;38.3588503;31.4201959;Akşehir, Konya, İç Anadolu Bölgesi, 42550, Türkiye;bulundu
+273;Konya;Beyşehir;37.6802288;31.7228355;Beyşehir, Konya, İç Anadolu Bölgesi, 42700, Türkiye;bulundu
+274;Konya;Bozkır;37.1898741;32.2472016;Bozkır, Konya, İç Anadolu Bölgesi, 42630, Türkiye;bulundu
+275;Konya;Cihanbeyli;38.6589897;32.9237305;Cihanbeyli, Konya, İç Anadolu Bölgesi, Türkiye;bulundu
+276;Konya;Doğanhisar;38.1460169;31.6768638;Doğanhisar, Konya, İç Anadolu Bölgesi, Türkiye;bulundu
+277;Konya;Ereğli;37.5140718;34.0473423;Ereğli, Konya, İç Anadolu Bölgesi, Türkiye;bulundu
+278;Konya;Ilgın;38.2817740;31.9178668;Ilgın, Konya, İç Anadolu Bölgesi, Türkiye;bulundu
+279;Konya;Kadınhanı;38.2400504;32.2122055;Kadınhanı, Konya, İç Anadolu Bölgesi, 42800, Türkiye;bulundu
+280;Konya;Karapınar;37.7177584;33.5476273;Karapınar, Konya, İç Anadolu Bölgesi, 42400, Türkiye;bulundu
+281;Konya;Karatay;37.8710438;32.5030448;Karatay, Konya, İç Anadolu Bölgesi, Türkiye;bulundu
+282;Konya;Kulu;39.0370572;33.0286290;Kulu, Konya, İç Anadolu Bölgesi, Türkiye;bulundu
+283;Konya;Meram;37.8679527;32.4946514;Meram, Konya, İç Anadolu Bölgesi, Türkiye;bulundu
+284;Konya;Sarayönü;38.2639561;32.4055740;Sarayönü, Konya, İç Anadolu Bölgesi, 42430, Türkiye;bulundu
+285;Konya;Selçuklu;37.8727340;32.4924376;Konya, Selçuklu, Konya, İç Anadolu Bölgesi, 42040, Türkiye;bulundu
+286;Konya;Seydişehir;37.4193713;31.8483332;Seydişehir, Konya, İç Anadolu Bölgesi, Türkiye;bulundu
+287;Konya;Yunak;38.8180038;32.0139588;Yunak, Konya, İç Anadolu Bölgesi, Türkiye;bulundu
+288;Konya;Çumra;37.5713333;32.7811767;Çumra, Konya, İç Anadolu Bölgesi, 42500, Türkiye;bulundu
+289;Kütahya;Emet;39.3414620;29.2585932;Emet, Kütahya, Ege Bölgesi, Türkiye;bulundu
+290;Kütahya;Gediz;38.9898441;29.3939571;Gediz, Kütahya, Ege Bölgesi, 43600, Türkiye;bulundu
+291;Kütahya;Merkez;39.4199106;29.9857886;Kütahya Merkez, Kütahya, Ege Bölgesi, Türkiye;bulundu
+292;Kütahya;Simav;39.0886747;28.9800147;Simav, Kütahya, Ege Bölgesi, Türkiye;bulundu
+293;Kütahya;Tavşanlı;39.5451154;29.4955339;Tavşanlı, Kütahya, Ege Bölgesi, 43300, Türkiye;bulundu
+294;Kütahya;Çavdarhisar;39.1943854;29.6195240;Çavdarhisar, Kütahya, Ege Bölgesi, Türkiye;bulundu
+295;Kırklareli;Babaeski;41.4302616;27.0917789;Babaeski, Kırklareli, Marmara Bölgesi, Türkiye;bulundu
+296;Kırklareli;Lüleburgaz;41.4041358;27.3554651;Lüleburgaz, Kırklareli, Marmara Bölgesi, Türkiye;bulundu
+297;Kırklareli;Merkez;41.7370223;27.2235523;Kırklareli Merkez, Kırklareli, Marmara Bölgesi, Türkiye;bulundu
+298;Kırıkkale;Merkez;39.8410483;33.5058536;Kırıkkale Belediyesi, Kırıkkale Merkez, Kırıkkale, İç Anadolu Bölgesi, Türkiye;bulundu
+299;Kırıkkale;Yahşihan;39.8497536;33.4524210;Yahşihan, Kırıkkale, İç Anadolu Bölgesi, 71450, Türkiye;bulundu
+300;Kırşehir;Kaman;39.3588984;33.7243959;Kaman, Kırşehir, İç Anadolu Bölgesi, Türkiye;bulundu
+301;Kırşehir;Merkez;39.1461142;34.1605587;Kırşehir Merkez, Kırşehir, İç Anadolu Bölgesi, Türkiye;bulundu
+302;Malatya;Akçadağ;38.3443581;37.9711325;Akçadağ, Malatya, Doğu Anadolu Bölgesi, 44600, Türkiye;bulundu
+303;Malatya;Arapgir;39.0422423;38.4898342;Arapgir, Malatya, Doğu Anadolu Bölgesi, Türkiye;bulundu
+304;Malatya;Battalgazi;38.3486769;38.3191313;Malatya, Battalgazi, Malatya, Doğu Anadolu Bölgesi, 44000, Türkiye;bulundu
+305;Malatya;Darende;38.5573096;37.4926521;Darende, Malatya, Doğu Anadolu Bölgesi, 44700, Türkiye;bulundu
+306;Malatya;Doğanşehir;38.0934102;37.8784394;Doğanşehir, Malatya, Doğu Anadolu Bölgesi, 44500, Türkiye;bulundu
+307;Malatya;Yeşilyurt;38.2954882;38.2474518;Yeşilyurt, Malatya, Doğu Anadolu Bölgesi, Türkiye;bulundu
+308;Manisa;Akhisar;38.9240528;27.8401895;Akhisar, Manisa, Ege Bölgesi, Türkiye;bulundu
+309;Manisa;Alaşehir;38.3507471;28.5165750;Alaşehir, Manisa, Ege Bölgesi, 45600, Türkiye;bulundu
+310;Manisa;Demirci;39.0474167;28.6583675;Demirci, Manisa, Ege Bölgesi, Türkiye;bulundu
+311;Manisa;Gördes;38.9330357;28.2886492;Gördes, Manisa, Ege Bölgesi, Türkiye;bulundu
+312;Manisa;Kula;38.5468907;28.6474338;Kula, Manisa, Ege Bölgesi, 45170, Türkiye;bulundu
+313;Manisa;Kırkağaç;39.1099410;27.6730299;Kırkağaç, Manisa, Ege Bölgesi, Türkiye;bulundu
+314;Manisa;Salihli;38.4860588;28.1390032;Salihli, Adala, Manisa, Ege Bölgesi, Türkiye;bulundu
+315;Manisa;Saruhanlı;38.7349381;27.5719219;Saruhanlı, Manisa, Ege Bölgesi, 45800, Türkiye;bulundu
+316;Manisa;Selendi;38.7434311;28.8702081;Selendi, Manisa, Ege Bölgesi, 45970, Türkiye;bulundu
+317;Manisa;Soma;39.1851720;27.6088792;Soma, Manisa, Ege Bölgesi, Türkiye;bulundu
+318;Manisa;Turgutlu;38.5000458;27.7084176;Turgutlu, Manisa, Ege Bölgesi, 45400, Türkiye;bulundu
+319;Manisa;Yunusemre;38.6086543;27.4194561;Yunusemre, Manisa, Ege Bölgesi, Türkiye;bulundu
+320;Manisa;Şehzadeler;38.6125793;27.4333969;Manisa, Şehzadeler, Manisa, Ege Bölgesi, 45020, Türkiye;bulundu
+321;Mardin;Artuklu;37.3132581;40.7354383;Mardin, Artuklu, Mardin, Güneydoğu Anadolu Bölgesi, 47100, Türkiye;bulundu
+322;Mardin;Dargeçit;37.5459484;41.7206012;Dargeçit, Mardin, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+323;Mardin;Derik;37.3646976;40.2698834;Derik, Mardin, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+324;Mardin;Kızıltepe;37.1916551;40.5847974;Kızıltepe, Mardin, Güneydoğu Anadolu Bölgesi, 47400, Türkiye;bulundu
+325;Mardin;Mazıdağı;37.4773211;40.4864914;Mazıdağı, Mardin, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+326;Mardin;Midyat;37.4152689;41.3733131;Midyat, Mardin, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+327;Mardin;Nusaybin;37.0667403;41.2166204;Nusaybin, Mardin, Güneydoğu Anadolu Bölgesi, 47300, Türkiye;bulundu
+328;Mardin;Savur;37.5368396;40.8873746;Savur, Mardin, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+329;Mersin;Akdeniz;36.7978381;34.6298391;Mersin, Akdeniz, Mersin, Akdeniz Bölgesi, 33060, Türkiye;bulundu
+330;Mersin;Anamur;36.0803230;32.8312106;Anamur, Mersin, Akdeniz Bölgesi, Türkiye;bulundu
+331;Mersin;Erdemli;36.6057089;34.3102872;Erdemli, Mersin, Akdeniz Bölgesi, Türkiye;bulundu
+332;Mersin;Gülnar;36.3386638;33.3990129;Gülnar, Mersin, Akdeniz Bölgesi, Türkiye;bulundu
+333;Mersin;Mezitli;36.7495289;34.5307018;Mezitli, Mersin, Akdeniz Bölgesi, Türkiye;bulundu
+334;Mersin;Mut;36.6434207;33.4372630;Mut, Mersin, Akdeniz Bölgesi, 33600, Türkiye;bulundu
+335;Mersin;Silifke;36.3778166;33.9260372;Silifke, Mersin, Akdeniz Bölgesi, Türkiye;bulundu
+336;Mersin;Tarsus;36.9164834;34.8951490;Tarsus, Mersin, Akdeniz Bölgesi, Türkiye;bulundu
+337;Mersin;Toroslar;36.8207633;34.6104192;Toroslar, Mersin, Akdeniz Bölgesi, Türkiye;bulundu
+338;Mersin;Yenişehir;36.7822772;34.5924486;Yenişehir, Mersin, Akdeniz Bölgesi, Türkiye;bulundu
+339;Muğla;Bodrum;37.0343987;27.4306510;Bodrum, Muğla, Ege Bölgesi, Türkiye;bulundu
+340;Muğla;Dalaman;36.7672142;28.8002737;Dalaman, Muğla, Ege Bölgesi, Türkiye;bulundu
+341;Muğla;Datça;36.7263403;27.6873855;Datça, Muğla, Ege Bölgesi, 48900, Türkiye;bulundu
+342;Muğla;Fethiye;36.6221154;29.1153384;Fethiye, Muğla, Ege Bölgesi, Türkiye;bulundu
+343;Muğla;Köyceğiz;36.9585010;28.6889436;Köyceğiz, Muğla, Ege Bölgesi, Türkiye;bulundu
+344;Muğla;Marmaris;36.8522547;28.2742661;Marmaris, Muğla, Ege Bölgesi, Türkiye;bulundu
+345;Muğla;Menteşe;37.2151784;28.3637330;Muğla, Menteşe, Muğla, Ege Bölgesi, 48050, Türkiye;bulundu
+346;Muğla;Milas;37.3162709;27.7799762;Milas, Muğla, Ege Bölgesi, Türkiye;bulundu
+347;Muğla;Ortaca;36.8389038;28.7654166;Ortaca, Muğla, Ege Bölgesi, Türkiye;bulundu
+348;Muğla;Seydikemer;36.6481603;29.3621795;Seydikemer, Muğla, Ege Bölgesi, Türkiye;bulundu
+349;Muğla;Ula;37.1029233;28.4163660;Ula, Muğla, Ege Bölgesi, Türkiye;bulundu
+350;Muğla;Yatağan;37.3416697;28.1395113;Yatağan, Muğla, Ege Bölgesi, Türkiye;bulundu
+351;Muş;Bulanık;39.0923860;42.2708343;Bulanık, Muş, Doğu Anadolu Bölgesi, 49500, Türkiye;bulundu
+352;Muş;Malazgirt;39.1461406;42.5409459;Malazgirt, Muş, Doğu Anadolu Bölgesi, Türkiye;bulundu
+353;Muş;Merkez;38.7322221;41.4898925;Muş Merkez, Muş, Doğu Anadolu Bölgesi, Türkiye;bulundu
+354;Nevşehir;Avanos;38.8709056;34.8536656;Avanos, Nevşehir, İç Anadolu Bölgesi, Türkiye;bulundu
+355;Nevşehir;Merkez;38.6250389;34.7150685;Nevşehir İl Merkezi, Nevşehir Merkez, Nevşehir, İç Anadolu Bölgesi, Türkiye;bulundu
+356;Nevşehir;Ürgüp;38.5928119;34.9594552;Ürgüp, Nevşehir, İç Anadolu Bölgesi, Türkiye;bulundu
+357;Niğde;Bor;37.8963169;34.5627312;Bor, Niğde, İç Anadolu Bölgesi, Türkiye;bulundu
+358;Niğde;Merkez;37.9698490;34.6764495;Niğde Merkez, Niğde, İç Anadolu Bölgesi, Türkiye;bulundu
+359;Ordu;Altınordu;40.9852301;37.8797732;Ordu, Altınordu, Ordu, Karadeniz Bölgesi, 52100, Türkiye;bulundu
+360;Ordu;Aybastı;40.6846234;37.3988080;Aybastı, Ordu, Karadeniz Bölgesi, 52500, Türkiye;bulundu
+361;Ordu;Fatsa;41.0308808;37.5002210;Fatsa, Ordu, Karadeniz Bölgesi, 52400, Türkiye;bulundu
+362;Ordu;Gölköy;40.6873489;37.6156023;Gölköy, Ordu, Karadeniz Bölgesi, 52600, Türkiye;bulundu
+363;Ordu;Gülyalı;40.9662509;38.0585763;Gülyalı, Ordu, Karadeniz Bölgesi, 52010, Türkiye;bulundu
+364;Ordu;Kumru;40.8719806;37.2618187;Kumru, Ordu, Karadeniz Bölgesi, 52800, Türkiye;bulundu
+365;Ordu;Perşembe;41.0669482;37.7736318;Perşembe, Ordu, Karadeniz Bölgesi, 52750, Türkiye;bulundu
+366;Ordu;Ulubey;40.8730342;37.7585422;Ulubey, Ordu, Karadeniz Bölgesi, 52850, Türkiye;bulundu
+367;Ordu;Ünye;41.1262405;37.2853616;Ünye, Ordu, Karadeniz Bölgesi, 52300, Türkiye;bulundu
+368;Osmaniye;Bahçe;37.2042113;36.5820496;Bahçe, Osmaniye, Akdeniz Bölgesi, Türkiye;bulundu
+369;Osmaniye;Düziçi;37.2401223;36.4534072;Düziçi, Osmaniye, Akdeniz Bölgesi, 80600, Türkiye;bulundu
+370;Osmaniye;Kadirli;37.4617702;36.1694093;Kadirli, Osmaniye, Akdeniz Bölgesi, Türkiye;bulundu
+371;Osmaniye;Merkez;37.0733588;36.2507673;Osmaniye Merkez, Osmaniye, Akdeniz Bölgesi, Türkiye;bulundu
+372;Rize;Ardeşen;41.1918750;40.9894178;Ardeşen, Rize, Karadeniz Bölgesi, Türkiye;bulundu
+373;Rize;Güneysu;40.9771540;40.6135914;Güneysu, Rize, Karadeniz Bölgesi, Türkiye;bulundu
+374;Rize;Merkez;41.0248249;40.5199142;Rize Merkez, Rize, Karadeniz Bölgesi, Türkiye;bulundu
+375;Rize;Pazar;41.1802584;40.8868482;Pazar, Rize, Karadeniz Bölgesi, Türkiye;bulundu
+376;Rize;Çayeli;41.0878328;40.7236973;Çayeli, Rize, Karadeniz Bölgesi, Türkiye;bulundu
+377;Sakarya;Adapazarı;40.7726291;30.4038575;Sakarya, Adapazarı, Sakarya, Marmara Bölgesi, 54100, Türkiye;bulundu
+378;Sakarya;Akyazı;40.6814188;30.6246106;Akyazı, Sakarya, Marmara Bölgesi, 54400, Türkiye;bulundu
+379;Sakarya;Arifiye;40.7144652;30.3621176;Arifiye, Sakarya, Marmara Bölgesi, 54580, Türkiye;bulundu
+380;Sakarya;Erenler;40.7563625;30.4108937;Erenler, Sakarya, Marmara Bölgesi, Türkiye;bulundu
+381;Sakarya;Geyve;40.5090547;30.2902514;Geyve, Sakarya, Marmara Bölgesi, Türkiye;bulundu
+382;Sakarya;Hendek;40.7955034;30.7452727;Hendek, Sakarya, Marmara Bölgesi, 54300, Türkiye;bulundu
+383;Sakarya;Karasu;41.0940608;30.6917090;Karasu, Sakarya, Marmara Bölgesi, 54500, Türkiye;bulundu
+384;Sakarya;Kocaali;41.0542812;30.8507446;Kocaali, Sakarya, Marmara Bölgesi, 54800, Türkiye;bulundu
+385;Sakarya;Serdivan;40.7604062;30.3629614;Serdivan, Sakarya, Marmara Bölgesi, 54050, Türkiye;bulundu
+386;Samsun;Asarcık;41.0360288;36.2348212;Asarcık, Samsun, Karadeniz Bölgesi, 55860, Türkiye;bulundu
+387;Samsun;Atakum;41.3322588;36.2704652;Atakum, Samsun, Karadeniz Bölgesi, Türkiye;bulundu
+388;Samsun;Bafra;41.5665954;35.9024777;Bafra, Samsun, Karadeniz Bölgesi, Türkiye;bulundu
+389;Samsun;Canik;41.2671277;36.3556266;Canik, Samsun, Karadeniz Bölgesi, 55080, Türkiye;bulundu
+390;Samsun;Havza;40.9660605;35.6653476;Havza, Samsun, Karadeniz Bölgesi, 55700, Türkiye;bulundu
+391;Samsun;Kavak;41.0773428;36.0431355;Kavak, Samsun, Karadeniz Bölgesi, 55850, Türkiye;bulundu
+392;Samsun;Ladik;40.9082173;35.8945652;Ladik, Samsun, Karadeniz Bölgesi, 55760, Türkiye;bulundu
+393;Samsun;Tekkeköy;41.2134984;36.4578038;Tekkeköy, Samsun, Karadeniz Bölgesi, Türkiye;bulundu
+394;Samsun;Terme;41.2090393;36.9721685;Terme, Samsun, Karadeniz Bölgesi, 55600, Türkiye;bulundu
+395;Samsun;Vezirköprü;41.1433899;35.4604721;Vezirköprü, Samsun, Karadeniz Bölgesi, 55900, Türkiye;bulundu
+396;Samsun;Çarşamba;41.1982911;36.7270196;Çarşamba, Samsun, Karadeniz Bölgesi, Türkiye;bulundu
+397;Samsun;İlkadım;41.2946149;36.3320596;Samsun, İlkadım, Samsun, Karadeniz Bölgesi, 55030, Türkiye;bulundu
+398;Siirt;Kurtalan;37.9261138;41.7001877;Kurtalan, Siirt, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+399;Siirt;Merkez;37.9273623;41.9421800;Siirt Merkez, Siirt, Güneydoğu Anadolu Bölgesi, 56100, Türkiye;bulundu
+400;Siirt;Tillo;37.9500638;42.0125174;Tillo, Siirt, Güneydoğu Anadolu Bölgesi, 56870, Türkiye;bulundu
+401;Sinop;Boyabat;41.4689736;34.7672274;Boyabat, Sinop, Karadeniz Bölgesi, 57200, Türkiye;bulundu
+402;Sinop;Merkez;42.0265798;35.1511512;Sinop Merkez, Sinop, Karadeniz Bölgesi, 57002, Türkiye;bulundu
+403;Sivas;Gürün;38.7213343;37.2709350;Gürün, Sivas, İç Anadolu Bölgesi, 58800, Türkiye;bulundu
+404;Sivas;Kangal;39.2356593;37.3909121;Kangal, Sivas, İç Anadolu Bölgesi, 58900, Türkiye;bulundu
+405;Sivas;Merkez;39.7503574;37.0145173;Sivas Belediyesi, Sivas Merkez, Sivas, İç Anadolu Bölgesi, Türkiye;bulundu
+406;Sivas;Suşehri;40.1627343;38.0855664;Suşehri, Sivas, İç Anadolu Bölgesi, Türkiye;bulundu
+407;Sivas;Yıldızeli;39.8667215;36.6016346;Yıldızeli, Sivas, İç Anadolu Bölgesi, Türkiye;bulundu
+408;Sivas;Zara;39.8972011;37.7590730;Zara, Sivas, İç Anadolu Bölgesi, Türkiye;bulundu
+409;Sivas;Şarkışla;39.3504952;36.4097977;Şarkışla, Sivas, İç Anadolu Bölgesi, 58402, Türkiye;bulundu
+410;Tekirdağ;Ergene;41.1877355;27.7677796;Ergene, Tekirdağ, Marmara Bölgesi, Türkiye;bulundu
+411;Tekirdağ;Kapaklı;41.3268579;27.9761514;Kapaklı, Tekirdağ, Marmara Bölgesi, Türkiye;bulundu
+412;Tekirdağ;Malkara;40.8930819;26.9023798;Malkara, Tekirdağ, Marmara Bölgesi, 59300, Türkiye;bulundu
+413;Tekirdağ;Saray;41.4426795;27.9213992;Saray, Tekirdağ, Marmara Bölgesi, Türkiye;bulundu
+414;Tekirdağ;Süleymanpaşa;40.9781214;27.5107799;Tekirdağ, Süleymanpaşa, Tekirdağ, Marmara Bölgesi, 59200, Türkiye;bulundu
+415;Tekirdağ;Çerkezköy;41.2862482;27.9994680;Çerkezköy, Tekirdağ, Marmara Bölgesi, Türkiye;bulundu
+416;Tekirdağ;Çorlu;41.1590875;27.8041066;Çorlu, Tekirdağ, Marmara Bölgesi, Türkiye;bulundu
+417;Tokat;Artova;40.1175267;36.2915348;Artova, Tokat, Karadeniz Bölgesi, Türkiye;bulundu
+418;Tokat;Erbaa;40.6727976;36.5715055;Erbaa, Tokat, Karadeniz Bölgesi, Türkiye;bulundu
+419;Tokat;Merkez;40.3233534;36.5521620;Tokat Merkez, Tokat, Karadeniz Bölgesi, Türkiye;bulundu
+420;Tokat;Niksar;40.5913282;36.9434927;Niksar, Tokat, Karadeniz Bölgesi, 60600, Türkiye;bulundu
+421;Tokat;Reşadiye;40.4296606;37.3744156;Reşadiye, Tokat, Karadeniz Bölgesi, 60702, Türkiye;bulundu
+422;Tokat;Turhal;40.3877575;36.0833901;Turhal, Tokat, Karadeniz Bölgesi, 60300, Türkiye;bulundu
+423;Tokat;Zile;40.3005345;35.8823475;Zile, Tokat, Karadeniz Bölgesi, 60400, Türkiye;bulundu
+424;Trabzon;Akçaabat;41.0216276;39.5706735;Akçaabat, Trabzon, Karadeniz Bölgesi, Türkiye;bulundu
+425;Trabzon;Araklı;40.9358214;40.0580406;Araklı, Trabzon, Karadeniz Bölgesi, 61700, Türkiye;bulundu
+426;Trabzon;Arsin;40.9537303;39.9325905;Arsin, Trabzon, Karadeniz Bölgesi, 61900, Türkiye;bulundu
+427;Trabzon;Beşikdüzü;41.0527305;39.2280377;Beşikdüzü, Trabzon, Karadeniz Bölgesi, 61800, Türkiye;bulundu
+428;Trabzon;Maçka;40.8120424;39.6127153;Maçka, Trabzon, Karadeniz Bölgesi, 61750, Türkiye;bulundu
+429;Trabzon;Of;40.9476420;40.2694068;Of, Trabzon, Karadeniz Bölgesi, 61830, Türkiye;bulundu
+430;Trabzon;Ortahisar;41.0054605;39.7301463;Trabzon, Ortahisar, Trabzon, Karadeniz Bölgesi, 61050, Türkiye;bulundu
+431;Trabzon;Sürmene;40.9127715;40.1134808;Sürmene, Trabzon, Karadeniz Bölgesi, Türkiye;bulundu
+432;Trabzon;Vakfıkebir;41.0472360;39.2761909;Vakfıkebir, Trabzon, Karadeniz Bölgesi, 61400, Türkiye;bulundu
+433;Trabzon;Yomra;40.9592464;39.8471246;Yomra, Trabzon, Karadeniz Bölgesi, Türkiye;bulundu
+434;Tunceli;Merkez;39.1060641;39.5482693;Tunceli, Tunceli Merkez, Tunceli, Doğu Anadolu Bölgesi, 62000, Türkiye;bulundu
+435;Tunceli;Pertek;38.8655563;39.3276530;Pertek, Tunceli, Doğu Anadolu Bölgesi, 62500, Türkiye;bulundu
+436;Uşak;Banaz;38.7399733;29.7531896;Banaz, Uşak, Ege Bölgesi, 64500, Türkiye;bulundu
+437;Uşak;Eşme;38.3998673;28.9670144;Eşme, Uşak, Ege Bölgesi, Türkiye;bulundu
+438;Uşak;Merkez;38.6740401;29.4058419;Uşak Merkez, Uşak, Ege Bölgesi, Türkiye;bulundu
+439;Uşak;Sivaslı;38.5000314;29.6839519;Sivaslı, Uşak, Ege Bölgesi, Türkiye;bulundu
+440;Van;Başkale;38.0449111;44.0162670;Başkale, Van, Doğu Anadolu Bölgesi, 65600, Türkiye;bulundu
+441;Van;Edremit;38.4258091;43.2602340;Edremit, Van, Doğu Anadolu Bölgesi, 65300, Türkiye;bulundu
+442;Van;Erciş;39.0289887;43.3591059;Erciş, Van, Doğu Anadolu Bölgesi, 65400, Türkiye;bulundu
+443;Van;Gevaş;38.2952862;43.1082710;Gevaş, Van, Doğu Anadolu Bölgesi, Türkiye;bulundu
+444;Van;Gürpınar;38.3232650;43.4079006;Gürpınar, Van, Doğu Anadolu Bölgesi, 65900, Türkiye;bulundu
+445;Van;Muradiye;38.9902954;43.7611745;Muradiye, Van, Doğu Anadolu Bölgesi, 65500, Türkiye;bulundu
+446;Van;Tuşba;38.5123112;43.3752824;Tuşba, Van, Doğu Anadolu Bölgesi, Türkiye;bulundu
+447;Van;Çaldıran;39.1355203;43.9029377;Çaldıran, Van, Doğu Anadolu Bölgesi, 65970, Türkiye;bulundu
+448;Van;Özalp;38.6575929;43.9911448;Özalp, Van, Doğu Anadolu Bölgesi, Türkiye;bulundu
+449;Van;İpekyolu;38.5008750;43.3946051;Van, İpekyolu, Van, Doğu Anadolu Bölgesi, 65030, Türkiye;bulundu
+450;Yalova;Altınova;40.6963485;29.5099438;Altınova, Yalova, Marmara Bölgesi, Türkiye;bulundu
+451;Yalova;Merkez;40.6582529;29.2699916;Yalova Merkez, Yalova, Marmara Bölgesi, Türkiye;bulundu
+452;Yalova;Çiftlikköy;40.6645227;29.3229213;Çiftlikköy, Yalova, Marmara Bölgesi, Türkiye;bulundu
+453;Yozgat;Akdağmadeni;39.6612219;35.8805457;Akdağmadeni, Yozgat, İç Anadolu Bölgesi, 66300, Türkiye;bulundu
+454;Yozgat;Boğazlıyan;39.2367440;35.3108341;Boğazlıyan, Yozgat, İç Anadolu Bölgesi, 66400, Türkiye;bulundu
+455;Yozgat;Merkez;39.8221974;34.8080972;Yozgat, Yozgat Merkez, Yozgat, İç Anadolu Bölgesi, 66100, Türkiye;bulundu
+456;Yozgat;Sarıkaya;39.4935902;35.3755098;Sarıkaya, Yozgat, İç Anadolu Bölgesi, 66650, Türkiye;bulundu
+457;Yozgat;Sorgun;39.8098675;35.1854305;Sorgun, Yozgat, İç Anadolu Bölgesi, 66700, Türkiye;bulundu
+458;Yozgat;Yerköy;39.6413774;34.4683647;Yerköy, Yozgat, İç Anadolu Bölgesi, 66900, Türkiye;bulundu
+459;Yozgat;Çekerek;40.0649573;35.5072503;Çekerek, Yozgat, İç Anadolu Bölgesi, Türkiye;bulundu
+460;Zonguldak;Alaplı;41.1803750;31.3861776;Alaplı, Zonguldak, Karadeniz Bölgesi, 67852, Türkiye;bulundu
+461;Zonguldak;Devrek;41.2188823;31.9558348;Devrek, Zonguldak, Karadeniz Bölgesi, 67800, Türkiye;bulundu
+462;Zonguldak;Ereğli;41.2795516;31.4229672;Ereğli, Zonguldak, Karadeniz Bölgesi, Türkiye;bulundu
+463;Zonguldak;Kilimli;41.4869510;31.8384205;Kilimli, Zonguldak, Karadeniz Bölgesi, Türkiye;bulundu
+464;Zonguldak;Merkez;41.4526765;31.7875980;Zonguldak Merkez, Zonguldak, Karadeniz Bölgesi, Türkiye;bulundu
+465;Zonguldak;Çaycuma;41.4269456;32.0728211;Çaycuma, Zonguldak, Karadeniz Bölgesi, Türkiye;bulundu
+466;Çanakkale;Ayvacık;39.6011850;26.4031312;Ayvacık, Çanakkale, Marmara Bölgesi, Türkiye;bulundu
+467;Çanakkale;Biga;40.2269793;27.2428365;Biga, Çanakkale, Marmara Bölgesi, Türkiye;bulundu
+468;Çanakkale;Gelibolu;40.4054063;26.6722539;Gelibolu, Çanakkale, Marmara Bölgesi, Türkiye;bulundu
+469;Çanakkale;Merkez;40.1462710;26.4028892;Çanakkale Merkez, Çanakkale, Marmara Bölgesi, Türkiye;bulundu
+470;Çanakkale;Yenice;39.9297524;27.2555358;Yenice, Çanakkale, Marmara Bölgesi, 17560, Türkiye;bulundu
+471;Çanakkale;Çan;40.0289459;27.0511631;Çan, Çanakkale, Marmara Bölgesi, 17400, Türkiye;bulundu
+472;Çankırı;Ilgaz;40.9248870;33.6253409;Ilgaz, Çankırı, İç Anadolu Bölgesi, Türkiye;bulundu
+473;Çankırı;Merkez;40.5971947;33.6212704;Çankırı Merkez, Çankırı, İç Anadolu Bölgesi, Türkiye;bulundu
+474;Çorum;Alaca;40.1690118;34.8414772;Alaca, Çorum, Karadeniz Bölgesi, 19600, Türkiye;bulundu
+475;Çorum;Kargı;41.1327497;34.4912238;Kargı, Çorum, Karadeniz Bölgesi, Türkiye;bulundu
+476;Çorum;Merkez;40.5499106;34.9537344;Çorum Merkez, Çorum, Karadeniz Bölgesi, Türkiye;bulundu
+477;Çorum;Osmancık;40.9714839;34.8010408;Osmancık, Çorum, Karadeniz Bölgesi, 19500, Türkiye;bulundu
+478;Çorum;Sungurlu;40.1638239;34.3753355;Sungurlu, Çorum, Karadeniz Bölgesi, 19302, Türkiye;bulundu
+479;Çorum;İskilip;40.7306912;34.4710113;İskilip, Çorum, Karadeniz Bölgesi, 19400, Türkiye;bulundu
+480;İstanbul;Adalar;40.8741659;29.1293251;Adalar, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+481;İstanbul;Arnavutköy;41.1844710;28.7412446;Arnavutköy, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+482;İstanbul;Ataşehir;40.9929379;29.1135187;Ataşehir, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+483;İstanbul;Avcılar;40.9799389;28.7216689;Avcılar, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+484;İstanbul;Bahçelievler;41.0030495;28.8657701;Bahçelievler, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+486;İstanbul;Bayrampaşa;41.0345549;28.9118417;Bayrampaşa, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+487;İstanbul;Bağcılar;41.0345470;28.8567558;Bağcılar, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+488;İstanbul;Başakşehir;41.1075794;28.7950711;Başakşehir, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+489;İstanbul;Beykoz;41.1343001;29.0920378;Beykoz, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+490;İstanbul;Beylikdüzü;41.0038148;28.6372878;Beylikdüzü, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+491;İstanbul;Beyoğlu;41.0284233;28.9736808;Beyoğlu, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+493;İstanbul;Büyükçekmece;41.0216540;28.5797570;Büyükçekmece, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+494;İstanbul;Esenler;41.0376175;28.8824519;Esenler, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+495;İstanbul;Esenyurt;41.0342862;28.6801113;Esenyurt, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+496;İstanbul;Eyüpsultan;41.0478358;28.9327383;Eyüpsultan, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+498;İstanbul;Gaziosmanpaşa;41.0578305;28.9122452;Gaziosmanpaşa, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+499;İstanbul;Güngören;41.0252832;28.8726498;Güngören, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+501;İstanbul;Kartal;40.8885036;29.1858900;Kartal, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+502;İstanbul;Kağıthane;41.0812087;28.9730151;Kâğıthane, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+503;İstanbul;Küçükçekmece;40.9918737;28.7711956;Küçükçekmece, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+504;İstanbul;Maltepe;40.9247539;29.1310782;Maltepe, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+505;İstanbul;Pendik;40.8768715;29.2349672;Pendik, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+506;İstanbul;Sancaktepe;40.9905196;29.2288624;Sancaktepe, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+507;İstanbul;Sarıyer;41.1685803;29.0572623;Sarıyer, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+508;İstanbul;Silivri;41.0742476;28.2481709;Silivri, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+509;İstanbul;Sultanbeyli;40.9670242;29.2671314;Sultanbeyli, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+510;İstanbul;Sultangazi;41.1043344;28.8614367;Sultangazi, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+511;İstanbul;Tuzla;40.8161732;29.3034194;Tuzla, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+512;İstanbul;Zeytinburnu;40.9898653;28.9037467;Zeytinburnu, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+513;İstanbul;Çatalca;41.1436804;28.4605154;Çatalca, İstanbul, Marmara Bölgesi, 34540, Türkiye;bulundu
+514;İstanbul;Çekmeköy;41.0351579;29.1739149;Çekmeköy, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+515;İstanbul;Ümraniye;41.0256362;29.0963049;Ümraniye, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+517;İstanbul;Şile;41.1744067;29.6125216;Şile, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+518;İstanbul;Şişli;41.0637891;28.9831642;Şişli, İstanbul, Marmara Bölgesi, Türkiye;bulundu
+519;İzmir;Aliağa;38.8034265;26.9713731;Aliağa, İzmir, Ege Bölgesi, Türkiye;bulundu
+520;İzmir;Balçova;38.3953128;27.0578700;Balçova, İzmir, Ege Bölgesi, 35330, Türkiye;bulundu
+521;İzmir;Bayraklı;38.4650779;27.1633638;Bayraklı, İzmir, Ege Bölgesi, Türkiye;bulundu
+522;İzmir;Bayındır;38.2200254;27.6483683;Bayındır, İzmir, Ege Bölgesi, Türkiye;bulundu
+523;İzmir;Bergama;39.1189476;27.1773642;Bergama, İzmir, Ege Bölgesi, 35700, Türkiye;bulundu
+525;İzmir;Buca;38.3834933;27.1686508;Buca, İzmir, Ege Bölgesi, Türkiye;bulundu
+526;İzmir;Gaziemir;38.3213271;27.1269257;Gaziemir, İzmir, Ege Bölgesi, 35410, Türkiye;bulundu
+527;İzmir;Güzelbahçe;38.3755160;26.8755527;Güzelbahçe, İzmir, Ege Bölgesi, 35310, Türkiye;bulundu
+528;İzmir;Karabağlar;38.3989950;27.1269266;Karabağlar, İzmir, Ege Bölgesi, Türkiye;bulundu
+529;İzmir;Karşıyaka;38.5034452;27.1134554;Karşıyaka, İzmir, Ege Bölgesi, Türkiye;bulundu
+530;İzmir;Kemalpaşa;38.4275667;27.4164281;Kemalpaşa, İzmir, Ege Bölgesi, Türkiye;bulundu
+532;İzmir;Menderes;38.2551566;27.1381399;Menderes, İzmir, Ege Bölgesi, Türkiye;bulundu
+533;İzmir;Menemen;38.6113856;27.0717983;Menemen, İzmir, Ege Bölgesi, 35660, Türkiye;bulundu
+534;İzmir;Narlıdere;38.3954414;27.0010982;Narlıdere, İzmir, Ege Bölgesi, 35320, Türkiye;bulundu
+535;İzmir;Seferihisar;38.1950292;26.8342193;Seferihisar, İzmir, Ege Bölgesi, Türkiye;bulundu
+536;İzmir;Selçuk;37.9479646;27.3685018;Selçuk, İzmir, Ege Bölgesi, 35920, Türkiye;bulundu
+537;İzmir;Tire;38.0894970;27.7318214;Tire, İzmir, Ege Bölgesi, 35900, Türkiye;bulundu
+538;İzmir;Torbalı;38.1499783;27.3616416;Torbalı, İzmir, Ege Bölgesi, Türkiye;bulundu
+539;İzmir;Urla;38.3228184;26.7672998;Urla, İzmir, Ege Bölgesi, Türkiye;bulundu
+540;İzmir;Çeşme;38.3244044;26.3029604;Çeşme, İzmir, Ege Bölgesi, Türkiye;bulundu
+541;İzmir;Çiğli;38.4943822;27.0616437;Çiğli, İzmir, Ege Bölgesi, Türkiye;bulundu
+542;İzmir;Ödemiş;38.2281549;27.9772483;Ödemiş, İzmir, Ege Bölgesi, 35750, Türkiye;bulundu
+543;Şanlıurfa;Akçakale;36.7082950;38.9486822;Akçakale, Şanlıurfa, Güneydoğu Anadolu Bölgesi, 63500, Türkiye;bulundu
+544;Şanlıurfa;Birecik;37.0315322;37.9800265;Birecik, Şanlıurfa, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+545;Şanlıurfa;Bozova;37.3619576;38.5253584;Bozova, Şanlıurfa, Güneydoğu Anadolu Bölgesi, 63850, Türkiye;bulundu
+546;Şanlıurfa;Ceylanpınar;36.8433230;40.0514100;Ceylanpınar, Şanlıurfa, Güneydoğu Anadolu Bölgesi, 63570, Türkiye;bulundu
+547;Şanlıurfa;Eyyübiye;37.1481361;38.7824659;Eyyübiye, Şanlıurfa, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+548;Şanlıurfa;Halfeti;37.2309218;37.9457360;Halfeti, Şanlıurfa, Güneydoğu Anadolu Bölgesi, 63950, Türkiye;bulundu
+549;Şanlıurfa;Haliliye;37.1596239;38.7919290;Şanlıurfa, Haliliye, Şanlıurfa, Güneydoğu Anadolu Bölgesi, 63100, Türkiye;bulundu
+550;Şanlıurfa;Harran;36.8710059;39.0251364;Harran, Şanlıurfa, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+551;Şanlıurfa;Hilvan;37.5861692;38.9546875;Hilvan, Şanlıurfa, Güneydoğu Anadolu Bölgesi, 63900, Türkiye;bulundu
+552;Şanlıurfa;Karaköprü;37.2046520;38.7958511;Karaköprü, Şanlıurfa, Güneydoğu Anadolu Bölgesi, 63320, Türkiye;bulundu
+553;Şanlıurfa;Siverek;37.7540905;39.3177426;Siverek, Şanlıurfa, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+554;Şanlıurfa;Suruç;36.9751849;38.4242950;Suruç, Şanlıurfa, Güneydoğu Anadolu Bölgesi, 63800, Türkiye;bulundu
+555;Şanlıurfa;Viranşehir;37.2328946;39.7620135;Viranşehir, Şanlıurfa, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+556;Şırnak;Cizre;37.3324374;42.1854699;Cizre, Şırnak, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+557;Şırnak;Merkez;37.5219577;42.4570311;Şırnak, Şırnak Merkez, Şırnak, Güneydoğu Anadolu Bölgesi, 73000, Türkiye;bulundu
+558;Şırnak;Silopi;37.2491577;42.4707504;Silopi, Şırnak, Güneydoğu Anadolu Bölgesi, 73400, Türkiye;bulundu
+559;Şırnak;Uludere;37.4174393;42.9335778;Uludere, Şırnak, Güneydoğu Anadolu Bölgesi, Türkiye;bulundu
+560;Şırnak;İdil;37.3401862;41.8924031;İdil, Şırnak, Güneydoğu Anadolu Bölgesi, 73302, Türkiye;bulundu
