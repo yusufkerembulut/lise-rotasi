@@ -221,6 +221,7 @@ def main() -> None:
     ap.add_argument("--en-fazla", type=int)
     ap.add_argument("--yeniden", action="store_true", help="'bulunamadı' olanları tekrar dene")
     ap.add_argument("--tur3", action="store_true", help="'bulunamadı' olanlara yalnızca 3. tur kurallarını dene")
+    ap.add_argument("--atla", help="yarıda kalan bir işin günlüğü: orada geçen okullar atlanır")
     ap.add_argument("--parca", help="işi bölmek için: 0/2 ve 1/2 iki ayrı işlemde (ayrı --cikti ile)")
     ap.add_argument("--cikti", default=str(KOK / "veri" / "okul-adresleri.csv"))
     a = ap.parse_args()
@@ -250,6 +251,9 @@ def main() -> None:
         if (not a.il or o[0] == a.il)
         and (o not in kayit or ((a.yeniden or a.tur3) and kayit[o]["durum"] == "bulunamadı"))
     ][: a.en_fazla]
+    if a.atla:
+        gunluk = Path(a.atla).read_text(encoding="utf-8")
+        yapilacak = [o for o in yapilacak if f" {o[0]}/{o[1]} {o[2]} " not in gunluk]
     print(f"{len(yapilacak)} okul denenecek ({len(kayit)} okul daha önce yapılmış).")
     for i, (il, ilce, okul) in enumerate(yapilacak, 1):
         sonuc = {"il": il, "ilce": ilce, "okul": okul, "host": "", "kurum_kodu": "", "durum": "bulunamadı"}
