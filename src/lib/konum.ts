@@ -53,10 +53,12 @@ export function tarayiciKonumuIste(): Promise<KonumSonucu> {
           tamam: false,
           mesaj:
             h.code === h.PERMISSION_DENIED
-              ? "Konum izni verilmedi."
-              : "Konumun şu an alınamadı.",
+              ? "Konum izni kapalı. Adres çubuğunun solundaki simgeye (kilit ya da ayar) tıkla, Konum'u \"İzin ver\" yap ve sayfayı yenile."
+              : h.code === h.TIMEOUT
+                ? "Konum zamanında gelmedi, bir kez daha dene."
+                : "Bilgisayarının konum hizmeti kapalı olabilir. Windows: Ayarlar → Gizlilik ve güvenlik → Konum → Açık. Mac: Sistem Ayarları → Gizlilik ve Güvenlik → Konum Servisleri → tarayıcını aç.",
         }),
-      { timeout: 10000, maximumAge: 10 * 60 * 1000 },
+      { timeout: 20000, maximumAge: 10 * 60 * 1000 },
     );
   });
 }
