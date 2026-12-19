@@ -38519,5 +38519,1268 @@
     },
     "belgeler": {},
     "son_hareket": "2026-10"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Ceylanpınar",
+    "okul": "Ceylanpınar Mesleki ve Teknik Anadolu Lisesi",
+    "host": "ceylanpinarmtal",
+    "adres": "https://ceylanpinarmtal.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "İstiyoruz Ki... Okulumuzda, Çalışanlar Gerekenleri Yaparken Kendilerinden Emin Olsun. Doğruları Yaptıklarında Alacakları Cevaptan Korkmasın Ve Gerekenleri Yerine Getirmede Endişeleri Olmasın. İstiyoruz Ki... Okulumuzda, Her Davranış Her Olay Her Faaliyet Sevgiye Dayalı Olsun. İstiyoruz Ki... Okulumuzda, Her Öğrenci Mesleği İle İlgili Bir Buluş Yapsın, Hatırı Sayılır Bir Gelişme Yaratsın. İstiyoruz Ki... Okulumuzda, Öğretenler Ve Öğrenenler Kaliteyi Bir Hayat Tarzı Olarak Benimsesin Ve Uygulasın. İstiyoruz Ki... Okulumuzda, Herkes Büyük Önderimiz Atatürk’ün Medeniyet Şahikasının Anahtarı Sanattır Sözünü Kendine Rehber Bilerek Çalışsın. İstiyoruz Ki... Okulumuzdan Mezun Olan Her Öğrenci Mesleği İle İlgili Yüksek öğrenim Yapabilsin. Ceylanpınar Mesleki ve Teknik Anadolu Lisesi",
+      "Misyon": "Orta Öğretim Düzeyinde Bir Genel Kültür Vermek. Kişi Ve Toplum Sorunlarını Tanıma, Çözüm Arama, Yurdumuzun Ekonomisini, Sosyal Ve Kültürel Kalkınmasına Katkıda Bulunma Bilincini Vermek. Öğrencilere İlgi, Beceri Ve Yetenekleri Ölçüsünde Hem Mesleğe Hem De Yüksek Öğretime Ya Da İş Alanlarına Hazırlamak. İş Ve Hizmet Alanlarının Gereksinimi Olan Orta Düzeyde Teknik İnsan Gücü Yetiştirmek. Çevrenin Eğitim Ve Öğretim Düzeyini Karşılamak Okulda Yapılan Meslek Eğitimi İş Ve Hizmet Hayatının Gerektirdiği Koşullarda Gerçekleştirmek Ve Çevre Okul İş Birliğini Kurmak. Mesleki Ve Teknik Anadolu Lisesinde 1986 Yılından Beri 3308 Sayılı Yasaya Göre Beceri Eğitimi Çeşitli İş Yerlerinde Ve Fabrikalarda Gerçekleştirilmektedir. Böylece Mesleki Eğitim, İşletmelerde Gerçek İş Hayatının İçinde Yapılmakta Olup Öğrenciler İş Hayatına Daha İyi Hazırlanmaktadır.",
+      "Başarılar": "2014-2015 Eğitim Öğretim Yılında Açılmış Olan Okulumuzda Öğrenime Devam Eden Öğrencilerimiz Yüksek Hedeflere Odaklanmış Olup Güzel Projelere İmza Atacaktır.",
+      "Saatler": "08.00-15.45",
+      "Isınma": "Kalorifer-Kömür",
+      "Bağlantı": "ADSL",
+      "Yabancı Dil": "ingilizce",
+      "Öğretim Şekli": "Normal Öğretim"
+    },
+    "fiziki": {
+      "Atölye-İşlik": 2,
+      "Konferans Salonu": 1,
+      "Çok Amaçlı Salon": 1,
+      "Spor Salonu": 1,
+      "Mesleki Uygulama Labaratuvarı": 7,
+      "BT Sınıfı": 2,
+      "Resim Sınıfı": 1,
+      "Kütüphane": 6,
+      "Yemekhane": 1,
+      "Revir": 1
+    },
+    "durum": {
+      "Öğretmen": 49,
+      "Öğrenci": 493,
+      "Derslik": 46,
+      "Kütüphane Kitap Sayısı": 1908
+    },
+    "kurum_kodu": "758341",
+    "konum": {
+      "lat": 36.849931638653544,
+      "lng": 40.030079702322595
+    },
+    "programlar": {
+      "eTwinning": {
+        "sayfa": "ana sayfa",
+        "kanit": "…MEB Bilişim Sistemleri Giriş Ekranı e-Okul Veli Bilgilendirme Sistemi eTwinning 444 0 MEB Milli Eğitim Bakanlığı İstatistiki Bilgileri Cumhurbaşkanlı…"
+      },
+      "TÜBİTAK projeleri": {
+        "sayfa": "ana sayfa",
+        "kanit": "…dolu Lisesi HABERLER Okul Randevu Sistemi 07-05-2026 Ceylanpınar MTAL TÜBİTAK 4006 Bilim Şenliği 14-04-2026 Bölgesel Tarım Bilgi Platformu 26-03-20…"
+      }
+    },
+    "sporlar": {},
+    "belgeler": {},
+    "son_hareket": "2026-05"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Eyyübiye",
+    "okul": "Direkli Ayhan Şahenk Mesleki ve Teknik Anadolu Lisesi",
+    "host": "direkliayhansahenkmtal",
+    "adres": "https://direkliayhansahenkmtal.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "Okulumuzda Sevgi, Saygı ve Hoşgörü herkesin ortak değeri olsun. Toplumsal yaşantımızın her alanında herkes hukukun üstünlüğüne inansın Okulumuzda öğrenme temel ihtiyaç kabul edilsin. Öğrenenler öğrendiklerini kendisi, ailesi, milleti ve tüm insanların yararı için kullansın. Okulumuzda öğrenen ve öğretenler değişime ve gelişime açık olsun. Okulumuzda çalışanlar gerekenleri yaparken kendilerinden emin olsun. Doğruları yaptıklarında alacakları cevaptan korkmasın ve gerekenleri yerine getirmede endişeleri olmasın. Okulumuzda her bireyin eşit olduğunu tüm veli, öğrenen ve öğretenler bilsin. Okulumuzda, herkes her gün daha iyiye ulaşmak için çalışsın. Okulumuzda eğitim gören her öğrencimizi her yönüyle en iyi şekilde yetiştirip, onları geleceğe hazırlamak, okulumuzdan mezun olan öğrencilerin en iyi okulları kazanarak isim yapmalarını sağlamaktır. Okulumuz, okul personeli ve öğrencilerimizin başarısını artırmak ve örnek okul olarak gösterilmesini sağlayarak, sıralamada yerini almasını, ön sıralarda bulunmasını başarmaktır.",
+      "Misyon": "Atatürk İlke ve İnkılâplarına, Anayasada ifadesini bulan Atatürk Milliyetçiliğine bağlı, Türk Milletinin millî, ahlaki, insani ve kültürel değerlerini benimseyen; ailesini, vatanını, milletini seven ve daima yüceltmeye çalışan, Olaylara çok yönlü ve tarafsız bakabilen, Sorumluluklarını bilen ve yerine getiren, İnsan haklarına saygılı, haklarını bilen ve koruyan, Hür ve bilimsel düşünme gücüne sahip, Bireysel yeteneklerini ve öğrenme stillerini dikkate alarak öğrenen, bilgili, becerili ve özgüvenli olan, Çevresi ile iyi ve olumlu iletişim kuracak davranışı kazanan, Türk Milletini çağdaş uygarlığın yapıcı, yaratıcı, saygın bir ortağı yapma gayreti olan bireyler olmalarını sağlamak için varız. Bütün öğrencilerin öğrenmelerini sağlamak, onların bilgili, becerili, kendine güvenen bireyler olarak yetişmelerine fırsat tanımak ve onlara 21. yüzyılın gelişen ihtiyaçlarına cevap verebilecek beceriler kazandırmak.",
+      "Saatler": "07:50 İLE 16:50 ARASI",
+      "Isınma": "KATI YAKIT KALORİFERİ",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İNGİLİZCE",
+      "Sportif Etkinlikler": "FUTBOL , VOLEYBOL , BASKETBOL , BADMİNTON ,MASA TENİSİ",
+      "Bilimsel Etkinlikler": "TÜBİTAK 4006 BİLİM ŞENLİĞİ",
+      "Yurtdışı Proje Faaliyetleri": "ERASMUS + PROJESİ",
+      "Diğer Hususlar": "Okulumuz bahçesinde engelli araç otoparkı ve engelli giriş merdivenimiz bulunmaktadır.",
+      "Öğretim Şekli": "NORMAL"
+    },
+    "fiziki": {
+      "Atölye-İşlik": 4,
+      "Konferans Salonu": 1,
+      "Toplantı Salonu": 1,
+      "Spor Salonu": 1,
+      "Kimya Laboratuvarı": 1,
+      "Fizik Laboratuvarı": 1,
+      "BT Sınıfı": 2,
+      "Müzik Sınıfı": 1,
+      "Resim Sınıfı": 2,
+      "Kütüphane": 1,
+      "Yemekhane": 2,
+      "Revir": 4
+    },
+    "durum": {
+      "Öğretmen": 51,
+      "Öğrenci": 524,
+      "Derslik": 24,
+      "Kütüphane Kitap Sayısı": 3141
+    },
+    "kurum_kodu": "748912",
+    "konum": {
+      "lat": 37.160447639847,
+      "lng": 38.765168124297
+    },
+    "programlar": {
+      "Erasmus+": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…4006 BİLİM ŞENLİĞİ Proje Çalışmaları : Yurtdışı Proje Faaliyetleri : ERASMUS + PROJESİ Diğer Hususlar : Okulumuz bahçesinde engelli araç otoparkı…"
+      },
+      "TÜBİTAK projeleri": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…VOLEYBOL , BASKETBOL , BADMİNTON ,MASA TENİSİ Bilimsel Etkinlikler : TÜBİTAK 4006 BİLİM ŞENLİĞİ Proje Çalışmaları : Yurtdışı Proje Faaliyetleri :…"
+      }
+    },
+    "sporlar": {
+      "Basketbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…net Yabancı Dil : İNGİLİZCE Sportif Etkinlikler : FUTBOL , VOLEYBOL , BASKETBOL , BADMİNTON ,MASA TENİSİ Bilimsel Etkinlikler : TÜBİTAK 4006 BİLİM ŞE…"
+      },
+      "Voleybol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…Fiber İnternet Yabancı Dil : İNGİLİZCE Sportif Etkinlikler : FUTBOL , VOLEYBOL , BASKETBOL , BADMİNTON ,MASA TENİSİ Bilimsel Etkinlikler : TÜBİTAK 4…"
+      },
+      "Futbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…Projesi Fiber İnternet Yabancı Dil : İNGİLİZCE Sportif Etkinlikler : FUTBOL , VOLEYBOL , BASKETBOL , BADMİNTON ,MASA TENİSİ Bilimsel Etkinlikler…"
+      },
+      "Masa tenisi": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…İZCE Sportif Etkinlikler : FUTBOL , VOLEYBOL , BASKETBOL , BADMİNTON ,MASA TENİSİ Bilimsel Etkinlikler : TÜBİTAK 4006 BİLİM ŞENLİĞİ Proje Çalışmaları :…"
+      },
+      "Badminton": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…Dil : İNGİLİZCE Sportif Etkinlikler : FUTBOL , VOLEYBOL , BASKETBOL , BADMİNTON ,MASA TENİSİ Bilimsel Etkinlikler : TÜBİTAK 4006 BİLİM ŞENLİĞİ Proje…"
+      }
+    },
+    "belgeler": {
+      "Stratejik Plan 2024-2028": "https://direkliayhansahenkmtal.meb.k12.tr/meb_iys_dosyalar/63/01/748912/dosyalar/2025_05/26154008_stratejikplanguncelson.pdf",
+      "Kadına Yönelik Şiddet Hakkında Broşür": "https://direkliayhansahenkmtal.meb.k12.tr/meb_iys_dosyalar/63/01/748912/dosyalar/2025_10/15145635_kadesbrosur.pdf",
+      "Devamsızlığı Önleme Veli Broşürü": "https://direkliayhansahenkmtal.meb.k12.tr/meb_iys_dosyalar/63/01/748912/dosyalar/2026_02/699d4dec2a272847194037_DEVAMSIZLIK_%C3%96NLEME_BRO%C5%9E%C3%9CR%C3%9C.pdf",
+      "Selamlaşma Broşürü": "https://direkliayhansahenkmtal.meb.k12.tr/meb_iys_dosyalar/63/01/748912/dosyalar/2026_11/6aeae7a5f0d3b237219556_Selamlasma_Brosuru_-_Direkli_Ayhan_Sahenk_MTAL.pdf",
+      "Şiddeti Önleme Broşürü": "https://direkliayhansahenkmtal.meb.k12.tr/meb_iys_dosyalar/63/01/748912/dosyalar/2026_11/6aeae791d4f1b441310936_siddeti_onleme_brosuru-ogrenci_bolumlu.pdf"
+    },
+    "son_hareket": "2026-11"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Eyyübiye",
+    "okul": "Şair Nabi Fen Lisesi",
+    "host": "sairnabifenlisesi",
+    "adres": "https://sairnabifenlisesi.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Saatler": "Giriş: 08.30 - Çıkış: 15:30",
+      "Öğretim Şekli": "Tam Öğretim",
+      "Isınma": "Doğalgaz",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İngilizce",
+      "Adres": "ASYA MAH. ŞANLIURFA AKÇAKALE CAD. ŞAİR NABİ FEN LİSESİ NO: 255AR EYYÜBİYE / ŞANLIURFA",
+      "Telefon / Faks": "0414 502 9190 (414) 502 9197",
+      "E-Posta": "E-posta göndermek için tıklayınız",
+      "Web Sitesi": "sairnabifenlisesi.meb.k12.tr",
+      "Şair Nabi Fen Lisesi": "ASYA MAH. ŞANLIURFA AKÇAKALE CAD. ŞAİR NABİ FEN LİSESİ NO: 255AR EYYÜBİYE / ŞANLIURFA"
+    },
+    "fiziki": {
+      "Yemekhane": 1,
+      "Revir": 1
+    },
+    "durum": {
+      "Derslik": 32,
+      "Öğretmen": 40,
+      "Öğrenci": 459
+    },
+    "kurum_kodu": "970825",
+    "konum": {
+      "lat": 37.11930952954545,
+      "lng": 38.824270960213056
+    },
+    "programlar": {
+      "eTwinning": {
+        "sayfa": "site haritası",
+        "kanit": "…ğrenci Buluşmaları · Bigep Tanıtım Videosu · Okulumuzdan Görüntüler · eTwinning Projelerimiz · UNMASK AI · TYMM eTwinning Projemiz Başladı · TYMM Fin…"
+      }
+    },
+    "sporlar": {
+      "Futbol": {
+        "sayfa": "site haritası",
+        "kanit": "…Sözlük Özgürlüktür · Anlamını Bul · Judo Şanlıurfa Birincisi · Sokak Futbolu Şampiyonlarımız · Masa Tenisi · Karate Bölge Birincisi · Futbol Takı…"
+      },
+      "Yüzme": {
+        "sayfa": "ana sayfa",
+        "kanit": "…atürk’ü Anma, Gençlik ve Spor Bayramı dolayısıyla ilimizde düzenlenen yüzme yarışmalarında öğrencimiz Ecrin Polat büyük bir başarı göstererek; 🏊‍…"
+      },
+      "Masa tenisi": {
+        "sayfa": "site haritası",
+        "kanit": "…mını Bul · Judo Şanlıurfa Birincisi · Sokak Futbolu Şampiyonlarımız · Masa Tenisi · Karate Bölge Birincisi · Futbol Takımımız · Bilim Söyleşileri · Kit…"
+      },
+      "Judo": {
+        "sayfa": "site haritası",
+        "kanit": "…Anlat Bakalım · Beyit Ezberleme · Sözlük Özgürlüktür · Anlamını Bul · Judo Şanlıurfa Birincisi · Sokak Futbolu Şampiyonlarımız · Masa Tenisi · K…"
+      }
+    },
+    "belgeler": {
+      "Stratejik Plan": "https://sairnabifenlisesi.meb.k12.tr/meb_iys_dosyalar/63/01/970825/dosyalar/2024_05/30131744_stratejikplan.docx"
+    },
+    "son_hareket": "2026-12"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Haliliye",
+    "okul": "Mehmet Güneş Anadolu Lisesi",
+    "host": "mgal63",
+    "adres": "https://mgal63.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "Ahlaklı, Mutlu ve Başarılı bireyler yetiştirmektir.",
+      "Misyon": "Çevresi ile iyi ve olumlu iletişim kuracak davranışları kazanmış;bilgiyi öğrenme yollarını keşfetmiş; doğaya karşı duyarlı, bedensel, zihinsel, sosyal, psikolojik ve ahlaki yönlerden gelişebilen; mutlu, sağlıklı ve erdemli bireyler yetiştirmektir.",
+      "Başarılar": "Bir çok sportif ve Akademik alanda okulun çeşitli dereceleri mevcuttur.",
+      "Saatler": "07.50 İLE 15.00 ARASI",
+      "Isınma": "KALORİFER DOĞAL GAZ",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İNGİLİZCE-ALMANCA",
+      "Servis Bilgisi": "Var",
+      "Taban-Tavan Puan Bilgileri": "2024-2025 9.sınıf:379,4788-10.sınıf:389,0317 11.sınıf:352,6980 12. sınıf:364,9277",
+      "Okulun Sınav Başarı Durumu": "%45",
+      "Sınavala Öğrenci Yerleştirme Yüzdesi": "%45",
+      "Sportif Etkinlikler": "MEVCUT",
+      "Bilimsel Etkinlikler": "MEVCUT",
+      "Proje Çalışmaları": "MEVCUT",
+      "Yurtdışı Proje Faaliyetleri": "MEVCUT",
+      "Kontenjan Bilgileri": "743 Öğrenci",
+      "Öğretim Şekli": "NORMAL ÖĞRETİM"
+    },
+    "fiziki": {
+      "Çok Amaçlı Salon": 1,
+      "Spor Salonu": 2,
+      "Fen Laboratuvarı": 2,
+      "Kimya Laboratuvarı": 1,
+      "Biyoloji Laboratuvarı": 1,
+      "Kütüphane": 1
+    },
+    "durum": {
+      "Öğretmen": 53,
+      "Öğrenci": 633,
+      "Derslik": 30,
+      "Kütüphane Kitap Sayısı": 4650
+    },
+    "kurum_kodu": "763723",
+    "konum": {
+      "lat": 37.201774404998,
+      "lng": 38.848693219562
+    },
+    "programlar": {
+      "Erasmus+": {
+        "sayfa": "ana sayfa",
+        "kanit": "…Güneş Anadolu Lisesi 10. SINIF DERS SEÇİMİ 29 EKİM CUMHURİYET BAYRAMI Erasmus Günleri 15 Temmuz Demokrasi ve Millî Birlik Günü Echoes of Heritage B…"
+      }
+    },
+    "sporlar": {
+      "Voleybol": {
+        "sayfa": "site haritası",
+        "kanit": "…NUVASI · BİLEK GÜREŞİ BÖLGE ŞAMPİYONU · JUDO İL İKİNCİLİĞİ · ERKEKLER VOLEYBOL GRUP BİRİNCİLİĞİ · MİSYON, VİZYON · DEĞERLERİMİZ · LİSELERDE BİLİM UY…"
+      },
+      "Futbol": {
+        "sayfa": "site haritası",
+        "kanit": "…ulumuz Hakkında · MEHMET GÜNEŞ · SPORTİF FAALİYETLER · SINIFLAR ARASI FUTBOL TURNUVASI · BİLEK GÜREŞİ BÖLGE ŞAMPİYONU · JUDO İL İKİNCİLİĞİ · ERKEK…"
+      },
+      "Güreş": {
+        "sayfa": "site haritası",
+        "kanit": "…GÜNEŞ · SPORTİF FAALİYETLER · SINIFLAR ARASI FUTBOL TURNUVASI · BİLEK GÜREŞİ BÖLGE ŞAMPİYONU · JUDO İL İKİNCİLİĞİ · ERKEKLER VOLEYBOL GRUP BİRİNC…"
+      },
+      "Judo": {
+        "sayfa": "site haritası",
+        "kanit": "…ER · SINIFLAR ARASI FUTBOL TURNUVASI · BİLEK GÜREŞİ BÖLGE ŞAMPİYONU · JUDO İL İKİNCİLİĞİ · ERKEKLER VOLEYBOL GRUP BİRİNCİLİĞİ · MİSYON, VİZYON ·…"
+      }
+    },
+    "belgeler": {
+      "MESLEK SEÇİMİ ÖĞRETMEN BROŞÜRÜ": "https://mgal63.meb.k12.tr/meb_iys_dosyalar/63/14/763723/dosyalar/2026_03/69ae7179a7e5a955418262_MESLEK_%C5%9EE%C3%87%C4%B0M%C4%B0_%C3%96%C4%9ERETMEN_BRO%C5%9E%C3%9CR%C3%9C.pdf"
+    },
+    "son_hareket": "2026-12"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Haliliye",
+    "okul": "Urfa Mesleki ve Teknik Anadolu Lisesi",
+    "host": "urfamtal",
+    "adres": "https://urfamtal.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "21.yy´ da Mesleki Teknik Eğitim´ de Türkiye´de lider, Dünya´ da kendisine denk teknik liselerle rekabet eden, mezunları işverenler tarafından transfer edilen, kendi başlarına işletmeler kurup yönetebilen kişiler olarak yetiştiren; Teknolojinin adresi bir okul olmak.",
+      "Misyon": "Ülkemizin ihtiyacı olan teknik elemanları yetiştirirken, sanayinin kalkınmasında da öncü güç olmak.",
+      "Başarılar": "2019 ULUSLAR ARASI TEKNOFEST İSTALBUL2019 YARIŞMASI CARETTE CARETTA DALINDA 2.LİK ÖDÜLÜ 2019 13. Robot yarışması 2 tane 2 lik 1 tane 3. lük 1 tane mansiyon ödülü 2019 13. Robot yarışmasında Robotinyo yarışmasında Dünya 2. liK öDÜLÜ 2019 Adıyaman Robot Yarışmasında Robotinyo Dalında Türkiye 1. liği Robotinyo dalında 2021 yılında Okulumuz Öğrencileri Tarafından Yapılan Pandemi Robotu Ulusal basında yer almıştır 2022 Yılında Islak Zemin kurutma Robotu Prototipı yapılmıştır. 2022 Yılında 14.Uluslar arası Robot yarışmasında Serbest Kategoride 3.lük ÖDÜLÜ almıştır",
+      "Saatler": "08:00 - 16:45",
+      "Isınma": "Doğalgaz",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İngilizce",
+      "Taban-Tavan Puan Bilgileri": "2025 LGS yerleştirme bilgilerinden: taban puan: ~276,0428; yüzdelik dilim: ~39,33.",
+      "Yurtdışı Proje Faaliyetleri": "1.) 01/09/2019 - 31/08/2022 Bilgisayar Destekli İmalat Teknolojileri Romanya-Almanya 25 Öğrenci 5 Öğretmen Avrupa Birliği 49.988,00 2.) 20/11/2022-10/12/2022 ERASMUS+ACCREDITATION İtalya 5 Öğrenci 1 Öğretmen Avrupa Birliği İL MEM Akredite 3.) 30/04/2023 - 29/04/2025 RenEnergy Almanya, Macaristan, Romanya 9 Öğretmen Avrupa Birliği 60.000,00 4.) 12/08/2024-09/092024 ERASMUS+ACCREDITATION Almanya 5 Öğrenci 1 Öğretmen Avrupa Birliği İL MEM Akredite 5.) 01/11/2024 - 31/01/2026 İleri İmalat Teknolojileri Stajı Almanya, Romanya 24 Öğrenci 6 Öğretmen Avrupa Birliği 92.525,00",
+      "Kontenjan Bilgileri": "https://e-okul.meb.gov.tr/ortaogretim/okl/ook06006.aspx",
+      "Diğer Hususlar": "Okulumuz TOOB ve MEB ARASINDA İMZALANAN MESLEKİ EĞİTİMİN GELİŞTİRİLMESİ PROJE KAPSAMINDA PROJE OKULUDUR.",
+      "Öğretim Şekli": "Normal"
+    },
+    "fiziki": {
+      "Atölye-İşlik": 21,
+      "Konferans Salonu": 1,
+      "Toplantı Salonu": 2,
+      "Kimya Laboratuvarı": 1,
+      "Fizik Laboratuvarı": 1,
+      "BT Sınıfı": 11,
+      "Kütüphane": 1,
+      "Yemekhane": 1
+    },
+    "durum": {
+      "Öğretmen": 103,
+      "Öğrenci": 1104,
+      "Derslik": 33,
+      "Kütüphane Kitap Sayısı": 4558
+    },
+    "kurum_kodu": "205688",
+    "konum": {
+      "lat": 37.161854151635,
+      "lng": 38.793510404964
+    },
+    "programlar": {
+      "Erasmus+": {
+        "sayfa": "site haritası",
+        "kanit": "…· Mesleki ve Teknik Eğitim Sunusu · Dilimizin Zenginlikleri Projesi · Erasmus · Cooperation in the Field of Renewable Energy from Turkiye to Centra…"
+      },
+      "TEKNOFEST": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…yinin kalkınmasında da öncü güç olmak. Başarılar : 2019 ULUSLAR ARASI TEKNOFEST İSTALBUL2019 YARIŞMASI CARETTE CARETTA DALINDA 2.LİK ÖDÜLÜ 2019 13. R…"
+      }
+    },
+    "sporlar": {
+      "Güreş": {
+        "sayfa": "ana sayfa",
+        "kanit": "…Urfa Mesleki ve Teknik Anadolu Lisesi 3 ARALIK DÜNYA ENGELLİLER GÜNÜ GÜREŞTE GURURUMUZ ÖĞRENCİMİZ 51 KG’DA İL BİRİNCİSİ OLDU 2026-2027 EĞİTİM ÖĞ…"
+      }
+    },
+    "belgeler": {
+      "Stratejik Plan": "https://urfamtal.meb.k12.tr/icerikler/stratejik-plan_16648648.html",
+      "Broşür Çalışmalarımız": "https://urfamtal.meb.k12.tr/icerikler/brosurler_15846145.html"
+    },
+    "son_hareket": "2026-12"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Haliliye",
+    "okul": "Şanlıurfa Sosyal Bilimler Lisesi",
+    "host": "sanliurfasbl",
+    "adres": "https://sanliurfasbl.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "Gelenekten geleceğe giden yolda ülkesi için dünyayla yarışan; vatan, millet, bayrak sevgisiyle donanmış; geleceği şekillendirebilecek bireyler yetiştiren üstün nitelikli bir sosyal bilimler lisesi olmak.",
+      "Misyon": "Geçmişiyle geleceği arasında sağlam köprüler kurarak tarihinden aldığı güçle geleceğe koşan; Türkçeye sahip çıkan, onu bilim ve teknik haline getirebilecek ilmi ve akademik donanımda olan; iki yabancı dili üst seviyede öğrenen; milli kültüründen kopmadan çağdaşlaşan; ahlaken, ruhen, zihnen, bedenen olgunlaşmış; Türkiye sevdalısı bilinçli nesiller yetiştirmek.",
+      "Başarılar": "SERBEST STİL GÜREŞ TÜRKİYE ALTINCISI, TEKVANDO İL BİRİNCİLİĞİ, KANO İL BİRİNCİLİĞİ, GÜREŞ İL BİRİNCİLİĞİ, BADMİNTON İL BİRİNCİLİĞİ, SATRANÇ İL BİRİNCİLİĞİ, GÜREŞ İL BİRİNCİLİĞİ, MASA TENİSİ İL DÖRDÜNCÜLÜĞÜ.YÜZME İL BİRİNCİLİĞİ",
+      "Saatler": "08:00-15:00",
+      "Isınma": "Doğalgaz",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "BİRİNCİ YABANCI DİL:İNGİLİZCE, İKİNCİ YABANCI DİL:ARAPÇA",
+      "Okulun Sınav Başarı Durumu": "YERLEŞTİRME ORANI %82",
+      "Sınavala Öğrenci Yerleştirme Yüzdesi": "YERLEŞTİRME ORANI %82",
+      "Sportif Etkinlikler": "BASKETBOL, MASA TENİSİ, BADMİNTON, VOLEYBOL, DART, BİLEK GÜREŞİ, FUTSAL, ...",
+      "Proje Çalışmaları": "TÜBİTAK PROJELERİ,",
+      "Yurtdışı Proje Faaliyetleri": "TABLETLE E-ÖĞRENME EĞİTİM PROJESİ KAPSAMINDA HOLLANDA GEZİSİ. DİL ÖĞRETİMİ PROJESİ",
+      "Kontenjan Bilgileri": "180 ÖĞRENCİ",
+      "Öğretim Şekli": "Normal"
+    },
+    "fiziki": {
+      "Spor Salonu": 1,
+      "Kimya Laboratuvarı": 1,
+      "Biyoloji Laboratuvarı": 1,
+      "Fizik Laboratuvarı": 1,
+      "BT Sınıfı": 1,
+      "Kütüphane": 1,
+      "Yatakhane Koğuşu": 34,
+      "Yemekhane": 1,
+      "Revir": 1
+    },
+    "durum": {
+      "Öğretmen": 41,
+      "Öğrenci": 489,
+      "Derslik": 31,
+      "Kütüphane Kitap Sayısı": 750
+    },
+    "kurum_kodu": "972368",
+    "konum": {
+      "lat": 37.17184862271643,
+      "lng": 38.83925749136938
+    },
+    "programlar": {
+      "eTwinning": {
+        "sayfa": "site haritası",
+        "kanit": "…e KURALLARI · İnternet Güvenliği · GELECEĞİMİ ŞEKİLLENDİRİYORUM' adlı e-twinning projemiz · İşbirlikçi Web 2.0 Araçları - Biraz da Eğlence · GENÇ FİLO…"
+      },
+      "Erasmus+": {
+        "sayfa": "ana sayfa",
+        "kanit": "…ENEKSEL İFTAR PROGRAMIMIZ Okulumuzun MEB Orta Öğretim Genel Müdürlüğü Erasmus+ Okul Eğitimi Alanındaki Macaristan Hareketliliği \"Oku-Yorum, Yazı-Yo…"
+      },
+      "TÜBİTAK projeleri": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…BİLEK GÜREŞİ, FUTSAL, ... Bilimsel Etkinlikler : Proje Çalışmaları : TÜBİTAK PROJELERİ, Yurtdışı Proje Faaliyetleri : TABLETLE E-ÖĞRENME EĞİTİM PR…"
+      }
+    },
+    "sporlar": {
+      "Basketbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…nci Yerleştirme Yüzdesi : YERLEŞTİRME ORANI %82 Sportif Etkinlikler : BASKETBOL, MASA TENİSİ, BADMİNTON, VOLEYBOL, DART, BİLEK GÜREŞİ, FUTSAL, ... Bi…"
+      },
+      "Voleybol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…ME ORANI %82 Sportif Etkinlikler : BASKETBOL, MASA TENİSİ, BADMİNTON, VOLEYBOL, DART, BİLEK GÜREŞİ, FUTSAL, ... Bilimsel Etkinlikler : Proje Çalışma…"
+      },
+      "Futbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…er : BASKETBOL, MASA TENİSİ, BADMİNTON, VOLEYBOL, DART, BİLEK GÜREŞİ, FUTSAL, ... Bilimsel Etkinlikler : Proje Çalışmaları : TÜBİTAK PROJELERİ, Yu…"
+      },
+      "Yüzme": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…ANÇ İL BİRİNCİLİĞİ, GÜREŞ İL BİRİNCİLİĞİ, MASA TENİSİ İL DÖRDÜNCÜLÜĞÜ.YÜZME İL BİRİNCİLİĞİ Saatler : 08:00-15:00 Isınma : Doğalgaz Bağlantı : Fat…"
+      },
+      "Satranç": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…KANO İL BİRİNCİLİĞİ, GÜREŞ İL BİRİNCİLİĞİ, BADMİNTON İL BİRİNCİLİĞİ, SATRANÇ İL BİRİNCİLİĞİ, GÜREŞ İL BİRİNCİLİĞİ, MASA TENİSİ İL DÖRDÜNCÜLÜĞÜ.YÜZ…"
+      },
+      "Masa tenisi": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…DMİNTON İL BİRİNCİLİĞİ, SATRANÇ İL BİRİNCİLİĞİ, GÜREŞ İL BİRİNCİLİĞİ, MASA TENİSİ İL DÖRDÜNCÜLÜĞÜ.YÜZME İL BİRİNCİLİĞİ Saatler : 08:00-15:00 Isınma : D…"
+      },
+      "Badminton": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…, TEKVANDO İL BİRİNCİLİĞİ, KANO İL BİRİNCİLİĞİ, GÜREŞ İL BİRİNCİLİĞİ, BADMİNTON İL BİRİNCİLİĞİ, SATRANÇ İL BİRİNCİLİĞİ, GÜREŞ İL BİRİNCİLİĞİ, MASA TE…"
+      },
+      "Güreş": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…iye sevdalısı bilinçli nesiller yetiştirmek. Başarılar : SERBEST STİL GÜREŞ TÜRKİYE ALTINCISI, TEKVANDO İL BİRİNCİLİĞİ, KANO İL BİRİNCİLİĞİ, GÜRE…"
+      },
+      "Dart": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…82 Sportif Etkinlikler : BASKETBOL, MASA TENİSİ, BADMİNTON, VOLEYBOL, DART, BİLEK GÜREŞİ, FUTSAL, ... Bilimsel Etkinlikler : Proje Çalışmaları :…"
+      }
+    },
+    "belgeler": {},
+    "son_hareket": "2026-08"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Hilvan",
+    "okul": "Hilvan Kız Anadolu İmam Hatip Lisesi",
+    "host": "hilvankizaihl",
+    "adres": "https://hilvankizaihl.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "Kurumsal kimliği ve sunduğu hizmetlerle örnek alınan, yaşanan hayatı yorumlayabilen, problemlere çözüm üretebilen, mesleğinde önder, saygılı ve sorumlu bireyleri yetiştiren bir kurum olmayı başarmaktır.",
+      "Misyon": "Mili Eğitiminin amaçlarını benimsemiş donanımlı, değişime ve gelişime açık, insanlığa yararlı, örnek ve önder bireyler yetiştirmek.",
+      "Başarılar": "Kuran-ı kerim okuma il 1.liği Arapça yarışması il 3.lüğü YKS sınavında İmam Hatipler arası il 1.liği",
+      "Saatler": "Başlama saati: 08.30 Bitiş saati: 15.40",
+      "Isınma": "Doğalgaz",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İngilizce",
+      "Okulun Sınav Başarı Durumu": "2017 YGS de barajı aşan öğrenci oranımız %92 2018 İmam Hatip Liseleri Arasında GÜLSÜM ATMACA isimli öğrencimiz TÜRKİYE 1996.sı İL 1.si olmuştur.",
+      "Bilimsel Etkinlikler": "TUBİTAK BİLİM FUARI",
+      "Yurtdışı Proje Faaliyetleri": "eTwinning",
+      "Kontenjan Bilgileri": "90",
+      "Öğretim Şekli": "Tam Gün"
+    },
+    "fiziki": {
+      "Çok Amaçlı Salon": 1,
+      "Kütüphane": 1
+    },
+    "durum": {
+      "Öğretmen": 23,
+      "Öğrenci": 261,
+      "Derslik": 15,
+      "Kütüphane Kitap Sayısı": 2450
+    },
+    "kurum_kodu": "751933",
+    "konum": {
+      "lat": 37.57941763200639,
+      "lng": 38.951033916941235
+    },
+    "programlar": {
+      "eTwinning": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…TUBİTAK BİLİM FUARI Proje Çalışmaları : Yurtdışı Proje Faaliyetleri : eTwinning Kontenjan Bilgileri : 90 Telefon - 05376647358 Belgegeçer - (414) 681…"
+      },
+      "TÜBİTAK projeleri": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…996.sı İL 1.si olmuştur. Sportif Etkinlikler : Bilimsel Etkinlikler : TUBİTAK BİLİM FUARI Proje Çalışmaları : Yurtdışı Proje Faaliyetleri : eTwinni…"
+      },
+      "TEKNOFEST": {
+        "sayfa": "ana sayfa",
+        "kanit": "…olu İmam Hatip Lisesi HABERLER OKULUMUZDA DEPREM TATBİKATI 18-10-2026 TEKNOFEST 13-10-2026 Bağlantılar Okuldan Randevu Al Etkinlikler Okul Kıyafetler…"
+      }
+    },
+    "sporlar": {},
+    "belgeler": {
+      "Stratejik Plan": "https://hilvankizaihl.meb.k12.tr/meb_iys_dosyalar/63/08/751933/dosyalar/2023_12/25121915_20242028hilvankizaihlstratejikplan.docx"
+    },
+    "son_hareket": "2026-10"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Karaköprü",
+    "okul": "Adnan Menderes Anadolu Lisesi",
+    "host": "adnanmenderesal",
+    "adres": "https://adnanmenderesal.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Saatler": "Başlama: 08.30 Bitiş : 15.30",
+      "Öğretim Şekli": "Tekli öğretim",
+      "Isınma": "Doğalgaz",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İNGİLİZCE",
+      "Kontenjan Bilgileri": "150",
+      "Yerleşim Yeri": "MAŞUK MEHMETÇİK MAHALLESİ 7021. SOKAK KARAKÖPRÜ/ŞANLIURFA",
+      "İl / İlçe Merkezine Uzaklık": "Karaköprü Mehmetçik Mahallesi",
+      "Proje Çalışmaları": "ERASMUS ETWİNİNG TÜBİTAK PROJE ÇALIŞMALARI GERÇEKLEŞTİRİLMEKTEDİR. PROJELER KAPSAMINDA;İTALYA,ROMANYA,ÇEKYA ÜLKELERİNE ÖĞRETMEN VE ÖĞRENCİ HAREKETLİLİKLERİ GERÇEKLEŞTİRİLMİŞTİR.",
+      "Yurtdışı Proje Faaliyetleri": "2025-2026 EĞİTİM ÖĞRETİM YILI ROMANYA ERASMUS ÖĞRENCİ HAREKETLİLİĞİ VE OKUL EĞİTİMİ PROJESİ 2025-2026 EĞİTİM ÖĞRETİM YILI İTALYA ERASMUS ÖĞRETMEN HAREKETLİLİĞİ VE OKUL EĞİTİMİ PROJESİ 2025-2026 EĞİTİM ÖĞRETİM YILI İTALYA ERASMUS ÖĞRENCİ HAREKETLİLİĞİ VE OKUL EĞİTİM PROJESİ GERÇEKLEŞTİRİLMİŞTİR. 2026-20227 EĞİTİM ÖĞRETİM YILI ÇEKYA ERASMUS ÖĞRETMEN HAREKETLİLİĞİ VE OKUL EĞİTİMİ PROJESİ GERÇEKLEŞTİRİLMİŞTİR. ROMANYA'nın Bükreş Kentinde bulunan Colegiul National de Informatica \"Tudor Vianu\" Lisesi ile ''ULUSLARARASI KARDEŞ OKUL UYGULAMASI PROTOKOLÜ'' ile kardeş okul protokolü imzalanmıştır."
+    },
+    "fiziki": {
+      "Çok Amaçlı Salon": 1,
+      "Spor Salonu": 1,
+      "Kimya Laboratuvarı": 2,
+      "Fizik Laboratuvarı": 1,
+      "Kütüphane": 2,
+      "Yemekhane": 1,
+      "Revir": 1
+    },
+    "durum": {
+      "Öğrenci": 567,
+      "Öğretmen": 47,
+      "Derslik": 24,
+      "Kütüphane Kitap Sayısı": 1578
+    },
+    "kurum_kodu": "759947",
+    "konum": {
+      "lat": 37.192200862126,
+      "lng": 38.774181949095
+    },
+    "programlar": {
+      "eTwinning": {
+        "sayfa": "site haritası",
+        "kanit": "…çe · Okulumuz Hakkında · Galeri · ÖDS · Faaliyetler · Speaking Club · e-Twinning · 2024-2025 Eğitim Öğretim Yılı Masa Tenisi Turnuvası Seçmeleri · 202…"
+      },
+      "Erasmus+": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…İLİZCE Kontenjan Bilgileri 150 Etkinlik ve Projeler Proje Çalışmaları ERASMUS ETWİNİNG TÜBİTAK PROJE ÇALIŞMALARI GERÇEKLEŞTİRİLMEKTEDİR. PROJELER K…"
+      },
+      "TÜBİTAK projeleri": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…Bilgileri 150 Etkinlik ve Projeler Proje Çalışmaları ERASMUS ETWİNİNG TÜBİTAK PROJE ÇALIŞMALARI GERÇEKLEŞTİRİLMEKTEDİR. PROJELER KAPSAMINDA;İTALYA,…"
+      }
+    },
+    "sporlar": {
+      "Basketbol": {
+        "sayfa": "site haritası",
+        "kanit": "…ı Kızlar Voleybol Turnuvası Seçmeleri · 2024-2025 Eğitim Öğretim Yılı Basketbol Takım Seçmeleri · Okulumuzun BİGEP Tanıtım Videosu · İletişim · 0414…"
+      },
+      "Voleybol": {
+        "sayfa": "site haritası",
+        "kanit": "…asa Tenisi Turnuvası Seçmeleri · 2024-2025 Eğitim Öğretim Yılı Kızlar Voleybol Turnuvası Seçmeleri · 2024-2025 Eğitim Öğretim Yılı Basketbol Takım S…"
+      },
+      "Masa tenisi": {
+        "sayfa": "site haritası",
+        "kanit": "…liyetler · Speaking Club · e-Twinning · 2024-2025 Eğitim Öğretim Yılı Masa Tenisi Turnuvası Seçmeleri · 2024-2025 Eğitim Öğretim Yılı Kızlar Voleybol T…"
+      }
+    },
+    "belgeler": {},
+    "son_hareket": "2026-12"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Siverek",
+    "okul": "El-Cabir Mesleki ve Teknik Anadolu Lisesi",
+    "host": "siverekelcabirmtal",
+    "adres": "https://siverekelcabirmtal.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "Bütün öğrencilerimizin öğrenmelerini sağlamak, onların bilgili, becerili ve kendine güvenen, girişimci bireyler olarak yetişmelerine fırsat tanımak ve onlara 21. yüzyılın gelişen ihtiyaçlarına cevap verebilecek beceriler kazandırmak ve bölgemizdeki meslek liseleri arasında okulumuzu en önde tutmak istiyoruz ki; okulumuzda öğrenme temel ihtiyaç kabul edilsin.",
+      "Misyon": "Biz; Türk Milli Eğitiminin genel ve özel amaçları doğrultusunda;Milli Eğitimin ilkelerine uygun olarak eğitim öğretimi gerçekleştirmek, okulumuzda kamu ve özel sektörün ihtiyaç duyduğu teknik ve ara elemen ihtiyacını ve diğer iş hizmet alanlarında görev alacak veya kendi başına iş yapabilecek ,nitelikli işgücü yetiştirmek ve bununla beraber mesleğinin devamı olan üniversite veya yüksekokullara öğrencilerimizi hazırlamak gayretindeyiz.",
+      "Başarılar": "Son Yıllarda Alınan Ödüller 2006/2007 yılında, Halk Oyunları Final Katılım Belgesi,15-16 yaş 85 kg Grekoromen Grup 1. ve 3.´lüğü, Halk Oyunları İl 3.´lüğü, Bölge 2.´liği 2008/2009 yılında Halk Oyunları Bölge 2.´liği,Proje Tabanlı Beceri Yarışması İl 2.´liği 2009/2010 yılında Halk Oyunları il 3.´lüğü 2010/2011 yılında Proje Tabanlı Beceri Yarışması İl 3.´lüğü, İlçe Futbol 2.´liği,İlçe Voleybol 2.´liği 2011/2012 yılında İlçe Futbol 2.´liği, ilçe Voleybol 2.´liği,Polis Haftası Futbol ilçe 3.´lüğü 2012/2013 yılında Polis Haftası Futbol İlçe 2.´liği",
+      "Saatler": "08:00-12:35 13:20-16:15",
+      "Isınma": "Kaloriferli(Kömürlü)",
+      "Bağlantı": "Yok",
+      "Yabancı Dil": "ingilizce",
+      "Sportif Etkinlikler": "Voleybol Turnuvası, Okullar arası Futbol Turnuvası",
+      "Bilimsel Etkinlikler": "Bilgi Yarışmaları",
+      "Proje Çalışmaları": "TÜBİTAK 4006 BİLİM FUARI",
+      "Öğretim Şekli": "TAM GÜN"
+    },
+    "fiziki": {
+      "Atölye-İşlik": 6,
+      "Toplantı Salonu": 1,
+      "Mesleki Uygulama Labaratuvarı": 5,
+      "Kütüphane": 1
+    },
+    "durum": {
+      "Öğretmen": 73,
+      "Öğrenci": 791,
+      "Derslik": 23,
+      "Kütüphane Kitap Sayısı": 3265
+    },
+    "kurum_kodu": "206275",
+    "konum": {
+      "lat": 37.746563235985,
+      "lng": 39.305678904974
+    },
+    "programlar": {
+      "TÜBİTAK projeleri": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…urnuvası Bilimsel Etkinlikler : Bilgi Yarışmaları Proje Çalışmaları : TÜBİTAK 4006 BİLİM FUARI Telefon - 0000 Belgegeçer - 0 Eposta - Göndermek içi…"
+      }
+    },
+    "sporlar": {
+      "Voleybol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…a Proje Tabanlı Beceri Yarışması İl 3.´lüğü, İlçe Futbol 2.´liği,İlçe Voleybol 2.´liği 2011/2012 yılında İlçe Futbol 2.´liği, ilçe Voleybol 2.´liği,…"
+      },
+      "Futbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…üğü 2010/2011 yılında Proje Tabanlı Beceri Yarışması İl 3.´lüğü, İlçe Futbol 2.´liği,İlçe Voleybol 2.´liği 2011/2012 yılında İlçe Futbol 2.´liği,…"
+      },
+      "Satranç": {
+        "sayfa": "ana sayfa",
+        "kanit": "…alipleri Okulumuzda düzenlenen HEDEF BEŞ Turnuvasında Yusuf Gülsever, Satranç... Devamını Oku > 06-05-2026 Bölümler Arası Münazara Yarışması Okulum…"
+      }
+    },
+    "belgeler": {
+      "Stratejik Planlar": "https://siverekelcabirmtal.meb.k12.tr/meb_iys_dosyalar/63/09/206275/dosyalar/2024_04/02093156_elcabirmeslekiveteknikanadolulisesistratejikplani.doc",
+      "Öfke Yönetimi - Broşür": "https://siverekelcabirmtal.meb.k12.tr/meb_iys_dosyalar/63/09/206275/dosyalar/2021_04/12104525_OFKE_YONETYMY_BROYUR.pdf"
+    },
+    "son_hareket": "2026-11"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Siverek",
+    "okul": "Siverek Anadolu İmam Hatip Lisesi",
+    "host": "siverekaihl",
+    "adres": "https://siverekaihl.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "Kültürel mirası değerlendirebilen, yaşanan hayatı yorumlayabilen, problemlere çözüm üretebilen, bireyler yetiştirmek.",
+      "Misyon": "Öğrencilerimizin zihninde, insana, düşünceye, özgürlüğe, ahlâka ve kültürel mirasa saygıya dayanan bir din öğretimi anlayışının yayılmasına katkıda bulunmak.",
+      "Saatler": "08:00-15:10",
+      "Isınma": "Kalorifer",
+      "Bağlantı": "ADSL",
+      "Yabancı Dil": "İNGİLİZCE-ARAPÇA",
+      "Kontenjan Bilgileri": "40",
+      "Diğer Hususlar": "Okulumuz 2021-2022 Eğitim Öğretim yılından itibaren merkezi sınavla öğrenci almaktadır. Okulumuzda Fen ve Sosyal Bilimler Proje alanı uygulanmaktadır,eğitim öğretim faaliyetlerine proje okulu olarak devam etmektedir.",
+      "Öğretim Şekli": "Tekli Öğretim"
+    },
+    "fiziki": {
+      "Konferans Salonu": 1,
+      "Spor Salonu": 1,
+      "Kimya Laboratuvarı": 1,
+      "Biyoloji Laboratuvarı": 1,
+      "Fizik Laboratuvarı": 1,
+      "BT Sınıfı": 1,
+      "Kütüphane": 1,
+      "Yemekhane": 1
+    },
+    "durum": {
+      "Öğretmen": 19,
+      "Öğrenci": 109,
+      "Derslik": 24,
+      "Kütüphane Kitap Sayısı": 1200
+    },
+    "kurum_kodu": "206309",
+    "konum": {
+      "lat": 37.7155370831488,
+      "lng": 39.27564309142697
+    },
+    "programlar": {},
+    "sporlar": {},
+    "belgeler": {},
+    "son_hareket": "2026-12"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Suruç",
+    "okul": "Suruç Fen Lisesi",
+    "host": "surucfenlisesi",
+    "adres": "https://surucfenlisesi.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Saatler": "Dersler 08.20-15.40 Arasında yapılmaktadır.",
+      "Öğretim Şekli": "NORMAL",
+      "Isınma": "KÖMÜR",
+      "Bağlantı": "Yok",
+      "İl / İlçe Merkezine Uzaklık": "6 KM"
+    },
+    "fiziki": {
+      "Çok Amaçlı Salon": 3,
+      "Kimya Laboratuvarı": 1,
+      "Fizik Laboratuvarı": 1,
+      "Kütüphane": 1,
+      "Yemekhane": 1,
+      "Revir": 1
+    },
+    "durum": {
+      "Öğrenci": 580,
+      "Öğretmen": 36,
+      "Derslik": 32,
+      "Kütüphane Kitap Sayısı": 4080
+    },
+    "kurum_kodu": "757805",
+    "konum": {
+      "lat": 37.03433239086812,
+      "lng": 38.45306834353937
+    },
+    "programlar": {
+      "Okul gazetesi/dergisi": {
+        "sayfa": "ana sayfa",
+        "kanit": "…AKANLIĞI ŞANLIURFA/SURUÇ-Suruç Fen Lisesi Anı Yaşayan Ozanlar Derneği Dergisi Liselerde Bilim Uygulamaları Geleceğin Teknolojileri Paneli Gerçekleş…"
+      }
+    },
+    "sporlar": {},
+    "belgeler": {},
+    "son_hareket": "2026-05"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Viranşehir",
+    "okul": "Viranşehir Anadolu İmam Hatip Lisesi",
+    "host": "viransehirihl",
+    "adres": "https://viransehirihl.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Saatler": "08:00 15:05",
+      "Öğretim Şekli": "Tam Öğretim",
+      "Isınma": "Kalorifer",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İngilizce, Arapça",
+      "Kontenjan Bilgileri": "793",
+      "Taban-Tavan Puan": "180-400",
+      "Sınav Başarı Durumu": "%30",
+      "Yerleştirme Yüzdesi": "%30",
+      "Adres": "YENİŞEHİR MAH. 38 CAD. ŞANLIURFA VIRANŞEHIR ANADOLU İMAM HATIP LISESI BLOK NO 2 PK63700 VİRANŞEHİR / ŞANLIURFA",
+      "Telefon / Faks": "414 511 18 41 (414) 511 1841",
+      "E-Posta": "E-posta göndermek için tıklayınız",
+      "Web Sitesi": "viransehirihl.meb.k12.tr",
+      "Servis Bilgisi": "YOK",
+      "Viranşehir Anadolu İmam Hatip Lisesi": "YENİŞEHİR MAH. 38 CAD. ŞANLIURFA VIRANŞEHIR ANADOLU İMAM HATIP LISESI BLOK NO 2 PK63700 VİRANŞEHİR / ŞANLIURFA"
+    },
+    "fiziki": {
+      "Konferans Salonu": 1,
+      "Spor Salonu": 1,
+      "Kimya Laboratuvarı": 1,
+      "Biyoloji Laboratuvarı": 1,
+      "Fizik Laboratuvarı": 1,
+      "BT Sınıfı": 2,
+      "Kütüphane": 1,
+      "Yemekhane": 1,
+      "Revir": 1
+    },
+    "durum": {
+      "Derslik": 43,
+      "Öğretmen": 44,
+      "Öğrenci": 590
+    },
+    "kurum_kodu": "373329",
+    "konum": {
+      "lat": 37.225086002994,
+      "lng": 39.747196642299
+    },
+    "programlar": {
+      "TÜBİTAK projeleri": {
+        "sayfa": "site haritası",
+        "kanit": "…atip Lisesi 2024-2028 Dönemi Stratejik Planı · KARİYER GÜNLERİ · 4006 TÜBİTAK BİLİM FUARI · SINIFLAR ARASI BİLGİ YARIŞMASI · MARDİN GEZİSİ · sanliu…"
+      }
+    },
+    "sporlar": {
+      "Voleybol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…kinlik ve Projeler Sportif Etkinlikler Futbol,Futsal Tenis,satranç ve Voleybol Turnuvaları,BADMİNTON Bilimsel Etkinlikler TÜBİTAK, BİGEP, HEDEF YKS…"
+      },
+      "Futbol": {
+        "sayfa": "site haritası",
+        "kanit": "…S Kampı Planlandı · HEDEF YKS 2027 - ÇİZELGELERİMİZ · BAŞARILARIMIZ · FUTBOL · MASA TENİSİ · BADMİNTON · KICKBOX · BİLEK GÜREŞİ · KARATE · 2025-20…"
+      },
+      "Satranç": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…desi %30 Etkinlik ve Projeler Sportif Etkinlikler Futbol,Futsal Tenis,satranç ve Voleybol Turnuvaları,BADMİNTON Bilimsel Etkinlikler TÜBİTAK, BİGEP…"
+      },
+      "Masa tenisi": {
+        "sayfa": "site haritası",
+        "kanit": "…lanlandı · HEDEF YKS 2027 - ÇİZELGELERİMİZ · BAŞARILARIMIZ · FUTBOL · MASA TENİSİ · BADMİNTON · KICKBOX · BİLEK GÜREŞİ · KARATE · 2025-2026 MAKARALI YA…"
+      },
+      "Badminton": {
+        "sayfa": "site haritası",
+        "kanit": "…EF YKS 2027 - ÇİZELGELERİMİZ · BAŞARILARIMIZ · FUTBOL · MASA TENİSİ · BADMİNTON · KICKBOX · BİLEK GÜREŞİ · KARATE · 2025-2026 MAKARALI YAY GENÇ ERKEK…"
+      },
+      "Tenis": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…me Yüzdesi %30 Etkinlik ve Projeler Sportif Etkinlikler Futbol,Futsal Tenis,satranç ve Voleybol Turnuvaları,BADMİNTON Bilimsel Etkinlikler TÜBİTA…"
+      },
+      "Güreş": {
+        "sayfa": "site haritası",
+        "kanit": "…· BAŞARILARIMIZ · FUTBOL · MASA TENİSİ · BADMİNTON · KICKBOX · BİLEK GÜREŞİ · KARATE · 2025-2026 MAKARALI YAY GENÇ ERKEKLER İL 3.LÜĞÜ · MAKARALI…"
+      }
+    },
+    "belgeler": {
+      "Viranşehir Anadolu İmam Hatip Lisesi 2024-2028 Dönemi Stratejik Planı": "https://viransehirihl.meb.k12.tr/meb_iys_dosyalar/63/11/373329/dosyalar/2024_05/31150012_viransehiranadoluimamhatiplisesi20242028donemistratejikplani.pdf",
+      "ETKİLİ ZAMAN YÖNETİMİ BROŞÜRÜMÜZ": "https://viransehirihl.meb.k12.tr/icerikler/zaman-yonetimi-brosur_17028524.html"
+    },
+    "son_hareket": "2026-09"
+  },
+  {
+    "il": "Şanlıurfa",
+    "ilce": "Viranşehir",
+    "okul": "Şehit Casım Yılmaz Anadolu Lisesi",
+    "host": "sehitcasimyilmazanadolulisesi",
+    "adres": "https://sehitcasimyilmazanadolulisesi.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Saatler": "08.00-15.05",
+      "Öğretim Şekli": "TEKLİ ÖĞRETİM",
+      "Isınma": "Doğalgaz",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "BİRİNCİ YABANCI DİL İNGİLİZCE, İKİNCİ YABANCI DİL ALMANCA",
+      "Kontenjan Bilgileri": "90",
+      "Yerleşim Yeri": "TOKİ içinde yer almaktadır.",
+      "İl / İlçe Merkezine Uzaklık": "2 Km",
+      "Sportif Etkinlikler": "Voleybol Futbol Futsal Masa Tenisi Badminton Basketbol",
+      "Proje Çalışmaları": "ISO 45001 Teknofest Kitap Okuma Projesi Matematik olimpiyatları Dilimizin Zenginlikleri Projesi ÇEDES Projesi Okulun Kalbi Kütüphaneler Projesi"
+    },
+    "fiziki": {},
+    "durum": {
+      "Öğrenci": 421,
+      "Öğretmen": 39,
+      "Derslik": 32,
+      "Kütüphane Kitap Sayısı": 4142
+    },
+    "kurum_kodu": "767075",
+    "konum": {
+      "lat": 37.210833597114195,
+      "lng": 39.767320113265264
+    },
+    "programlar": {
+      "TÜBİTAK projeleri": {
+        "sayfa": "site haritası",
+        "kanit": "…Önündeki Engeller Sunusu · Otokontrol Sahibi Olmak · STRATEJİK PLAN · Tübitak Kapsamında Bilim Söyleşileri · Yapay Zeka Söyleşisi · Nanoteknoloji S…"
+      },
+      "TEKNOFEST": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…ol Futsal Masa Tenisi Badminton Basketbol Proje Çalışmaları ISO 45001 Teknofest Kitap Okuma Projesi Matematik olimpiyatları Dilimizin Zenginlikleri P…"
+      },
+      "Bilim olimpiyatları": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…n Basketbol Proje Çalışmaları ISO 45001 Teknofest Kitap Okuma Projesi Matematik olimpiyatları Dilimizin Zenginlikleri Projesi ÇEDES Projesi Okulun Kalbi Kütüph…"
+      }
+    },
+    "sporlar": {
+      "Basketbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…eler Sportif Etkinlikler Voleybol Futbol Futsal Masa Tenisi Badminton Basketbol Proje Çalışmaları ISO 45001 Teknofest Kitap Okuma Projesi Matematik o…"
+      },
+      "Voleybol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…MANCA Kontenjan Bilgileri 90 Etkinlik ve Projeler Sportif Etkinlikler Voleybol Futbol Futsal Masa Tenisi Badminton Basketbol Proje Çalışmaları ISO 4…"
+      },
+      "Futbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…tenjan Bilgileri 90 Etkinlik ve Projeler Sportif Etkinlikler Voleybol Futbol Futsal Masa Tenisi Badminton Basketbol Proje Çalışmaları ISO 45001 Te…"
+      },
+      "Hentbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…(2023/2024) Kick Light Turnuvası, Şanlıurfa İl Birinciliği(2023/2024) Hentbol Turnuvası, Şanlıurfa İl Üçüncülüğü(2023/2024) Dilimizin Zenginlikleri…"
+      },
+      "Masa tenisi": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…ri 90 Etkinlik ve Projeler Sportif Etkinlikler Voleybol Futbol Futsal Masa Tenisi Badminton Basketbol Proje Çalışmaları ISO 45001 Teknofest Kitap Okuma…"
+      },
+      "Badminton": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…ik ve Projeler Sportif Etkinlikler Voleybol Futbol Futsal Masa Tenisi Badminton Basketbol Proje Çalışmaları ISO 45001 Teknofest Kitap Okuma Projesi M…"
+      },
+      "Güreş": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…li Tematik Bilgi Yarışmaları Tarih Dalında İkincilik(2022/2023) Bilek Güreşi Turnuvası, Şanlıurfa İl Birinciliği (2023/2024) Bilek Güreşi Turnuva…"
+      }
+    },
+    "belgeler": {
+      "BİGEP Tanıtım Broşürümüz": "https://sehitcasimyilmazanadolulisesi.meb.k12.tr/icerikler/bigep-tanitim-brosuru_14937006.html",
+      "2024 YKS Yerleştirme Sonuçlarına Göre Bölümlere Göre En Yüksek-En Düşük Netler": "https://sehitcasimyilmazanadolulisesi.meb.k12.tr/meb_iys_dosyalar/63/11/767075/dosyalar/2025_03/14140654_2024yks.pdf",
+      "STRATEJİK PLAN": "https://sehitcasimyilmazanadolulisesi.meb.k12.tr/meb_iys_dosyalar/63/11/767075/dosyalar/2024_05/30123707_stratejikplan30.04.20241.pdf"
+    },
+    "son_hareket": "2026-12"
+  },
+  {
+    "il": "Şırnak",
+    "ilce": "Cizre",
+    "okul": "Cizre Fen Lisesi",
+    "host": "cizrefenlisesi",
+    "adres": "https://cizrefenlisesi.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "Kendi kültürel değerlerine sahip, evrensel bilime katkı sağlayan, dünya standartlarını belirleyen bilim adamları ve akademisyenlerin yetiştirildiği bir temel eğitim yuvasını hedefliyoruz.",
+      "Misyon": "Biz, öğrencilerimizin zekâlarını; çalışma ve öz güvenleri ile bütünleştirerek üst düzey bir başarıya ulaşmalarını, merak eden, araştıran, bireysel yeteneklerini geliştiren, yapıcı eleştiri kültürünün oluşmasını sağlayacak ortamı hazırlamak için varız.",
+      "Saatler": "08.00-14.50",
+      "Isınma": "Kalorifer",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İngilizce - Almanca",
+      "Sportif Etkinlikler": "Çeşitli müsabakalarda yerel, ulusal ve uluslararası dereceler alınmıştır.",
+      "Yurtdışı Proje Faaliyetleri": "2014'te Genç Mucitler Proje Olimpiyatı'nda dünya ikinciliği, 2019'da Tunus'ta düzenlenen I-FEST proje yarışmasında dünya ikinciliği.",
+      "Kontenjan Bilgileri": "90",
+      "Diğer Hususlar": "Kitap Sayısı:3150",
+      "Öğretim Şekli": "Tam gün"
+    },
+    "fiziki": {
+      "Konferans Salonu": 1,
+      "Spor Salonu": 2,
+      "Kimya Laboratuvarı": 1,
+      "Biyoloji Laboratuvarı": 1,
+      "BT Sınıfı": 1,
+      "Müzik Sınıfı": 1,
+      "Kütüphane": 1,
+      "Yemekhane": 3,
+      "Revir": 1
+    },
+    "durum": {
+      "Öğretmen": 27,
+      "Öğrenci": 350,
+      "Derslik": 16,
+      "Kütüphane Kitap Sayısı": 3150
+    },
+    "kurum_kodu": "965130",
+    "konum": {
+      "lat": 37.33705696027747,
+      "lng": 42.20274290217891
+    },
+    "programlar": {
+      "TEKNOFEST": {
+        "sayfa": "ana sayfa",
+        "kanit": "…CİZRE FEN LİSESİ’NDEN GENÇ BİR YAZAR: SUKEYNA BİLEN! Kaymakamımızdan TEKNOFEST Başarımıza Tebrik 2026 YKS YERLEŞTİRME SONUÇLARIMIZ Derslik Sayısı 16…"
+      }
+    },
+    "sporlar": {
+      "Basketbol": {
+        "sayfa": "site haritası",
+        "kanit": "…GELİR -GİDER TABLOSU · 2024 OKUL AİLE BİRLİĞİ GELİR -GİDER TABLOSU · Basketbol Turnuvası 2012 · Proje Yarışması 2013 · e-Posta Göndermek İçin Tıklay…"
+      }
+    },
+    "belgeler": {
+      "Meslek Seçimi Veli Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/08211135_mesleksecimivelibrosuru_page00011.pdf",
+      "Otokontrol-Öğretmen Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/08211135_adsiztasarim71.pdf",
+      "Otokontrol-Veli Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/08211134_rehberlikservisi11.pdf",
+      "Meslek İle İlgi, Yetenek, Değerler İlişkisi Öğretmen Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/11161355_29115136_meslekteilgidegeryetenekvekisiselozellikiliskisiogretmen.pdf",
+      "Şiddeti Önleme-Öğretmen Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/11161355_siddetionlemeogretmenbrosuru.pdf.pdf",
+      "Sınır Koyma-Öğretmen Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/11161354_19094935_sinirkoymaogretmenbrosurukopya.pdf",
+      "Sosyal Beceriler-Veli Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/11161354_20161318_sosyalbecerilervelibrosuru.pdf",
+      "Sosyal Beceriler-Öğretmen Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/11161353_26104954_sosyalbecerilerogretmenbrosuru.pdf",
+      "Sınır Koyma-Veli Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/11161352_sinirkoymalisevelibrosuru.pdf",
+      "Şiddeti Önleme-Veli Broşürü": "https://cizrefenlisesi.meb.k12.tr/meb_iys_dosyalar/73/03/965130/dosyalar/2025_05/11161351_siddetionlemevelibrosuru.pdf"
+    },
+    "son_hareket": "2026-12"
+  },
+  {
+    "il": "Şırnak",
+    "ilce": "Merkez",
+    "okul": "Şehri Nuh Anadolu İmam Hatip Lisesi",
+    "host": "sehrinuhaihl",
+    "adres": "https://sehrinuhaihl.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "Vizyonumuz Türkiye’ye öncü, dünyaya örnek. Tüm öğrencilerimizi akademik sosyal ve kültürel açılardan önder bireyler olarak yetiştirerek Türkiye’ye öncü, dünyaya örnek bir eğitim kurumu olmak.",
+      "Misyon": "Misyonumuz Okulumuz Şehri Nuh AIHL´nin misyonu,öğrencilerimizin açık fikirli, gelişim ve değişimi önceleyen, etik kurallar çerçevesinde topluma örnek ve insanlığa yararlı olan, liderlik vasıflarına sahip ve gerektiğinde risk almayı bilen bireyler olmalarını sağlamaktır.",
+      "Pansiyon Bilgileri": "Yok",
+      "Saatler": "08:00-15:30",
+      "Isınma": "Kalorifer-Kömür",
+      "Bağlantı": "Yok",
+      "Yabancı Dil": "Arapça-İngilizce",
+      "Servis Bilgisi": "Köylerde oturan öğrencilerimiz için taşımalı eğitim kapsamında servisler mevcuttur.",
+      "Sportif Etkinlikler": "Okulumuzda futbol ve basketbol sahaları mevcuttur.",
+      "Öğretim Şekli": "Tam Gün"
+    },
+    "fiziki": {
+      "Konferans Salonu": 1,
+      "Toplantı Salonu": 1,
+      "Çok Amaçlı Salon": 5,
+      "Fen Laboratuvarı": 1,
+      "Kütüphane": 1,
+      "Yemekhane": 1
+    },
+    "durum": {
+      "Öğretmen": 26,
+      "Öğrenci": 234,
+      "Derslik": 16,
+      "Kütüphane Kitap Sayısı": 5113
+    },
+    "kurum_kodu": "764455",
+    "konum": {
+      "lat": 37.50966109181344,
+      "lng": 42.458215586399774
+    },
+    "programlar": {},
+    "sporlar": {
+      "Basketbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…mında servisler mevcuttur. Sportif Etkinlikler : Okulumuzda futbol ve basketbol sahaları mevcuttur. Bilimsel Etkinlikler : Proje Çalışmaları : Telefo…"
+      },
+      "Voleybol": {
+        "sayfa": "ana sayfa",
+        "kanit": "…SINDA FUTBOL TURNUVASI YAPILDI 30-05-2026 KIZ ÖĞRENCİLERİMİZ ARASINDA VOLEYBOL TURNUVASI 30-05-2026 OKULUMUZDA 19 MAYIS KUTLAMASI 30-05-2026 ŞIRNAKT…"
+      },
+      "Futbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…itim kapsamında servisler mevcuttur. Sportif Etkinlikler : Okulumuzda futbol ve basketbol sahaları mevcuttur. Bilimsel Etkinlikler : Proje Çalışma…"
+      }
+    },
+    "belgeler": {
+      "VERİMLİ DERS ÇALIŞMA TEKNİKLERİ VELİ BİLGİLENDİRME BROŞÜRÜ": "https://sehrinuhaihl.meb.k12.tr/meb_iys_dosyalar/73/01/764455/dosyalar/2024_10/31112440_verimli_ders_calisma_veli_brosuru.docx",
+      "SOSYAL BECERİLER VELİ BİLGİLENDİRME BROŞÜRÜ": "https://sehrinuhaihl.meb.k12.tr/meb_iys_dosyalar/73/01/764455/dosyalar/2025_05/12093152_sosyalbec.veli.pdf",
+      "SINIR KOYMA VELİ BİLGİLENDİRME BROŞÜRÜ": "https://sehrinuhaihl.meb.k12.tr/meb_iys_dosyalar/73/01/764455/dosyalar/2025_05/12092754_sinirkoymaebeveynbrosuru.pdf",
+      "ALAN SEÇİMİ VELİ BİLGİLENDİRME BROŞÜRÜ": "https://sehrinuhaihl.meb.k12.tr/meb_iys_dosyalar/73/01/764455/dosyalar/2025_05/12094338_alansecimivelibrosuru.docx",
+      "YKS 2026 BİLGİLENDİRME BROŞÜRÜ": "https://sehrinuhaihl.meb.k12.tr/meb_iys_dosyalar/73/01/764455/dosyalar/2025_12/6954f7d7ad601559987871_Bej_ve_Mavi_Cizim_K%C4%B1rtasiye_ve_Kitabevi_Tan%C4%B1t%C4%B1m_Brosuru.pdf"
+    },
+    "son_hareket": "2026-05"
+  },
+  {
+    "il": "Şırnak",
+    "ilce": "Merkez",
+    "okul": "Şırnak Anadolu Lisesi",
+    "host": "sirnakanadolulisesi",
+    "adres": "https://sirnakanadolulisesi.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "Daima daha iyisini hedefleyen, çağdaş tüm eğitim olanaklarını kullanma gayretinde olan okulumuz; aile, öğrenci ve okul bileşenlerinin maksimum düzeyde aktifleştirilmesiyle başarıyı yakalayacağına inanarak, daima aktif ve ilerici bir anlayışı benimser.",
+      "Misyon": "Kendisiyle, toplumla ve doğayla barışık, Atatürk ilke ve inkılaplarına bağlı, çağdaş ve ilerici bir dünya görüşüne sahip bireyler olma yolunda yüksek öğrenime hazırlanan bireyler yetiştirirken öğretmen ve okul personelinin de mutlu bir iş hayatına kavuşmalarını sağlamak.",
+      "Saatler": "DERS BAŞLAMA: 07:55 DERS BİTİMİ : 15:30",
+      "Isınma": "DOĞALGAZ",
+      "Bağlantı": "Yok",
+      "Yabancı Dil": "İNGİLİZCE",
+      "Öğretim Şekli": "TEKLİ ÖĞRETİM"
+    },
+    "fiziki": {
+      "Konferans Salonu": 1,
+      "Toplantı Salonu": 1,
+      "Çok Amaçlı Salon": 1,
+      "Kimya Laboratuvarı": 1,
+      "Fizik Laboratuvarı": 1,
+      "Müzik Sınıfı": 1,
+      "Kütüphane": 1,
+      "Yemekhane": 1
+    },
+    "durum": {
+      "Öğretmen": 40,
+      "Öğrenci": 467,
+      "Derslik": 24,
+      "Kütüphane Kitap Sayısı": 6200
+    },
+    "kurum_kodu": "300900",
+    "konum": {
+      "lat": 37.51130737481466,
+      "lng": 42.45916208400263
+    },
+    "programlar": {
+      "Robotik": {
+        "sayfa": "ana sayfa",
+        "kanit": "…umuz geleneksel Pilav Günü ve Bilim Şenliği büyük bir... ŞAL RoboRage Robotik takımımızdan Sayın Valimiz Birol... Okulumuz Tiyatro Topluluğundan Mu…"
+      }
+    },
+    "sporlar": {},
+    "belgeler": {},
+    "son_hareket": "2026-06"
+  },
+  {
+    "il": "Şırnak",
+    "ilce": "Merkez",
+    "okul": "Şırnak Mesleki ve Teknik Anadolu Lisesi",
+    "host": "sirnakmtal",
+    "adres": "https://sirnakmtal.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Başarılar": "Futsalda il üçüncülüğü Güreş müsabakasında il birinciliği",
+      "Saatler": "08:00 - 15:40",
+      "Isınma": "Kalorifer",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İNGİLİZCE",
+      "Telefon": "04862163557",
+      "Faks": "(486) 216 3558",
+      "Adres": "Gündoğdu mahallesi 21. cadde Tekser Lojmanları Yanı Okulumuz şehir merkezindedir.",
+      "Web": "sirnakmtal.meb.k12.tr",
+      "E-Posta": "E-posta gönder"
+    },
+    "fiziki": {
+      "Çok Amaçlı Salon": 1,
+      "Spor Salonu": 1,
+      "BT Sınıfı": 3,
+      "Kütüphane": 1,
+      "Yemekhane": 1
+    },
+    "durum": {
+      "Derslik": 34,
+      "Öğretmen": 65,
+      "Öğrenci": 693
+    },
+    "kurum_kodu": "278094",
+    "konum": {
+      "lat": 37.51122824263155,
+      "lng": 42.457375732798724
+    },
+    "programlar": {},
+    "sporlar": {
+      "Futbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…okula bağlılık duygusu gelişmiş öğrenciler yetiştirmektir. Başarılar Futsalda il üçüncülüğü Güreş müsabakasında il birinciliği Saatler 08:00 - 15…"
+      },
+      "Güreş": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…gelişmiş öğrenciler yetiştirmektir. Başarılar Futsalda il üçüncülüğü Güreş müsabakasında il birinciliği Saatler 08:00 - 15:40 Isınma Kalorifer B…"
+      }
+    },
+    "belgeler": {},
+    "son_hareket": "2019-03"
+  },
+  {
+    "il": "Şırnak",
+    "ilce": "Silopi",
+    "okul": "Senan İdin Fen Lisesi",
+    "host": "senanidinfenlisesi",
+    "adres": "https://senanidinfenlisesi.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "-Her yeni düşünce bir uygarlığın; her eğitimli insan çağdaş ve güçlü bir Türkiye´nin müjdesicidir. Geleceğin Türkiyesini güneş gibi aydınlatmak, yıldızlar kadar yükseltmek ve çağdaş uygarlık düzeyinin üstüne çıkarmak. bilimin ışığında yürümek için el ele vermek. -Milli eğitimimizin temel amaçları doğrultusunda milli ve manevi değerlerimize bağlı, aydın fikirli, çağdaş düşünceli sorumluluk duygusu gelişmiş, kendine güvenen 21. yüzyılın gelişen ihtiyaçlarına, ülkemizin ihtiyaç duyduğu alanlarda yetişmek üzere yüksek öğretime öğrenci yetiştirmek için varız..",
+      "Misyon": "-Öğrencilerin bireysel farklılıklarını gözeterek bilgili, becerikli ve kendine güvenen bireyler olarak yetişmelerine fırsat tanımak, -Öğrencilerin toplumun ve teknolojinin gereklerine uygun yetişmelerini sağlamak, -Üreten, erdemli, yardımsever, yapıcı, insancıl, aldığı eğitimle kendi yeteneklerini kullanarak yaşamla ilgili tüm sorunları çözebilecek, özgürlüğünün, onurunun, kişiliğinin bilincinde olan öğrenciler yetiştirmek..",
+      "Saatler": "08:30 - 15:40",
+      "Isınma": "Doğalgaz",
+      "Bağlantı": "Fatih Projesi Fiber İnternet",
+      "Yabancı Dil": "İngilizce ve Almanca",
+      "Taban-Tavan Puan Bilgileri": "353.825-437",
+      "Kontenjan Bilgileri": "9.sınıflar için 90",
+      "Diğer Hususlar": "pansiyonumuz hizmete açılmıştır.",
+      "Öğretim Şekli": "Tekli Öğretim"
+    },
+    "fiziki": {
+      "Çok Amaçlı Salon": 1,
+      "Kimya Laboratuvarı": 1,
+      "Kütüphane": 1
+    },
+    "durum": {
+      "Öğretmen": 28,
+      "Öğrenci": 257,
+      "Derslik": 8,
+      "Kütüphane Kitap Sayısı": 2750
+    },
+    "kurum_kodu": "965194",
+    "konum": {
+      "lat": 37.255190321974,
+      "lng": 42.451671344776
+    },
+    "programlar": {},
+    "sporlar": {},
+    "belgeler": {},
+    "son_hareket": "2026-12"
+  },
+  {
+    "il": "Şırnak",
+    "ilce": "Uludere",
+    "okul": "Hilal Anadolu İmam Hatip Lisesi",
+    "host": "hilalaihl73",
+    "adres": "https://hilalaihl73.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Vizyon": "ÜLKEMİZİN GELECEĞİNDE SÖZ SAHİBİ OLAN ,ULUSLARARASI PROJELERDE YER ALARAK YÜZYILIN BİLGİ TOPLUMUNU HEDEFLEYEN , ULUSAL VE ULUSLARARASI EĞİTİM DÜNYASIYLA BAĞINI KUVVETLENDİREN,BAŞARILARIYLA EĞİTİMDE FARK YARATAN ÖNCÜ OKUL OLMAK",
+      "Misyon": "TÜRKİYE CUMHURİYETİ VATANDAŞI OLMAKTAN GURUR DUYAN, MİLLİ VE EVRENSEL DEĞERLERİ ÖZÜMSEMİŞ, İNSAN HAKLARINA VE ÇEVREYE SAYGILI, ÜRETKEN, GİRİMŞİ, ÖZGÜVENİ YERİNDE VE ÇAĞDAŞ BİREYLER YETİŞTİRMEK.",
+      "Saatler": "08:00-15:20",
+      "Isınma": "KALORİFER",
+      "Bağlantı": "Yok",
+      "Yabancı Dil": "İNGİLİZCE , ARAPÇA",
+      "Lojman": "1 - OKULUMUZUN LOJMANINDA 20 DAİRE BULUNMAKTATIR.",
+      "Sportif Etkinlikler": "BASKETBOL VE VOLEYBOL TAKIMLARIMIZ MEVCUTTUR.",
+      "Proje Çalışmaları": "TUBİTAK PROJELERİ",
+      "Öğretim Şekli": "NORMAL"
+    },
+    "fiziki": {
+      "Konferans Salonu": 1,
+      "Çok Amaçlı Salon": 1,
+      "Mesleki Uygulama Labaratuvarı": 1,
+      "Kimya Laboratuvarı": 1,
+      "Biyoloji Laboratuvarı": 1,
+      "Fizik Laboratuvarı": 1,
+      "BT Sınıfı": 1,
+      "Müzik Sınıfı": 1,
+      "Resim Sınıfı": 1,
+      "Kütüphane": 1,
+      "Yatakhane Koğuşu": 1,
+      "Yemekhane": 1,
+      "Revir": 1
+    },
+    "durum": {
+      "Öğretmen": 28,
+      "Öğrenci": 266,
+      "Derslik": 24,
+      "Kütüphane Kitap Sayısı": 0
+    },
+    "kurum_kodu": "769332",
+    "konum": {
+      "lat": 37.44383459502329,
+      "lng": 42.75802425088864
+    },
+    "programlar": {
+      "eTwinning": {
+        "sayfa": "site haritası",
+        "kanit": "…Dersliklerimiz · Foto Galeri · Kız Öğrenci Pansiyonu · Foto Galeri · e-Twinning · FUTURE BEATS: MUSIC AI PROJECT · e-Twinning · LET'S BUILD THE FUTUR…"
+      },
+      "TÜBİTAK projeleri": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…OL TAKIMLARIMIZ MEVCUTTUR. Bilimsel Etkinlikler : Proje Çalışmaları : TUBİTAK PROJELERİ Telefon - 05535987761 Belgegeçer - 0 Eposta - Göndermek içi…"
+      }
+    },
+    "sporlar": {
+      "Basketbol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…ANINDA 20 DAİRE BULUNMAKTATIR. Servis Bilgisi : Sportif Etkinlikler : BASKETBOL VE VOLEYBOL TAKIMLARIMIZ MEVCUTTUR. Bilimsel Etkinlikler : Proje Çalı…"
+      },
+      "Voleybol": {
+        "sayfa": "okulumuz hakkında",
+        "kanit": "…RE BULUNMAKTATIR. Servis Bilgisi : Sportif Etkinlikler : BASKETBOL VE VOLEYBOL TAKIMLARIMIZ MEVCUTTUR. Bilimsel Etkinlikler : Proje Çalışmaları : TU…"
+      }
+    },
+    "belgeler": {},
+    "son_hareket": "2025-11"
+  },
+  {
+    "il": "Şırnak",
+    "ilce": "İdil",
+    "okul": "İdil Kız Anadolu İmam Hatip Lisesi",
+    "host": "idilkizaihl",
+    "adres": "https://idilkizaihl.meb.k12.tr",
+    "okundu": "2026-12-18",
+    "bilgiler": {
+      "Saatler": "08.10 - 15.50",
+      "Öğretim Şekli": "NORMAL",
+      "Isınma": "KALORİFER",
+      "Bağlantı": "ADSL",
+      "Yabancı Dil": "İNGİLİZCE",
+      "Kontenjan Bilgileri": "--",
+      "Taban-Tavan Puan": "--",
+      "Sınav Başarı Durumu": "--",
+      "Yerleştirme Yüzdesi": "--",
+      "Adres": "Yukarı Mah. Kuvai Milliye Cad. No 13/1 İdil/ŞIRNAK",
+      "Telefon / Faks": "0 486 551 3035 (486) 551 3035",
+      "E-Posta": "E-posta göndermek için tıklayınız",
+      "Web Sitesi": "idilkizaihl.meb.k12.tr",
+      "Servis Bilgisi": "--",
+      "İdil Kız Anadolu İmam Hatip Lisesi": "Yukarı Mah. Kuvai Milliye Cad. No 13/1 İdil/ŞIRNAK"
+    },
+    "fiziki": {
+      "Konferans Salonu": 1,
+      "Kütüphane": 1
+    },
+    "durum": {
+      "Derslik": 18,
+      "Öğretmen": 21,
+      "Öğrenci": 249
+    },
+    "kurum_kodu": "758836",
+    "konum": {
+      "lat": 37.338878746658516,
+      "lng": 41.88708701237617
+    },
+    "programlar": {},
+    "sporlar": {},
+    "belgeler": {},
+    "son_hareket": "2026-10"
   }
 ]
