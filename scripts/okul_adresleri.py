@@ -126,6 +126,36 @@ def adaylar(il: str, ilce: str, okul: str, ek: bool = True) -> list[str]:
     return [s for i, s in enumerate(sonuc) if 5 <= len(s) <= 63 and s not in sonuc[:i]]
 
 
+def adaylar3(il: str, ilce: str, okul: str) -> list[str]:
+    """Üçüncü tur: kısa baş harfler (iafl, ifl) ve "kelime + lisesi/anadolu" (sabancilisesi,
+    besiktasanadolu). Kısa adresler başka okula gidebilir; bunu dogrula() eler."""
+    il_a, ilce_a = ascii_ad(il), ascii_ad(ilce)
+    bh = bas_harfler(okul)
+    sonuc = [bh, bh + "l" if not bh.endswith("l") else bh]
+    govde = okul
+    for uzun, _ in TUR_KISA:
+        if okul.endswith(uzun):
+            govde = okul[: -len(uzun)].strip()
+            break
+    tur = okul[len(govde):].strip()
+    tur_k = {"Anadolu Lisesi": ["anadolu", "al", "lisesi", "anadolulisesi"],
+             "Fen Lisesi": ["fen", "fenlisesi", "fl"],
+             "Anadolu İmam Hatip Lisesi": ["aihl", "ihl", "imamhatip"],
+             "Sosyal Bilimler Lisesi": ["sbl", "sosyal"],
+             "Mesleki ve Teknik Anadolu Lisesi": ["mtal", "meslek"],
+             "Lisesi": ["lisesi"]}.get(tur, ["lisesi"])
+    sozcukler = [ascii_ad(w) for w in re.split(r"[\s.\-]+", govde) if ascii_ad(w)]
+    ayirt = [w for w in sozcukler if w not in (il_a, ilce_a, "sehit", "prof", "dr", "kiz", "erkek")]
+    if govde:
+        sonuc.append(bas_harfler(govde) + bas_harfler(tur))
+    for w in ayirt + ([ilce_a] if ilce_a != "merkez" else []) + [il_a]:
+        sonuc += [w + k for k in tur_k]
+    if len(ayirt) >= 2:
+        sonuc += [ayirt[-2] + ayirt[-1] + k for k in tur_k[:2]]
+        sonuc += [ayirt[0] + ayirt[1] + k for k in tur_k[:2]]
+    return [x for i, x in enumerate(sonuc) if 3 <= len(x) <= 63 and x not in sonuc[:i]]
+
+
 def okul_kaydi_var(kayit: dict, o: tuple) -> bool:
     return o in kayit and kayit[o]["durum"] == "bulunamadı"
 
@@ -190,6 +220,7 @@ def main() -> None:
     ap.add_argument("--il")
     ap.add_argument("--en-fazla", type=int)
     ap.add_argument("--yeniden", action="store_true", help="'bulunamadı' olanları tekrar dene")
+    ap.add_argument("--tur3", action="store_true", help="'bulunamadı' olanlara yalnızca 3. tur kurallarını dene")
     ap.add_argument("--parca", help="işi bölmek için: 0/2 ve 1/2 iki ayrı işlemde (ayrı --cikti ile)")
     ap.add_argument("--cikti", default=str(KOK / "veri" / "okul-adresleri.csv"))
     a = ap.parse_args()
@@ -217,13 +248,18 @@ def main() -> None:
     yapilacak = [
         o for o in okullar
         if (not a.il or o[0] == a.il)
-        and (o not in kayit or (a.yeniden and kayit[o]["durum"] == "bulunamadı"))
+        and (o not in kayit or ((a.yeniden or a.tur3) and kayit[o]["durum"] == "bulunamadı"))
     ][: a.en_fazla]
     print(f"{len(yapilacak)} okul denenecek ({len(kayit)} okul daha önce yapılmış).")
     for i, (il, ilce, okul) in enumerate(yapilacak, 1):
         sonuc = {"il": il, "ilce": ilce, "okul": okul, "host": "", "kurum_kodu": "", "durum": "bulunamadı"}
         eski = set(adaylar(il, ilce, okul, ek=False)) if a.yeniden and okul_kaydi_var(kayit, (il, ilce, okul)) else set()
-        for h in [h for h in adaylar(il, ilce, okul) if h not in eski]:
+        if a.tur3:
+            onceki = set(adaylar(il, ilce, okul))
+            denenecek = [h for h in adaylar3(il, ilce, okul) if h not in onceki]
+        else:
+            denenecek = [h for h in adaylar(il, ilce, okul) if h not in eski]
+        for h in denenecek:
             var = adres_var(h)
             time.sleep(HIZLI)
             if not var:
