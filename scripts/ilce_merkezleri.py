@@ -6,7 +6,7 @@ Kullanım:
     python3 scripts/ilce_merkezleri.py ILCELER.json
       ILCELER.json: [{"id", "ad", "lat", "lng", "iller": {"ad"}}]  (ilceler tablosunun dökümü)
 
-Yalnızca konumu boş ilçeler sorulur. "Merkez" ilçe için ilin kendisi (şehir) aranır.
+Yalnızca konumu boş ilçeler sorulur. "Merkez" ilçe için ilin şehir merkezi aranır (ilin geniş idari bölgesi kabul edilmez).
 Bir sonuç ancak Türkiye'deki bir yerleşim ya da idari bölgeyse ve il adresinde geçiyorsa kabul edilir.
 
 Nominatim kuralları: saniyede en fazla 1 istek, uygulamayı tanıtan User-Agent, sonuçlar saklanır.
@@ -36,6 +36,8 @@ def uygun(r: dict, il: str, ilce: str) -> bool:
     if r.get("type") not in YERLESIM | {"administrative"}:
         return False
     adres = " ".join(ascii_(str(v)) for v in (r.get("address") or {}).values())
+    if ilce == "Merkez" and (r.get("addresstype") or r.get("type")) not in ("city", "town"):
+        return False  # ilin kendisi (geniş bölge) değil, şehrin merkezi isteniyor
     hedef = ascii_(il if ilce == "Merkez" else ilce)
     return f" {ascii_(il)} " in f" {adres} " and hedef in ascii_(r.get("display_name", ""))
 
@@ -61,7 +63,7 @@ def main() -> None:
     print(f"{len(yapilacak)} ilçe sorulacak.", flush=True)
     for n, i in enumerate(yapilacak, 1):
         il, ilce = i["iller"]["ad"], i["ad"]
-        sorular = [il] if ilce == "Merkez" else [f"{ilce}, {il}", f"{ilce} ilçesi, {il}"]
+        sorular = [f"{il} şehir merkezi", f"{il}, {il}", il] if ilce == "Merkez" else [f"{ilce}, {il}", f"{ilce} ilçesi, {il}"]
         sonuc = {"id": str(i["id"]), "il": il, "ilce": ilce, "lat": "", "lng": "", "osm_ad": "", "durum": "bulunamadı"}
         for q in sorular:
             for r in ara(q, onbellek):
