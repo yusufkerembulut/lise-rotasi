@@ -180,7 +180,18 @@ a.ks-git{width:100%;justify-content:center;margin-bottom:8px;background:var(--co
 .ks-t td.ks-iyi,.ks-iyi{color:var(--ok);font-weight:700}
 .ks-t td.ks-iyi{background:color-mix(in srgb,var(--ok) 10%,transparent)}
 .ks-t tr:last-child th,.ks-t tr:last-child td{border-bottom:0}
-@media(max-width:700px){.ks-t thead{display:table-header-group}.ks-t{display:table}.ks-t tbody{display:table-row-group}.ks-t tbody tr{display:table-row}.ks-t td,.ks-t th{display:table-cell}}
+/* Telefonda: satır adı tam genişlikte üstte, okulların değerleri altında yan yana (yatay kaydırmaya gerek kalmasın). */
+@media(max-width:700px){
+  .ks-t{display:block;min-width:calc(var(--n,2) * 112px)}
+  .ks-t thead,.ks-t tbody{display:block}
+  .ks-t tr,.ks-t tbody tr{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:0;padding:0}
+  .ks-t thead td:first-child{display:none}
+  .ks-t thead th{width:auto;min-width:0;max-width:none;padding:10px 8px}
+  .ks-t tbody th{grid-column:1/-1;justify-self:start;position:sticky;left:0;max-width:calc(100vw - 72px);white-space:normal;padding:10px 8px 2px;border-bottom:0;background:none}
+  .ks-t td{display:block;padding:2px 8px 10px;font-size:14px;overflow-wrap:anywhere}
+  .ks-t td,.ks-t th{border-bottom:1px solid var(--line)}
+  .ks-t tbody th{border-bottom:0}
+}
 
 /* Olanaklar (okulun kendi MEB sitesinden) */
 .ol-kutu{grid-column:1/-1}

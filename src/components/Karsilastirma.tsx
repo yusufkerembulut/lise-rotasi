@@ -253,7 +253,7 @@ function YanYana({ okullar, b }: { okullar: KarsiOkul[]; b: Baglam }) {
 
   return (
     <div className="ks-kay" tabIndex={0} role="region" aria-label="Okulların yan yana karşılaştırması">
-      <table className="ks-t">
+      <table className="ks-t" style={{ "--n": okullar.length } as React.CSSProperties}>
         <thead>
           <tr>
             <td />
