@@ -55,7 +55,7 @@ export function tarayiciKonumuIste(): Promise<KonumSonucu> {
             h.code === h.PERMISSION_DENIED
               ? "Konum izni kapalı. Adres çubuğunun solundaki simgeye (kilit ya da ayar) tıkla, Konum'u \"İzin ver\" yap ve sayfayı yenile."
               : h.code === h.TIMEOUT
-                ? "Konum zamanında gelmedi, bir kez daha dene."
+                ? "Bilgisayarın konumunu bulamadı. Windows'ta Ayarlar → Gizlilik ve güvenlik → Konum → Açık olmalı; bilgisayar kabloyla bağlıysa (Wi-Fi yoksa) konum çoğu zaman bulunamaz."
                 : "Bilgisayarının konum hizmeti kapalı olabilir. Windows: Ayarlar → Gizlilik ve güvenlik → Konum → Açık. Mac: Sistem Ayarları → Gizlilik ve Güvenlik → Konum Servisleri → tarayıcını aç.",
         }),
       { timeout: 20000, maximumAge: 10 * 60 * 1000 },
