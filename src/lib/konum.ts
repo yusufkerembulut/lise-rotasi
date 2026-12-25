@@ -1,40 +1,34 @@
 "use client";
 /**
- * Kullanıcının ev konumu. Yalnızca bu tarayıcıda (localStorage) saklanır, sunucuya gönderilmez.
+ * Kullanıcının ev konumu. Yalnızca tarayıcıda durur (bkz. depo.ts), sunucuya gönderilmez.
  * Önce tarayıcının gerçek konum izni denenir; izin yoksa il/ilçe merkezi seçilir.
  */
-import { useCallback, useSyncExternalStore } from "react";
-import type { Konum } from "./tercih";
+import { DEPO, depoYaz, useDepo } from "./depo";
+import { kusUcusu, type Konum } from "./tercih";
 
-const ANAHTAR = "lgs_konum";
-const OLAY = "lgs-konum-degisti";
+export const konumKaydet = (k: Konum | null) => depoYaz(DEPO.konum, k);
 
-function oku(): string | null {
-  try {
-    return localStorage.getItem(ANAHTAR);
-  } catch {
-    return null;
+export type Yer = { lat: number; lng: number; il: string; ilce: string };
+
+/**
+ * Konumun hangi ilçede olduğunu tahmin eder: en yakın 5 noktanın (okul ya da ilçe merkezi)
+ * uzaklıkla ağırlıklı oyu. İlçe sınırında yanılabilir; kullanıcı elle değiştirebilir.
+ */
+export function ilceTahmin(k: { lat: number; lng: number }, yerler: Yer[]): { il: string; ilce: string } | null {
+  const yakin = yerler.map((y) => ({ y, d: kusUcusu(k, y) })).sort((a, b) => a.d - b.d).slice(0, 5);
+  if (!yakin.length || yakin[0].d > 60) return null; // Türkiye dışında ya da çok uzak
+  const oy = new Map<string, { y: Yer; p: number }>();
+  for (const { y, d } of yakin) {
+    const a = `${y.il}|${y.ilce}`;
+    const e = oy.get(a) ?? { y, p: 0 };
+    e.p += 1 / (d + 0.3);
+    oy.set(a, e);
   }
+  const { y } = [...oy.values()].sort((a, b) => b.p - a.p)[0];
+  return { il: y.il, ilce: y.ilce };
 }
 
-function abone(geri: () => void) {
-  window.addEventListener(OLAY, geri);
-  window.addEventListener("storage", geri);
-  return () => {
-    window.removeEventListener(OLAY, geri);
-    window.removeEventListener("storage", geri);
-  };
-}
-
-export function konumKaydet(k: Konum | null) {
-  try {
-    if (k) localStorage.setItem(ANAHTAR, JSON.stringify(k));
-    else localStorage.removeItem(ANAHTAR);
-  } catch {}
-  window.dispatchEvent(new Event(OLAY));
-}
-
-export type KonumSonucu = { tamam: true } | { tamam: false; mesaj: string };
+export type KonumSonucu = { tamam: true; konum: Konum } | { tamam: false; mesaj: string };
 
 /** Tarayıcıdan gerçek konumu ister. HTTPS (ya da localhost) gerekir. */
 export function tarayiciKonumuIste(): Promise<KonumSonucu> {
@@ -45,8 +39,9 @@ export function tarayiciKonumuIste(): Promise<KonumSonucu> {
     }
     navigator.geolocation.getCurrentPosition(
       (p) => {
-        konumKaydet({ lat: p.coords.latitude, lng: p.coords.longitude, ad: "Konumun" });
-        coz({ tamam: true });
+        const konum = { lat: p.coords.latitude, lng: p.coords.longitude, ad: "Konumun" };
+        konumKaydet(konum);
+        coz({ tamam: true, konum });
       },
       (h) =>
         coz({
@@ -63,13 +58,4 @@ export function tarayiciKonumuIste(): Promise<KonumSonucu> {
   });
 }
 
-export function useKonum(): [Konum | null, (k: Konum | null) => void] {
-  const ham = useSyncExternalStore(abone, oku, () => null);
-  let konum: Konum | null = null;
-  if (ham) {
-    try {
-      konum = JSON.parse(ham) as Konum;
-    } catch {}
-  }
-  return [konum, useCallback(konumKaydet, [])];
-}
+export const useKonum = () => useDepo<Konum | null>(DEPO.konum, null);

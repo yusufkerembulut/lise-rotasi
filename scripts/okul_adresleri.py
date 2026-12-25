@@ -217,6 +217,7 @@ def dogrula(host: str, il: str, ilce: str, okul: str) -> tuple[bool, str | None]
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--girdi", default=str(KOK / "veri" / "liseler.csv"), help="il;ilce;okul sütunlu CSV")
     ap.add_argument("--il")
     ap.add_argument("--en-fazla", type=int)
     ap.add_argument("--yeniden", action="store_true", help="'bulunamadı' olanları tekrar dene")
@@ -228,7 +229,7 @@ def main() -> None:
 
     okullar = sorted({
         (r["il"], r["ilce"], r["okul"])
-        for r in csv.DictReader(open(KOK / "veri" / "liseler.csv", encoding="utf-8-sig"), delimiter=";")
+        for r in csv.DictReader(open(a.girdi, encoding="utf-8-sig"), delimiter=";")
     })
     cikti = Path(a.cikti)
     kayit: dict[tuple, dict] = {}

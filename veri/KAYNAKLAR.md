@@ -20,3 +20,8 @@ yayımlanmamıştır; e-Okul tercih ekranında ve Rota Maarif platformunda göst
 - Kaynak, MEB yerleştirme sonuçlarını derleyen üçüncü taraf bir sitedir. Sitede veriyi
   kullanırken kaynak gösterilmeli; mümkünse MEB verisiyle ya da site sahibinden izinle teyit edilmeli.
 - Yenilemek için: `python3 scripts/veri_cek.py --yenile`
+
+## Yetenek sınavıyla öğrenci alan okullar (yetenek-liseleri.csv)
+- MEB "Yetenek Sınavı ile Öğrenci Alan Okullara Başvuru Kılavuzu 2025", EK-23, 24, 25 (okul, alan, pansiyon durumu).
+  2026 kılavuzuna bu ortamdan erişilemedi; yeni kılavuz bulununca dosya güncellenmeli.
+- Erzurum Ülker Gastronomi MTAL: MEB haberi, Ekim 2026.

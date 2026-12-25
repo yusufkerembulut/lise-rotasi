@@ -2,6 +2,7 @@
 /** Tarayıcıdaki oturum: giriş yapılmış mı, görünen ad ne? E-posta hiçbir yerde gösterilmez. */
 import type { User } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
+import { hesabaBagla, hesaptanAyril } from "./depo";
 import { tarayiciIstemcisi } from "./supabase/tarayici";
 
 export { guvenliYol } from "./hesap-yol";
@@ -17,7 +18,11 @@ async function oturumOku(): Promise<Oturum> {
   const db = tarayiciIstemcisi();
   const { data } = await db.auth.getSession();
   const kullanici = data.session?.user;
-  if (!kullanici) return { durum: "yok" };
+  if (!kullanici) {
+    hesaptanAyril(false);
+    return { durum: "yok" };
+  }
+  void hesabaBagla(db, kullanici.id).catch(() => {});
   const p = await db.from("profiller").select("gorunen_ad").eq("id", kullanici.id).maybeSingle();
   return { durum: "var", kullanici, ad: p.data?.gorunen_ad ?? null };
 }

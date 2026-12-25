@@ -64,13 +64,32 @@ export type SiralamaTuru = "puan" | "yuzdelik" | "yildiz" | "kontenjan" | "mesaf
 
 export const SIRALAMALAR: { deger: SiralamaTuru; ad: string }[] = [
   { deger: "puan", ad: "LGS puanı" },
-  { deger: "yuzdelik", ad: "Başarı yüzdesi" },
   { deger: "yildiz", ad: "Yıldız sayısı" },
   { deger: "kontenjan", ad: "Kontenjan" },
   { deger: "mesafe", ad: "Evime yakınlık" },
   { deger: "okul", ad: "Okul adı" },
   { deger: "uygun", ad: "Bana en uygun" },
 ];
+
+/** Yetenek sınavıyla (OBP'nin de katıldığı puanla) öğrenci alan program mı? Merkezî sınav puanı aranmaz. */
+export const yetenekSinavli = (o: Pick<OkulOzet, "program">) => !!o.program?.startsWith("Yetenek sınavı");
+
+/** Filtredeki okul türü. Gastronomi liseleri resmî olarak meslek lisesidir; ayrı bulunabilsin diye ayrılır. */
+export const okulTuru = (o: Pick<OkulOzet, "ad" | "tur">) => (/gastronomi/i.test(o.ad) ? "Gastronomi Lisesi" : o.tur);
+
+/** Alanın filtrede görünen adı: "Bilişim Teknolojileri Alanı (Sınavlı)" -> "Bilişim Teknolojileri" */
+export function alanAdi(o: Pick<OkulOzet, "alan">): string | null {
+  if (!o.alan) return null;
+  const a = o.alan
+    .replace(/\s*\((Sınavlı|Fen Lis\.|Hazırlık[^)]*)\)/gi, "")
+    .replace(/\s+Alanı$/i, "")
+    .trim();
+  if (/^hafızlık/i.test(a)) return "Hafızlık Projesi";
+  if (/^türk müziği/i.test(a)) return "Türk Müziği";
+  if (/^musik[iî]/i.test(a)) return "Musiki Programı";
+  if (/^aihl /i.test(a)) return a.slice(5);
+  return a;
+}
 
 /** Bir sıralama türünün doğal yönü: true = büyükten küçüğe. */
 export const varsayilanAzalan = (s: SiralamaTuru) =>

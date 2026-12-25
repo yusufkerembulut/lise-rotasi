@@ -102,4 +102,19 @@ exception when insufficient_privilege then raise notice 'tamam: giriş yapan kul
 reset role;
 select pg_temp.bekle((select user_id from public.bilgi_bildirimleri where konu='konum') = '11111111-1111-1111-1111-111111111111', 'bildirime gönderen kullanıcı otomatik yazılır');
 
+-- Kullanıcı kayıtları: herkes yalnızca kendininkini görür
+set role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111',false);
+insert into public.kullanici_kayitlari (user_id, veri) values ('11111111-1111-1111-1111-111111111111', '{"tercihler":["A"]}')
+  on conflict (user_id) do update set veri = excluded.veri;
+select pg_temp.bekle((select veri->'tercihler'->>0 from public.kullanici_kayitlari) = 'A', 'kullanıcı kendi listesini kaydeder ve okur');
+select set_config('request.jwt.claim.sub','22222222-2222-2222-2222-222222222222',false);
+select pg_temp.bekle((select count(*) from public.kullanici_kayitlari) = 0, 'başkasının listesi görünmez');
+do $$ begin insert into public.kullanici_kayitlari (user_id, veri) values ('11111111-1111-1111-1111-111111111111', '{}'); raise exception 'BAŞARISIZ: başkası adına kayıt yazdı';
+exception when insufficient_privilege or unique_violation then raise notice 'tamam: başkası adına kayıt yazılamaz'; end $$;
+reset role;
+set role anon;
+do $$ begin perform * from public.kullanici_kayitlari; raise exception 'BAŞARISIZ: ziyaretçi listeleri okudu';
+exception when insufficient_privilege then raise notice 'tamam: ziyaretçi kullanıcı listelerini okuyamaz'; end $$;
+reset role;
+
 \echo TÜM TESTLER GEÇTİ

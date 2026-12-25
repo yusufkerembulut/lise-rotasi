@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import KonumSecici from "./KonumSecici";
-import { DEPO, depoOku, depoYaz } from "@/lib/depo";
+import { DEPO, depoOku, depoYaz, useDepo } from "@/lib/depo";
 import {
   OLCUTLER, karsilastir, olcutBul, olcutEngeli, puanDegisimi,
   type Baglam, type KarsiOkul, type OlcutKodu,
 } from "@/lib/karsilastir";
 import { useKonum } from "@/lib/konum";
 import { tarayiciIstemcisi } from "@/lib/supabase/tarayici";
-import { durum, kmYazi, programYazi, sayi, tahminiYol } from "@/lib/tercih";
-import { PROGRAMLAR, SITE_ALANLARI, guncellik } from "@/lib/olanak";
-import { OKUL_ALANLARI, type IlceMerkezi, type LgsSonucu, type OkulOzet, type OkulSitesi } from "@/lib/tipler";
+import { durum, kmYazi, okulTuru, programYazi, sayi, tahminiYol, yildizlar } from "@/lib/tercih";
+import { PROGRAMLAR, SITE_ALANLARI, YOK_ACIKLAMASI, guncellik, sosyalHesaplar } from "@/lib/olanak";
+import { OKUL_ALANLARI, type IlceMerkezi, type LgsSonucu, type OkulOzet, type OkulSitesi, type Yorum } from "@/lib/tipler";
 
 type Yukleme =
   | { durum: "bekliyor" }
@@ -37,6 +37,16 @@ async function okullariGetir(kodlar: string[]): Promise<KarsiOkul[]> {
     ? await db.from("okul_siteleri").select(SITE_ALANLARI).in("host", hostlar).returns<OkulSitesi[]>()
     : { data: [] as OkulSitesi[], error: null };
   if (site.error) throw new Error(site.error.message);
+  // Yorumlar okulun en küçük numaralı programına yazılır; aynı okulun bütün satırlarını bul.
+  const kardes = await db.from("okullar").select("id, ad, ilce_id")
+    .in("ad", [...new Set(o.data.map((x) => x.ad))]).in("ilce_id", [...new Set(o.data.map((x) => x.ilce_id))]);
+  if (kardes.error) throw new Error(kardes.error.message);
+  const okulu = new Map(kardes.data.map((k) => [k.id as number, `${k.ilce_id}|${k.ad}`]));
+  const yorum = await db.from("yorumlar")
+    .select("id, okul_id, yildiz, metin, iliski, created_at, updated_at, profiller(gorunen_ad)")
+    .in("okul_id", [...okulu.keys()]).order("created_at", { ascending: false }).limit(500);
+  if (yorum.error) throw new Error(yorum.error.message);
+  const yorumlar = yorum.data as unknown as (Yorum & { okul_id: number })[];
   const siteler = new Map(site.data.map((x) => [x.host, x]));
   const kodaGore = new Map(o.data.map((x) => [x.kurum_kodu, x]));
   // Tercih listesindeki sırayı koru.
@@ -47,6 +57,7 @@ async function okullariGetir(kodlar: string[]): Promise<KarsiOkul[]> {
       ...x,
       gecmis: s.data.filter((r) => r.okul_id === x.id),
       site: (x.meb_site && siteler.get(x.meb_site)) || null,
+      yorumlar: yorumlar.filter((y) => okulu.get(y.okul_id) === `${x.ilce_id}|${x.ad}`),
     }));
 }
 
@@ -58,33 +69,43 @@ function enIyiler(degerler: (number | null)[], buyukIyi: boolean): Set<number> {
   return new Set(degerler.flatMap((v, i) => (v === hedef ? [i] : [])));
 }
 
+const BOS_GIRDI = {};
+const BOS_LISTE: string[] = [];
+
 export default function Karsilastirma({ ilceler }: { ilceler: IlceMerkezi[] }) {
   const [yukleme, setYukleme] = useState<Yukleme>({ durum: "bekliyor" });
-  const [yuzdelik, setYuzdelik] = useState<number | null>(null);
+  const [girdi] = useDepo<{ yuzdelik?: string }>(DEPO.girdi, BOS_GIRDI);
+  const [kodlar] = useDepo<string[]>(DEPO.tercihler, BOS_LISTE);
+  const y = girdi.yuzdelik?.trim() ? Number(girdi.yuzdelik.replace(",", ".")) : NaN;
+  const yuzdelik = Number.isNaN(y) ? null : y;
   const [secili, setSecili] = useState<OlcutKodu[] | null>(null);
   const [konum] = useKonum();
 
   useEffect(() => {
-    const g = depoOku<{ yuzdelik?: string }>(DEPO.girdi, {});
-    const y = g.yuzdelik?.trim() ? Number(g.yuzdelik.replace(",", ".")) : NaN;
-    const yd = Number.isNaN(y) ? null : y;
-    setYuzdelik(yd);
     const kayitli = depoOku<OlcutKodu[] | null>(DEPO.olcutler, null);
     setSecili(
       Array.isArray(kayitli)
         ? kayitli.filter((k) => OLCUTLER.some((o) => o.kod === k))
-        : yd != null ? ["sans", "puan"] : ["puan"],
+        : yuzdelik != null ? ["sans", "puan"] : ["puan"],
     );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-    const kodlar = depoOku<string[]>(DEPO.tercihler, []);
+  const kodAnahtari = kodlar.join(",");
+  useEffect(() => {
+    let canli = true;
     if (kodlar.length < 2) {
       setYukleme({ durum: "az", sayi: kodlar.length });
       return;
     }
     okullariGetir(kodlar)
-      .then((okullar) => setYukleme({ durum: "tamam", okullar }))
-      .catch((e: Error) => setYukleme({ durum: "hata", mesaj: e.message }));
-  }, []);
+      .then((okullar) => canli && setYukleme({ durum: "tamam", okullar }))
+      .catch((e: Error) => canli && setYukleme({ durum: "hata", mesaj: e.message }));
+    return () => {
+      canli = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kodAnahtari]);
 
   useEffect(() => {
     if (secili) depoYaz(DEPO.olcutler, secili);
@@ -109,8 +130,8 @@ export default function Karsilastirma({ ilceler }: { ilceler: IlceMerkezi[] }) {
           <h1>Listemi karşılaştır</h1>
           <p className="loc">
             {yukleme.durum === "tamam"
-              ? `İşaretlediğin ${okullar.length} okulu senin için önemli olana göre sıralayalım.`
-              : "İşaretlediğin okulları senin için önemli olana göre sıralayalım."}
+              ? `Listendeki ${okullar.length} okulu senin için önemli olana göre sıralayalım.`
+              : "Listendeki okulları senin için önemli olana göre sıralayalım."}
           </p>
         </div>
       </header>
@@ -127,9 +148,9 @@ export default function Karsilastirma({ ilceler }: { ilceler: IlceMerkezi[] }) {
           )}
           {yukleme.durum === "az" && (
             <div className="uyari">
-              <h2>Karşılaştırmak için en az 2 okul işaretle</h2>
+              <h2>Karşılaştırmak için listene en az 2 okul ekle</h2>
               <p>
-                Şu an listende {yukleme.sayi} okul var. Ana sayfadaki tablodan okulların yanındaki
+                {yukleme.sayi ? `Şu an listende ${yukleme.sayi} okul var.` : "Listen boş."} Hesabın yoksa liste sayfa yenilenince silinir. Ana sayfadaki tablodan okulların yanındaki
                 yuvarlaklara dokunarak okul ekleyebilirsin.
               </p>
               <Link className="btn" href="/">Okul seçmeye dön</Link>
@@ -219,14 +240,55 @@ export default function Karsilastirma({ ilceler }: { ilceler: IlceMerkezi[] }) {
 
               <section aria-labelledby="ks-tablo">
                 <h2 id="ks-tablo" className="ks-baslik">Yan yana</h2>
-                <p className="ks-ip">Her satırda listenin en iyisi <span className="ks-iyi">yeşil</span> görünür.</p>
+                <p className="ks-ip">Her satırda listenin en iyisi <span className="ks-iyi">yeşil</span> görünür. &quot;?&quot;: okulun sitesine ulaşamadık, bilmiyoruz.</p>
                 <YanYana okullar={sutunlar} b={b} />
+                <p className="tip">{YOK_ACIKLAMASI}</p>
+              </section>
+
+              <section aria-labelledby="ks-yorum">
+                <h2 id="ks-yorum" className="ks-baslik">Eleştiriler ve yorumlar</h2>
+                <p className="ks-ip">Öğrenci, mezun ve velilerin yazdıkları. 1–3 yıldızlı yorumlar eleştiri sayılır.</p>
+                <div className="ks-yr">
+                  {tekOkullar(sutunlar).map((o) => <OkulYorumlari key={o.id} o={o} />)}
+                </div>
               </section>
             </>
           )}
         </div>
       </main>
     </>
+  );
+}
+
+/** Aynı okulun iki programı listedeyse yorumları bir kez göster. */
+const tekOkullar = (l: KarsiOkul[]) => l.filter((o, i) => l.findIndex((x) => x.ad === o.ad && x.ilce_id === o.ilce_id) === i);
+
+function OkulYorumlari({ o }: { o: KarsiOkul }) {
+  const gruplar: [string, Yorum[]][] = [
+    ["Eleştiriler", o.yorumlar.filter((y) => y.yildiz <= 3)],
+    ["Beğenilenler", o.yorumlar.filter((y) => y.yildiz > 3)],
+  ];
+  const adres = `/okul/${encodeURIComponent(o.kurum_kodu)}`;
+  return (
+    <article className="box">
+      <h3><Link href={adres}>{o.ad}</Link></h3>
+      {gruplar.map(([ad, l]) => (
+        <div key={ad}>
+          <h4>{ad} ({l.length})</h4>
+          {l.length === 0 ? <p className="ol-bil">Henüz yok.</p> : (
+            <div className="cm">
+              {l.slice(0, 3).map((y) => (
+                <div key={y.id}>
+                  <span className="st">{yildizlar(y.yildiz)}</span>
+                  <p>{y.metin.length > 220 ? `${y.metin.slice(0, 220).trimEnd()}…` : y.metin}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+      <Link className="ks-yaz" href={`${adres}#b-yorum`}>{o.yorumlar.length > 6 ? "Tümünü oku ya da yorum yaz →" : "Yorum yaz →"}</Link>
+    </article>
   );
 }
 
@@ -266,7 +328,7 @@ function YanYana({ okullar, b }: { okullar: KarsiOkul[]; b: Baglam }) {
           </tr>
         </thead>
         <tbody>
-          {satir("Okul türü", (o) => o.tur)}
+          {satir("Okul türü", okulTuru)}
           {satir("Program", (o) => programYazi(o) || "–")}
           {satir("Senin durumun", (o) => {
             const d = durum(o, b.yuzdelik);
@@ -293,7 +355,7 @@ function YanYana({ okullar, b }: { okullar: KarsiOkul[]; b: Baglam }) {
           }, { deger: (o) => tahminiYol(b.konum, o), buyukIyi: false })}
           {satir("Öğrenci yıldızı", (o) => olcutBul("yildiz").yaz(o, b),
             { deger: (o) => (o.yorum_sayisi ? o.yildiz : null), buyukIyi: true })}
-          {satir("Pansiyon", (o) => (o.pansiyon == null ? "–" : o.pansiyon ? "Var" : "Yok"))}
+          {satir("Pansiyon", (o) => (o.pansiyon == null ? (o.site ? "Yok*" : "?") : o.pansiyon ? <span className="ks-var">✓ Var</span> : "Yok"))}
           {siteVar && (
             <>
               {satir("Öğretmen başına öğrenci", (o) => olcutBul("ogretmen").yaz(o, b),
@@ -301,12 +363,29 @@ function YanYana({ okullar, b }: { okullar: KarsiOkul[]; b: Baglam }) {
               {satir("Proje ve etkinlikler", (o) => olcutBul("olanak").yaz(o, b),
                 { deger: (o) => olcutBul("olanak").deger(o, b), buyukIyi: true })}
               {PROGRAMLAR.map((p) =>
-                satir(p.ad, (o) => (!o.site ? "bilinmiyor" : o.site.programlar[p.ad] ? <span className="ks-var">✓ Var</span> : "Okulun sitesinde geçmiyor")),
+                satir(p.ad, (o) => {
+                  if (!o.site) return "?";
+                  const k = o.site.programlar[p.ad];
+                  if (!k) return "Yok*";
+                  return (
+                    <>
+                      <span className="ks-var">✓ Var</span>
+                      {k.projeler?.slice(0, 3).map((x) => <small key={x.url} className="ks-pj">{x.ad}</small>)}
+                      {(k.projeler?.length ?? 0) > 3 && <small className="ks-pj">+{k.projeler!.length - 3} haber daha</small>}
+                    </>
+                  );
+                }),
               )}
               {satir("Spor takımları", (o) => {
-                if (!o.site) return "bilinmiyor";
+                if (!o.site) return "?";
                 const sp = Object.keys(o.site.sporlar);
-                return sp.length ? sp.join(", ") : "Okulun sitesinde geçmiyor";
+                return sp.length ? sp.join(", ") : "Yok*";
+              })}
+              {satir("Sosyal medya", (o) => {
+                const h = sosyalHesaplar(o.site);
+                return h.length
+                  ? h.map(([ad, u]) => <a key={ad} className="ks-sos" href={u} target="_blank" rel="noopener noreferrer">{ad}</a>)
+                  : o.site ? "Yok*" : "?";
               })}
               {satir("Site en son güncellendi", (o) => {
                 const g = o.site && guncellik(o.site);

@@ -14,6 +14,7 @@ veri/.onbellek/
 
 # Okul sitelerinden okunan deneme verisi (henüz yayımlanmıyor)
 veri/okul-siteleri*.json
+veri/okul-projeleri*
 __pycache__/
 veri/okul-adresleri*.csv
 veri/osm-konumlari.csv

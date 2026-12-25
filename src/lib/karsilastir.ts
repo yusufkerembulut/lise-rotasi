@@ -7,10 +7,10 @@
  */
 import { durum, kmYazi, sayi, tahminiYol, type Konum } from "./tercih";
 import { PROGRAMLAR, ogretmenBasina } from "./olanak";
-import type { LgsSonucu, OkulOzet, OkulSitesi } from "./tipler";
+import type { LgsSonucu, OkulOzet, OkulSitesi, Yorum } from "./tipler";
 
 /** site: okulun kendi MEB sitesinden okunanlar; sitesi bulunamayan okulda null. */
-export type KarsiOkul = OkulOzet & { gecmis: LgsSonucu[]; site: OkulSitesi | null };
+export type KarsiOkul = OkulOzet & { gecmis: LgsSonucu[]; site: OkulSitesi | null; yorumlar: Yorum[] };
 
 /** Sitede geçen program/etkinlik sayısı (IB, Erasmus+, eTwinning, TÜBİTAK ...). */
 export const programSayisi = (o: KarsiOkul) =>
@@ -93,7 +93,7 @@ export const OLCUTLER: Olcut[] = [
     deger: programSayisi,
     yaz: (o) => {
       const n = programSayisi(o);
-      return n == null ? "bilinmiyor" : `${n} / ${PROGRAMLAR.length}`;
+      return n == null ? "?" : `${n} / ${PROGRAMLAR.length}`;
     },
   },
   {
@@ -101,7 +101,7 @@ export const OLCUTLER: Olcut[] = [
     deger: (o) => ogretmenBasina(o.site),
     yaz: (o) => {
       const n = ogretmenBasina(o.site);
-      return n == null ? "bilinmiyor" : sayi(n, 1);
+      return n == null ? "?" : sayi(n, 1);
     },
   },
 ];

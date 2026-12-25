@@ -60,7 +60,20 @@ export type OkulDetay = OkulOzet & {
 };
 
 /** Bir bulgunun sitede nerede geçtiği; elle kontrol edilebilsin diye saklanır. */
-export type Kanit = { sayfa: string; kanit: string };
+export type Kanit = { sayfa: string; kanit: string; projeler?: Proje[] };
+
+/** Okulun sitesindeki, son üç öğretim yılına ait bir proje haberi (scripts/okul_projeleri.py). */
+export type Proje = {
+  ad: string;
+  tarih: string; // YYYY-AA-GG
+  url: string;
+  /** "Türkiye birinciliği", "Avrupa Kalite Etiketi" gibi. */
+  derece?: string;
+  /** TÜBİTAK/TEKNOFEST haberinde geçen proje alanları. */
+  alan?: string[];
+  /** Erasmus+ haberinde geçen kişi sayıları. */
+  kisi?: { "öğrenci"?: number; "öğretmen"?: number };
+};
 
 /** okul_siteleri tablosunun bir satırı: okulun kendi MEB sitesinden okunanlar. */
 export type OkulSitesi = {

@@ -2,9 +2,11 @@
 /** "Senin durumun": öğrencinin yüzdeliği ile okulun tabanı + listeye ekle/çıkar. */
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { DEPO, depoOku, depoYaz } from "@/lib/depo";
+import { DEPO, useDepo } from "@/lib/depo";
 import { EN_FAZLA_TERCIH, durum, sayi } from "@/lib/tercih";
 
+const BOS_GIRDI = {};
+const BOS_LISTE: string[] = [];
 const MESAJLAR = [
   "Rahat yerleşebilirsin: yüzdelik dilimin okulun tabanının oldukça içinde.",
   "Yerleşme şansın var: yüzdelik dilimin okulun tabanının içinde.",
@@ -12,31 +14,26 @@ const MESAJLAR = [
   "Zor: yüzdelik dilimin bu okulun tabanının epey dışında.",
 ];
 
-export default function Durumum({ kurumKodu, tabanYuzdelik }: { kurumKodu: string; tabanYuzdelik: number | null }) {
-  const [yd, setYd] = useState<number | null>(null);
-  const [liste, setListe] = useState<string[]>([]);
+export default function Durumum({ kurumKodu, tabanYuzdelik, yetenek = false }: {
+  kurumKodu: string; tabanYuzdelik: number | null; yetenek?: boolean;
+}) {
+  const [girdi] = useDepo<{ yuzdelik?: string }>(DEPO.girdi, BOS_GIRDI);
+  const [liste, setListe] = useDepo<string[]>(DEPO.tercihler, BOS_LISTE);
   const [hazir, setHazir] = useState(false);
-
-  useEffect(() => {
-    const g = depoOku<{ yuzdelik?: string }>(DEPO.girdi, {});
-    const v = g.yuzdelik?.trim() ? Number(g.yuzdelik.replace(",", ".")) : NaN;
-    setYd(Number.isNaN(v) ? null : v);
-    setListe(depoOku<string[]>(DEPO.tercihler, []));
-    setHazir(true);
-  }, []);
+  useEffect(() => setHazir(true), []);
+  const v = girdi.yuzdelik?.trim() ? Number(girdi.yuzdelik.replace(",", ".")) : NaN;
+  const yd = Number.isNaN(v) ? null : v;
 
   const d = durum({ taban_yuzdelik: tabanYuzdelik }, yd);
   const listede = liste.includes(kurumKodu);
   const dolu = liste.length >= EN_FAZLA_TERCIH;
 
   function degistir() {
-    const yeni = listede ? liste.filter((k) => k !== kurumKodu) : dolu ? liste : [...liste, kurumKodu];
-    setListe(yeni);
-    depoYaz(DEPO.tercihler, yeni);
+    setListe(listede ? liste.filter((k) => k !== kurumKodu) : dolu ? liste : [...liste, kurumKodu]);
   }
 
   let aciklama: React.ReactNode;
-  if (tabanYuzdelik == null) aciklama = <p>Bu okulun henüz taban yüzdeliği yok; karşılaştırma yapılamıyor.</p>;
+  if (tabanYuzdelik == null) aciklama = <p>{yetenek ? "Bu okul yetenek sınavıyla öğrenci alıyor; LGS yüzdeliğiyle karşılaştırılamaz." : "Bu okulun henüz taban yüzdeliği yok; karşılaştırma yapılamıyor."}</p>;
   else if (yd == null) aciklama = <p>Durumunu görmek için <Link href="/">ana sayfada</Link> yüzdelik dilimini gir.</p>;
   else {
     const ust = Math.max(tabanYuzdelik, yd) * 1.4 || 1;

@@ -241,3 +241,53 @@ a.ks-git{width:100%;justify-content:center;margin-bottom:8px;background:var(--co
 .bb summary{cursor:pointer;color:var(--mut)}.bb summary b{color:var(--gt);text-decoration:underline;text-underline-offset:3px}
 .bb[open] summary{margin-bottom:12px}.bb-ip{font-size:14px;color:var(--mut);margin:0 0 12px}
 .bb textarea{margin-bottom:0}.bb .btn{margin-top:4px}
+
+/* Filtre kutusu: listeden ayrı dursun diye çerçeveli ve başlıklı */
+.fk{border:2px solid var(--g);border-radius:18px;background:var(--card);padding:18px;margin-bottom:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.fk-ust,.fg-genis{grid-column:1/-1}
+.fk-ust{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
+.fk-ust h2,.ls-ust h2{font-size:24px}.fk-ust p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.fg{border:0;margin:0;padding:14px 0 0;border-top:1px solid var(--line)}
+.fg legend{float:left;width:100%;padding:0;margin-bottom:10px;font:700 16px/1.2 "Inter Tight",sans-serif}
+.fg legend+*{clear:both}
+.fk .flt,.fk .chips{margin-bottom:0}
+.fl{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.fn{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.f select:disabled{opacity:.55}
+.btn.tam{width:100%;padding:0 8px;justify-content:center;white-space:nowrap}
+.fk .chip{height:44px;padding:0 16px}.chip:disabled{opacity:.5;cursor:default}
+.yk{display:flex;align-items:center;gap:14px}.yk input{flex:1;height:44px;accent-color:var(--g)}
+.yk b{flex:none;min-width:128px;font-size:14px}
+@media (prefers-color-scheme:dark){.yk input{accent-color:var(--lime)}}
+.ls-ust{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.ls-ust .f{flex:0 1 280px}
+@media(max-width:700px){.fk{grid-template-columns:minmax(0,1fr);padding:16px}.fk .flt{grid-template-columns:repeat(2,minmax(0,1fr))}.f-ev{grid-column:1/-1}.ls-ust .f{flex:1 1 100%}}
+@media(max-width:340px){.fk .flt{grid-template-columns:minmax(0,1fr)}}
+
+/* Listem: bilgisayarda ekrana sığmayınca kendi içinde kayar; telefonda alttan açılan panel */
+.pref-kapat,.listem-cubuk,.pref-perde{display:none}
+@media(min-width:1001px){.pref{max-height:calc(100vh - 32px);display:flex;flex-direction:column}.pref ol{overflow-y:auto;flex:1 1 auto;min-height:0;overscroll-behavior:auto;align-content:start}.pref>*:not(ol){flex:none}}
+@media(max-width:1000px){
+  .pref{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:41;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:18px 18px 0 0;border-width:2px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom));visibility:hidden;transform:translateY(100%);transition:transform .25s ease,visibility .25s}
+  .pref.acik{visibility:visible;transform:none}
+  .pref-perde{display:block;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45)}
+  .pref-kapat{display:block;position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:transparent;font-size:18px}
+  .listem-cubuk{display:flex;align-items:center;gap:10px;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;height:50px;padding:0 20px;border-radius:999px;border:2px solid #fff;background:var(--coral);color:#10201c;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.3);white-space:nowrap}
+  main{padding-bottom:96px}
+}
+/* Hesap daveti */
+.davet{max-width:440px;width:calc(100vw - 32px);border:0;border-radius:18px;padding:24px;background:var(--bg);color:var(--ink);box-shadow:0 12px 50px rgba(0,0,0,.35)}
+.davet::backdrop{background:rgba(0,30,25,.55)}
+.davet h2{font-size:24px}.davet p{margin:12px 0 16px}
+.davet .btn{flex:1 1 auto;justify-content:center}
+/* Projeler */
+.pj{margin:4px 0 0;padding-left:16px;font-size:14px;display:grid;gap:6px}
+.ol-prg .pj li{display:list-item;padding:0;border:0;font-size:14px;overflow-wrap:anywhere}
+.pj-k,.pj-d{display:block}.pj small.pj-d{color:var(--ink)}
+.ks-pj{display:block;color:var(--mut);font-size:12.5px;margin-top:4px;overflow-wrap:anywhere}
+.ks-sos{display:block;color:inherit;text-underline-offset:3px}
+/* Karşılaştırmada yorumlar */
+.ks-yr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
+.ks-yr h3{font-size:17px;line-height:1.25}.ks-yr h3 a{color:inherit;text-underline-offset:3px}
+.ks-yr h4{margin:14px 0 0;font:600 14px Inter,sans-serif}.ks-yr .cm p{margin:4px 0 0;font-size:14px;overflow-wrap:anywhere}
+.ks-yaz{display:inline-block;margin-top:14px;font-size:14px;font-weight:600}

@@ -1,4 +1,5 @@
 import Giris from "@/components/Giris";
+import HesapDaveti from "@/components/HesapDaveti";
 import TercihRobotu from "@/components/TercihRobotu";
 import { ilceMerkezleri, tumOkullar } from "@/lib/veri";
 
@@ -35,6 +36,7 @@ export default async function AnaSayfa() {
   return (
     <>
       <Giris />
+      <HesapDaveti />
       <TercihRobotu okullar={okullar.veri} ilceler={ilceler} />
     </>
   );

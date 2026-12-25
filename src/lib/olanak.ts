@@ -1,5 +1,5 @@
 /** Okulların kendi MEB sitelerinden okunan olanak bilgisi: sabitler ve küçük yardımcılar. */
-import type { OkulSitesi } from "./tipler";
+import type { OkulSitesi, Proje } from "./tipler";
 
 export const SITE_ALANLARI = "host, programlar, sporlar, fiziki, durum, bilgiler, belgeler, son_hareket, okundu";
 
@@ -17,6 +17,18 @@ export const PROGRAMLAR: { ad: string; aciklama: string }[] = [
   { ad: "Okul gazetesi/dergisi", aciklama: "Öğrencilerin çıkardığı yayın" },
 ];
 
+/** Sosyal medya hesapları okul_siteleri.belgeler içinde bu adlarla durur (Instagram ayrıca okullar.instagram). */
+export const SOSYAL_ADLARI = ["Instagram", "YouTube", "X", "Facebook"] as const;
+
+export function sosyalHesaplar(site: Pick<OkulSitesi, "belgeler"> | null | undefined, instagram?: string | null): [string, string][] {
+  return SOSYAL_ADLARI.map((ad): [string, string | null | undefined] => [
+    ad, ad === "Instagram" ? (instagram ?? site?.belgeler[ad]) : site?.belgeler[ad],
+  ]).filter((x): x is [string, string] => !!x[1]);
+}
+
+/** Sitede geçmeyen şeyler kısaca "Yok*" yazılır; yıldızın açıklaması sayfada bir kez verilir. */
+export const YOK_ACIKLAMASI = "* Okulun sitesinde bu bilgi geçmiyor. Okulda yine de olabilir, okula sorabilirsin.";
+
 const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
 /** Sitenin en son ne zaman dosya yüklediği: "Ekim 2026" ve bir yıldan eskiyse eski=true. */
@@ -27,6 +39,13 @@ export function guncellik(s: Pick<OkulSitesi, "son_hareket" | "okundu">): { yazi
   const ayFarki = (okundu.getFullYear() - y) * 12 + (okundu.getMonth() + 1 - a);
   return { yazi: `${AYLAR[a - 1]} ${y}`, eski: ayFarki > 12 };
 }
+
+/** "2026-06-18" -> "Haziran 2026" */
+export const ayYil = (t: string) => `${AYLAR[Number(t.slice(5, 7)) - 1]} ${t.slice(0, 4)}`;
+
+/** "8 öğrenci, 2 öğretmen" */
+export const kisiYazi = (k: Proje["kisi"]) =>
+  [k?.["öğrenci"] && `${k["öğrenci"]} öğrenci`, k?.["öğretmen"] && `${k["öğretmen"]} öğretmen`].filter(Boolean).join(", ");
 
 /** Öğrenci başına öğretmen yerine "öğretmen başına öğrenci" (küçük olan iyi). */
 export function ogretmenBasina(s: Pick<OkulSitesi, "durum"> | null | undefined): number | null {

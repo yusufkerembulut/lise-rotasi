@@ -31,7 +31,7 @@ export default function Giris() {
           <li>Okulun üniversite derecelerini,</li>
           <li>Okulun bulunduğu konum üzerinden evinize yakınlığını,</li>
           <li>Okulun kendi öğrencileri veyahut mezunların yorumlarını ve yıldızlarını,</li>
-          <li>İstediğiniz 10 okulu işaretleyerek bunlardan liste yapma imkânı sağlar.</li>
+          <li>İstediğiniz 10 okulu seçerek kendi listenizi yapma imkânı sağlar.</li>
         </ul>
         <div className="eq">Yani bu site = LGS</div>
       </div>

@@ -5,11 +5,10 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import Durumum from "@/components/okul/Durumum";
 import Uzaklik from "@/components/okul/Uzaklik";
-import BilgiBildir from "@/components/okul/BilgiBildir";
 import Yorumlar from "@/components/okul/Yorumlar";
-import { PROGRAMLAR, guncellik, ogretmenBasina } from "@/lib/olanak";
-import { programYazi, sayi, yildizlar } from "@/lib/tercih";
-import type { OkulDetay, OkulSitesi, UniversiteYerlesmesi } from "@/lib/tipler";
+import { PROGRAMLAR, SOSYAL_ADLARI, YOK_ACIKLAMASI, ayYil, guncellik, kisiYazi, ogretmenBasina, sosyalHesaplar } from "@/lib/olanak";
+import { okulTuru, programYazi, sayi, yetenekSinavli, yildizlar } from "@/lib/tercih";
+import type { OkulDetay, OkulSitesi, Proje, UniversiteYerlesmesi } from "@/lib/tipler";
 import { ilceMerkezleri, okulDetay } from "@/lib/veri";
 
 export const revalidate = 600;
@@ -57,16 +56,22 @@ export default async function OkulSayfasi({ params }: Parametre) {
           <Link className="back" href="/">← Listeye dön</Link>
           <h1>{o.ad}</h1>
           {programYazi(o) && <div className="prg-ust">{programYazi(o)}</div>}
-          <div className="loc">{o.ilce}, {o.il} · {o.bolge} · {o.tur}</div>
+          <div className="loc">{o.ilce}, {o.il} · {o.bolge} · {okulTuru(o)}</div>
           <span className="st">
             {yildizlar(o.yorum_sayisi ? o.yildiz : 0)}
             <span> {o.yorum_sayisi ? `${sayi(o.yildiz, 1)} / 5 · ${o.yorum_sayisi} yorum` : "Henüz değerlendirme yok"}</span>
           </span>
           <div className="kf">
-            <div><b>{o.taban_puan != null ? sayi(o.taban_puan, 4) : "–"}</b><span>LGS taban puanı{o.yil ? ` (${o.yil})` : ""}</span></div>
-            <div><b>{o.taban_yuzdelik != null ? `%${sayi(o.taban_yuzdelik)}` : "–"}</b><span>Başarı yüzdesi</span></div>
+            {yetenekSinavli(o) ? (
+              <div><b>Yetenek sınavı</b><span>LGS puanı aranmaz, OBP&apos;nin %30&apos;u katılır</span></div>
+            ) : (
+              <>
+                <div><b>{o.taban_puan != null ? sayi(o.taban_puan, 4) : "–"}</b><span>LGS taban puanı{o.yil ? ` (${o.yil})` : ""}</span></div>
+                <div><b>{o.taban_yuzdelik != null ? `%${sayi(o.taban_yuzdelik)}` : "–"}</b><span>Başarı yüzdesi</span></div>
+              </>
+            )}
             <div><b>{o.kontenjan ?? "–"}</b><span>Kontenjan</span></div>
-            <div><b>{o.pansiyon == null ? "–" : o.pansiyon ? "Var" : "Yok"}</b><span>Pansiyon</span></div>
+            <div><b>{o.pansiyon == null ? "?" : o.pansiyon ? "Var" : "Yok"}</b><span>Pansiyon</span></div>
             <div><b>{o.yabanci_dil ?? "–"}</b><span>Yabancı dil</span></div>
           </div>
           {o.ornek && (
@@ -91,7 +96,7 @@ export default async function OkulSayfasi({ params }: Parametre) {
 
           <section className="box" aria-labelledby="b-durum">
             <h2 id="b-durum">Senin durumun</h2>
-            <Durumum kurumKodu={o.kurum_kodu} tabanYuzdelik={o.taban_yuzdelik} />
+            <Durumum kurumKodu={o.kurum_kodu} tabanYuzdelik={o.taban_yuzdelik} yetenek={yetenekSinavli(o)} />
           </section>
 
           <section className="box" aria-labelledby="b-gecmis">
@@ -119,9 +124,6 @@ export default async function OkulSayfasi({ params }: Parametre) {
             <Yorumlar okulId={o.yorumOkulId} kurumKodu={o.kurum_kodu} yorumlar={o.yorumlar} />
           </section>
 
-          <section className="box ol-kutu" aria-label="Eksik ya da yanlış bilgi bildir">
-            <BilgiBildir okulId={o.yorumOkulId} />
-          </section>
         </div>
       </div>
     </>
@@ -130,7 +132,11 @@ export default async function OkulSayfasi({ params }: Parametre) {
 
 function LgsGecmisi({ o }: { o: OkulDetay }) {
   const satirlar = o.sonuclar.filter((r) => r.taban_yuzdelik != null);
-  if (!satirlar.length) return <p style={{ color: "var(--mut)" }}>Bu okul için henüz LGS sonucu yok.</p>;
+  if (!satirlar.length) return (
+      <p style={{ color: "var(--mut)" }}>
+        {yetenekSinavli(o) ? "Bu okul öğrencilerini LGS puanıyla değil yetenek sınavıyla alıyor." : "Bu okul için henüz LGS sonucu yok."}
+      </p>
+    );
   const ust = Math.max(...satirlar.map((r) => r.taban_yuzdelik!)) * 1.1;
   return (
     <>
@@ -218,10 +224,33 @@ function OkulHakkinda({ o }: { o: OkulDetay }) {
         <div className="pills">{o.ozellikler.map((x) => <span key={x}>{x}</span>)}</div>
       )}
       <div className="lb">
-        {o.instagram && <a className="btn" href={o.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>}
+        {sosyalHesaplar(o.site, o.instagram).map(([ad, u]) => (
+          <a key={ad} className="btn" href={u} target="_blank" rel="noopener noreferrer">{ad}</a>
+        ))}
         {harita && <a className="btn gh" href={harita} target="_blank" rel="noopener noreferrer">Google Haritalar&apos;da aç</a>}
         {o.web && <a className="btn gh" href={o.web} target="_blank" rel="noopener noreferrer">Okul sitesi</a>}
       </div>
+    </>
+  );
+}
+
+/** Son üç öğretim yılının haberleri: ilk 4'ü açık, kalanı "tümünü göster" altında. */
+function Projeler({ liste }: { liste: Proje[] }) {
+  const satir = (p: Proje) => (
+    <li key={p.url}>
+      <a href={p.url} target="_blank" rel="noopener noreferrer">{p.ad}</a> <small>{ayYil(p.tarih)}</small>
+      {kisiYazi(p.kisi) && <small className="pj-k">{kisiYazi(p.kisi)}</small>}
+      {p.alan && <small className="pj-k">Alan: {p.alan.join(", ")}</small>}
+      {p.derece && <small className="pj-d">🏅 {p.derece}</small>}
+    </li>
+  );
+  return (
+    <>
+      <small className="ol-bil">Son 3 yılda okulun sitesinde {liste.length} haber:</small>
+      <ul className="pj">{liste.slice(0, 4).map(satir)}</ul>
+      {liste.length > 4 && (
+        <details><summary>Tümünü göster ({liste.length})</summary><ul className="pj">{liste.slice(4).map(satir)}</ul></details>
+      )}
     </>
   );
 }
@@ -246,7 +275,7 @@ function Olanaklar({ site }: { site: OkulSitesi | null }) {
   const sporlar = Object.keys(site.sporlar);
   const fiziki = Object.entries(site.fiziki);
   const bilgiler = Object.entries(site.bilgiler).filter(([k]) => k !== "Yabancı Dil");
-  const belgeler = Object.entries(site.belgeler);
+  const belgeler = Object.entries(site.belgeler).filter(([k]) => !(SOSYAL_ADLARI as readonly string[]).includes(k));
   const adres = `https://${site.host}.meb.k12.tr`;
   return (
     <>
@@ -264,12 +293,12 @@ function Olanaklar({ site }: { site: OkulSitesi | null }) {
             <li key={p.ad} className={k ? "var" : "yok"}>
               <span className="ol-i" aria-hidden>{k ? "✓" : "–"}</span>
               <span>
-                <b>{p.ad}</b> <small>{p.aciklama}</small>
-                {k ? (
+                <b>{p.ad}{!k && ": Yok*"}</b> <small>{p.aciklama}</small>
+                {k?.projeler?.length ? (
+                  <Projeler liste={k.projeler} />
+                ) : k ? (
                   <details><summary>Okulun sitesinde nerede geçiyor?</summary><q>{k.kanit}</q> <small>({k.sayfa})</small></details>
-                ) : (
-                  <small className="ol-bil">Okulun sitesinde geçmiyor</small>
-                )}
+                ) : null}
               </span>
             </li>
           );
@@ -280,7 +309,7 @@ function Olanaklar({ site }: { site: OkulSitesi | null }) {
       {sporlar.length ? (
         <div className="pills">{sporlar.map((x) => <span key={x}>{x}</span>)}</div>
       ) : (
-        <p className="ol-bil">Okulun sitesinde spor takımı geçmiyor.</p>
+        <p className="ol-bil">Yok*</p>
       )}
 
       {fiziki.length > 0 && (
@@ -302,9 +331,11 @@ function Olanaklar({ site }: { site: OkulSitesi | null }) {
       )}
 
       <p className="ol-kaynak">
+        {YOK_ACIKLAMASI}
+        <br />
         Bu bilgiler okulun kendi sitesinden (<a href={adres} target="_blank" rel="noopener noreferrer">{site.host}.meb.k12.tr</a>){" "}
         {new Date(site.okundu).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })} tarihinde
-        otomatik okundu. Sitede yazmayan bir olanak okulda yine de olabilir.
+        otomatik okundu.
         {g && (
           <span className={g.eski ? "ol-eski" : undefined}>
             {" "}Site en son {g.yazi} ayında güncellenmiş{g.eski ? "; bilgiler eski olabilir." : "."}

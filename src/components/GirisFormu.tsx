@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { hesaptanAyril } from "@/lib/depo";
 import { guvenliYol, useOturum } from "@/lib/hesap";
 import { epostaIstemcisi, girisBilgisiniAl, tarayiciIstemcisi } from "@/lib/supabase/tarayici";
 
@@ -90,6 +91,7 @@ export default function GirisFormu() {
 
   async function cikis() {
     await tarayiciIstemcisi().auth.signOut();
+    hesaptanAyril(true);
     setAdim("eposta");
     setKod("");
     await yenile();
@@ -147,8 +149,8 @@ export default function GirisFormu() {
 
   return (
     <form className="gr-kutu" onSubmit={kodGonder}>
-      <h2>E-postayla giriş</h2>
-      <p>Şifre yok. E-postana bir giriş bağlantısı göndereceğiz; ilk girişte hesabın kendiliğinden açılır.</p>
+      <h2>E-postayla giriş ya da hesap aç</h2>
+      <p>Puanın ve listen hesabında saklanır, sayfayı yenileyince kaybolmaz. Şifre yok. E-postana bir giriş bağlantısı göndereceğiz; ilk girişte hesabın kendiliğinden açılır.</p>
       <label htmlFor="gr-eposta">E-posta adresin</label>
       <input id="gr-eposta" className="gr-girdi" type="email" value={eposta} onChange={(e) => setEposta(e.target.value)}
         autoComplete="email" required autoFocus />
