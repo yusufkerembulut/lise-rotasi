@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import BilgiBildir from "@/components/okul/BilgiBildir";
 import Durumum from "@/components/okul/Durumum";
 import Uzaklik from "@/components/okul/Uzaklik";
 import Yorumlar from "@/components/okul/Yorumlar";
@@ -122,6 +123,10 @@ export default async function OkulSayfasi({ params }: Parametre) {
           <section className="box" aria-labelledby="b-yorum">
             <h2 id="b-yorum">Yorumlar ve yıldızlar</h2>
             <Yorumlar okulId={o.yorumOkulId} kurumKodu={o.kurum_kodu} yorumlar={o.yorumlar} />
+          </section>
+
+          <section className="box ol-kutu" aria-label="Eksik ya da yanlış bilgi bildir">
+            <BilgiBildir okulId={o.yorumOkulId} />
           </section>
 
         </div>
