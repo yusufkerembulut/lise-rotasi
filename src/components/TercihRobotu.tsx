@@ -2,11 +2,12 @@
 /** Ekran 2: puan girişi, filtreler, sıralama, okul tablosu ve en fazla 10 okul işaretleme. */
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import CokluSecim from "@/components/CokluSecim";
 import { DEPO, hesapIziVar, useDepo } from "@/lib/depo";
 import { ilceTahmin, tarayiciKonumuIste, useKonum, type Yer } from "@/lib/konum";
 import {
-  EN_FAZLA_TERCIH, SIRALAMALAR, alanAdi, durum, kmYazi, kucukHarf, okulTuru, programYazi, sayi, sirala, tahminiYol,
-  turkceSirala, varsayilanAzalan, yetenekSinavli, yildizlar, type Konum, type SiralamaTuru,
+  ALIMLAR, EN_FAZLA_TERCIH, SIRALAMALAR, alanAdi, alimYollari, durum, kmYazi, kucukHarf, okulTuru, programYazi, sayi, sirala, tahminiYol,
+  turkceSirala, varsayilanAzalan, yetenekSinavli, yildizlar, type Alim, type Konum, type SiralamaTuru,
 } from "@/lib/tercih";
 import type { IlceMerkezi, OkulOzet } from "@/lib/tipler";
 
@@ -15,11 +16,10 @@ const BOS_LISTE: string[] = [];
 const okulKimligi = (o: OkulOzet) => `${o.ilce_id}|${o.ad}`;
 const farkliOkul = (l: OkulOzet[]) => new Set(l.map(okulKimligi)).size;
 /** Seçenek -> kaç farklı okulda var; Türkçe alfabeye göre sıralı. */
-function say(okullar: OkulOzet[], sec: (o: OkulOzet) => string | null): [string, number][] {
+function say(okullar: OkulOzet[], sec: (o: OkulOzet) => string | string[] | null): [string, number][] {
   const m = new Map<string, Set<string>>();
   for (const o of okullar) {
-    const k = sec(o);
-    if (k) m.set(k, (m.get(k) ?? new Set()).add(okulKimligi(o)));
+    for (const k of [sec(o) ?? []].flat()) m.set(k, (m.get(k) ?? new Set()).add(okulKimligi(o)));
   }
   return [...m].map(([k, v]): [string, number] => [k, v.size]).sort((a, b) => a[0].localeCompare(b[0], "tr"));
 }
@@ -29,27 +29,34 @@ const UZAKLIKLAR = [5, 10, 20, 50, 100];
 const SAYFA = 30;
 
 type Filtre = {
-  bolge: string; il: string; ilce: string; km: number;
-  tur: string; alan: string; alim: "" | "lgs" | "yetenek"; q: string;
+  /** Boş liste "hepsi" demek. ilce: "Ankara/Çankaya" (aynı adlı ilçeler karışmasın diye ille birlikte). */
+  bolge: string[]; il: string[]; ilce: string[]; km: number;
+  tur: string[]; alan: string[]; alim: Alim[]; q: string;
   sans: Sans; yildiz: number; pansiyon: boolean;
   sirala: SiralamaTuru; azalan: boolean;
 };
 const BOS_FILTRE: Filtre = {
-  bolge: "", il: "", ilce: "", km: 0, tur: "", alan: "", alim: "", q: "",
+  bolge: [], il: [], ilce: [], km: 0, tur: [], alan: [], alim: [], q: "",
   sans: "", yildiz: 0, pansiyon: false, sirala: "puan", azalan: true,
 };
-const METINLER = ["bolge", "il", "ilce", "tur", "alan", "q"] as const;
+const COKLULAR = ["bolge", "il", "ilce", "tur", "alan"] as const;
+const ilceKimligi = (o: { il: string; ilce: string }) => `${o.il}/${o.ilce}`;
+const uyar = (secili: string[], x: string | null) => !secili.length || (x != null && secili.includes(x));
 
 /** Filtreler adres çubuğunda durur; link paylaşılınca aynı liste açılır. */
 function adrestenOku(): Partial<Filtre> {
   const p = new URLSearchParams(location.search);
   const f: Partial<Filtre> = {};
-  for (const k of METINLER) {
-    const v = p.get(k);
-    if (v) f[k] = v;
+  for (const k of COKLULAR) {
+    const v = p.getAll(k).filter(Boolean);
+    if (v.length) f[k] = v;
   }
-  const alim = p.get("alim");
-  if (alim === "lgs" || alim === "yetenek") f.alim = alim;
+  // Eski linklerde ilçe tek başına yazıyordu.
+  if (f.ilce) f.ilce = f.ilce.flatMap((x) => (x.includes("/") ? [x] : f.il?.length === 1 ? [`${f.il[0]}/${x}`] : []));
+  const alim = p.getAll("alim").filter((x): x is Alim => x in ALIMLAR);
+  if (alim.length) f.alim = alim;
+  const q = p.get("q");
+  if (q) f.q = q;
   const sans = p.get("sans");
   if ((SANSLAR as readonly string[]).includes(sans ?? "")) f.sans = sans as Sans;
   const y = Number(p.get("yildiz"));
@@ -66,8 +73,8 @@ function adrestenOku(): Partial<Filtre> {
 }
 function adreseYaz(f: Filtre) {
   const p = new URLSearchParams();
-  for (const k of METINLER) if (f[k]) p.set(k, f[k]);
-  if (f.alim) p.set("alim", f.alim);
+  for (const k of [...COKLULAR, "alim"] as const) for (const v of f[k]) p.append(k, v);
+  if (f.q) p.set("q", f.q);
   if (f.sans) p.set("sans", f.sans);
   if (f.yildiz) p.set("yildiz", String(f.yildiz));
   if (f.pansiyon) p.set("pansiyon", "var");
@@ -134,22 +141,23 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
   // Seçenekler birbirine bağlı: bölge → il → ilçe.
   const bolgeler = useMemo(() => turkceSirala(okullar.map((o) => o.bolge)), [okullar]);
   const iller = useMemo(
-    () => turkceSirala(okullar.filter((o) => !f.bolge || o.bolge === f.bolge).map((o) => o.il)),
+    () => turkceSirala(okullar.filter((o) => uyar(f.bolge, o.bolge)).map((o) => o.il)),
     [okullar, f.bolge],
   );
   const ilceSecenekleri = useMemo(
-    () =>
-      turkceSirala(
-        okullar.filter((o) => (!f.bolge || o.bolge === f.bolge) && (!f.il || o.il === f.il)).map((o) => o.ilce),
-      ),
-    [okullar, f.bolge, f.il],
+    () => turkceSirala(okullar.filter((o) => f.il.includes(o.il)).map(ilceKimligi)).map((x) => {
+      const [il, ilce] = x.split("/");
+      return { deger: x, ad: f.il.length > 1 ? `${ilce} (${il})` : ilce };
+    }),
+    [okullar, f.il],
   );
   // Tür ve alan seçenekleri, kaç farklı okulda olduklarıyla birlikte.
   const turler = useMemo(() => say(okullar, okulTuru), [okullar]);
   const alanlar = useMemo(
-    () => say(f.tur ? okullar.filter((o) => okulTuru(o) === f.tur) : okullar, alanAdi),
+    () => say(okullar.filter((o) => uyar(f.tur, okulTuru(o))), alanAdi),
     [okullar, f.tur],
   );
+  const alimSayilari = useMemo(() => new Map(say(okullar, alimYollari)), [okullar]);
   const pansiyonSayisi = useMemo(() => farkliOkul(okullar.filter((o) => o.pansiyon)), [okullar]);
   const konumlar = useMemo<Yer[]>(
     () => [
@@ -162,20 +170,22 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
   // Konum verilmediyse ama ilçe seçildiyse uzaklıklar o ilçenin merkezine göre hesaplanır.
   const evKonumu = useMemo<Konum | null>(() => {
     if (konum) return konum;
-    const m = f.il && f.ilce ? ilceler.find((x) => x.il === f.il && x.ilce === f.ilce) : undefined;
+    const m = f.ilce.length === 1 ? ilceler.find((x) => ilceKimligi(x) === f.ilce[0]) : undefined;
     return m ? { lat: m.lat, lng: m.lng, ad: `${m.ilce} merkezi` } : null;
-  }, [konum, f.il, f.ilce, ilceler]);
+  }, [konum, f.ilce, ilceler]);
 
   const liste = useMemo(() => {
     const q = kucukHarf(f.q.trim());
+    // İlçe yalnızca kendi ilini daraltır: Ankara + Eskişehir + Çankaya = Çankaya ve bütün Eskişehir.
+    const ilceliIller = new Set(f.ilce.map((x) => x.split("/")[0]));
     let a = okullar.filter(
       (o) =>
-        (!f.bolge || o.bolge === f.bolge) &&
-        (!f.il || o.il === f.il) &&
-        (!f.ilce || o.ilce === f.ilce) &&
-        (!f.tur || okulTuru(o) === f.tur) &&
-        (!f.alan || alanAdi(o) === f.alan) &&
-        (!f.alim || yetenekSinavli(o) === (f.alim === "yetenek")) &&
+        uyar(f.bolge, o.bolge) &&
+        uyar(f.il, o.il) &&
+        (!ilceliIller.has(o.il) || f.ilce.includes(ilceKimligi(o))) &&
+        uyar(f.tur, okulTuru(o)) &&
+        uyar(f.alan, alanAdi(o)) &&
+        (!f.alim.length || alimYollari(o).some((x) => f.alim.includes(x))) &&
         (!f.pansiyon || o.pansiyon === true) &&
         (!f.yildiz || (o.yorum_sayisi > 0 && o.yildiz >= f.yildiz)) &&
         (!f.sans || durum(o, yd).ad === f.sans) &&
@@ -195,6 +205,13 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
     setF((o) => ({ ...o, ...x }));
     setGosterilen(SAYFA);
   };
+  /** Üstteki seçim değişince alttakilerden artık geçerli olmayanlar düşer (bölge → il → ilçe, tür → alan). */
+  function yerSec(bolge: string[], il: string[], ilce: string[]) {
+    const kalanIl = il.filter((x) => okullar.some((o) => o.il === x && uyar(bolge, o.bolge)));
+    guncelle({ bolge, il: kalanIl, ilce: ilce.filter((x) => kalanIl.includes(x.split("/")[0])), km: 0 });
+  }
+  const turSec = (tur: string[]) =>
+    guncelle({ tur, alan: f.alan.filter((x) => okullar.some((o) => uyar(tur, okulTuru(o)) && alanAdi(o) === x)) });
   async function konumAl() {
     setKonumMesaji("Konum alınıyor…");
     const s = await tarayiciKonumuIste();
@@ -203,7 +220,7 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
     const m = y && okullar.find((o) => o.il === y.il);
     if (!y || !m) return setKonumMesaji("Konumun alındı ama yakınında ilçe bulunamadı. İl ve ilçeni kendin seçebilirsin.");
     const ilcedeOkulVar = okullar.some((o) => o.il === y.il && o.ilce === y.ilce);
-    guncelle({ bolge: m.bolge, il: y.il, ilce: ilcedeOkulVar ? y.ilce : "", km: 0 });
+    guncelle({ bolge: [m.bolge], il: [y.il], ilce: ilcedeOkulVar ? [ilceKimligi(y)] : [], km: 0 });
     setKonumMesaji(
       `Konumun alındı: ${y.ilce}, ${y.il}. İl ve ilçe dolduruldu; yanlışsa değiştirebilirsin.` +
       (ilcedeOkulVar ? "" : ` ${y.ilce} ilçesinde listemizde okul yok, bütün il gösteriliyor.`),
@@ -212,9 +229,9 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
   /** "En fazla uzaklık" komşu ilçeleri de kapsasın diye il/ilçe seçimi kalkar; ev konumu korunur. */
   function kmSec(km: number) {
     if (!km) return guncelle({ km: 0 });
-    if (!evKonumu) return setKonumMesaji("Uzaklık için önce konumunu ver ya da il ve ilçeni seç.");
+    if (!evKonumu) return setKonumMesaji("Uzaklık için önce konumunu ver ya da bir ilçe seç.");
     if (!konum) konumYaz(evKonumu);
-    guncelle({ km, bolge: "", il: "", ilce: "" });
+    guncelle({ km, bolge: [], il: [], ilce: [] });
     setKonumMesaji(`${evKonumu.ad === "Konumun" ? "Konumuna" : `${evKonumu.ad} noktasına`} en fazla ${km} km uzaktaki okullar, komşu ilçeler dahil.`);
   }
   const siralamaSec = (s: SiralamaTuru) =>
@@ -324,28 +341,12 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
                       <button type="button" className="btn tam" onClick={konumAl}>📍 Konumumu kullan</button>
                     )}
                   </div>
-                  <div className="f">
-                    <label htmlFor="bol">Bölge</label>
-                    <select id="bol" value={f.bolge} onChange={(e) => guncelle({ bolge: e.target.value, il: "", ilce: "", km: 0 })}>
-                      <option value="">Tüm bölgeler</option>
-                      {bolgeler.map((x) => <option key={x}>{x}</option>)}
-                    </select>
-                  </div>
-                  <div className="f">
-                    <label htmlFor="il">İl</label>
-                    <select id="il" value={iller.includes(f.il) ? f.il : ""} onChange={(e) => guncelle({ il: e.target.value, ilce: "", km: 0 })}>
-                      <option value="">Tüm iller</option>
-                      {iller.map((x) => <option key={x}>{x}</option>)}
-                    </select>
-                  </div>
-                  <div className="f">
-                    <label htmlFor="ilce">İlçe</label>
-                    <select id="ilce" value={ilceSecenekleri.includes(f.ilce) ? f.ilce : ""} disabled={!f.il}
-                      onChange={(e) => guncelle({ ilce: e.target.value, km: 0 })}>
-                      <option value="">{f.il ? "Tüm ilçeler" : "Önce il seç"}</option>
-                      {f.il && ilceSecenekleri.map((x) => <option key={x}>{x}</option>)}
-                    </select>
-                  </div>
+                  <CokluSecim id="bol" etiket="Bölge" hepsi="Tüm bölgeler" birim="bölge" secenekler={bolgeler.map((x) => ({ deger: x, ad: x }))}
+                    secili={f.bolge} degistir={(x) => yerSec(x, f.il, f.ilce)} />
+                  <CokluSecim id="il" etiket="İl" hepsi="Tüm iller" birim="il" secenekler={iller.map((x) => ({ deger: x, ad: x }))}
+                    secili={f.il} degistir={(x) => yerSec(f.bolge, x, f.ilce)} />
+                  <CokluSecim id="ilce" etiket="İlçe" hepsi={f.il.length ? "Tüm ilçeler" : "Önce il seç"} birim="ilçe" secenekler={ilceSecenekleri}
+                    secili={f.ilce} degistir={(x) => yerSec(f.bolge, f.il, x)} kapali={!f.il.length} />
                   <div className="f">
                     <label htmlFor="km">Evime uzaklığı</label>
                     <select id="km" value={f.km} onChange={(e) => kmSec(Number(e.target.value))}>
@@ -360,28 +361,13 @@ export default function TercihRobotu({ okullar, ilceler }: { okullar: OkulOzet[]
               <fieldset className="fg fg-genis">
                 <legend>Okul</legend>
                 <div className="flt">
-                  <div className="f">
-                    <label htmlFor="tur">Okul türü</label>
-                    <select id="tur" value={f.tur} onChange={(e) => guncelle({ tur: e.target.value, alan: "" })}>
-                      <option value="">Tüm okul türleri</option>
-                      {turler.map(([x, n]) => <option key={x} value={x}>{x} ({n})</option>)}
-                    </select>
-                  </div>
-                  <div className="f">
-                    <label htmlFor="alan">Alan / bölüm</label>
-                    <select id="alan" value={f.alan} disabled={!alanlar.length} onChange={(e) => guncelle({ alan: e.target.value })}>
-                      <option value="">Tüm alanlar</option>
-                      {alanlar.map(([x, n]) => <option key={x} value={x}>{x} ({n})</option>)}
-                    </select>
-                  </div>
-                  <div className="f">
-                    <label htmlFor="alim">Nasıl öğrenci alıyor?</label>
-                    <select id="alim" value={f.alim} onChange={(e) => guncelle({ alim: e.target.value as Filtre["alim"] })}>
-                      <option value="">Hepsi</option>
-                      <option value="lgs">LGS puanıyla</option>
-                      <option value="yetenek">Yetenek sınavı + OBP ile</option>
-                    </select>
-                  </div>
+                  <CokluSecim id="tur" etiket="Okul türü" hepsi="Tüm okul türleri" birim="tür" secili={f.tur} degistir={turSec}
+                    secenekler={turler.map(([x, sayi]) => ({ deger: x, ad: x, sayi }))} />
+                  <CokluSecim id="alan" etiket="Alan / bölüm" hepsi="Tüm alanlar" birim="alan" secili={f.alan} degistir={(alan) => guncelle({ alan })}
+                    secenekler={alanlar.map(([x, sayi]) => ({ deger: x, ad: x, sayi }))} kapali={!alanlar.length} />
+                  <CokluSecim id="alim" etiket="Nasıl öğrenci alıyor?" hepsi="Hepsi" birim="yol" secili={f.alim} degistir={(x) => guncelle({ alim: x as Alim[] })}
+                    secenekler={(Object.keys(ALIMLAR) as Alim[]).map((x) => ({ deger: x, ad: ALIMLAR[x], sayi: alimSayilari.get(x) ?? 0 }))}
+                    not="Yetenek sınavlı okullar OBP'ye de bakar, bu yüzden ikisinde de çıkar. Yalnızca OBP ile (sınavsız) alan liseler henüz listemizde yok." />
                   <div className="f">
                     <label htmlFor="q">Okul adı</label>
                     <input id="q" type="search" placeholder="Ara" value={f.q} onChange={(e) => guncelle({ q: e.target.value })} />

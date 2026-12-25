@@ -74,6 +74,11 @@ export const SIRALAMALAR: { deger: SiralamaTuru; ad: string }[] = [
 /** Yetenek sınavıyla (OBP'nin de katıldığı puanla) öğrenci alan program mı? Merkezî sınav puanı aranmaz. */
 export const yetenekSinavli = (o: Pick<OkulOzet, "program">) => !!o.program?.startsWith("Yetenek sınavı");
 
+/** Okulun öğrenci alırken baktıkları. Yetenek sınavlı okullar OBP'yi (ortaokul başarı puanı) de hesaba katar. */
+export const ALIMLAR = { lgs: "LGS puanı", yetenek: "Yetenek sınavı", obp: "OBP" } as const;
+export type Alim = keyof typeof ALIMLAR;
+export const alimYollari = (o: Pick<OkulOzet, "program">): Alim[] => (yetenekSinavli(o) ? ["yetenek", "obp"] : ["lgs"]);
+
 /** Filtredeki okul türü. Gastronomi liseleri resmî olarak meslek lisesidir; ayrı bulunabilsin diye ayrılır. */
 export const okulTuru = (o: Pick<OkulOzet, "ad" | "tur">) => (/gastronomi/i.test(o.ad) ? "Gastronomi Lisesi" : o.tur);
 
