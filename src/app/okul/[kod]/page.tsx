@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import Durumum from "@/components/okul/Durumum";
 import Uzaklik from "@/components/okul/Uzaklik";
+import BilgiBildir from "@/components/okul/BilgiBildir";
 import Yorumlar from "@/components/okul/Yorumlar";
 import { PROGRAMLAR, guncellik, ogretmenBasina } from "@/lib/olanak";
 import { programYazi, sayi, yildizlar } from "@/lib/tercih";
@@ -116,6 +117,10 @@ export default async function OkulSayfasi({ params }: Parametre) {
           <section className="box" aria-labelledby="b-yorum">
             <h2 id="b-yorum">Yorumlar ve yıldızlar</h2>
             <Yorumlar okulId={o.yorumOkulId} kurumKodu={o.kurum_kodu} yorumlar={o.yorumlar} />
+          </section>
+
+          <section className="box ol-kutu" aria-label="Eksik ya da yanlış bilgi bildir">
+            <BilgiBildir okulId={o.yorumOkulId} />
           </section>
         </div>
       </div>

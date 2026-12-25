@@ -82,4 +82,24 @@ select pg_temp.bekle(
   'aynı okulun programları yorumları ve yıldızı paylaşır');
 reset role;
 
+-- Bilgi bildirimleri: herkes gönderir, kimse okuyamaz, durum seçilemez
+set role anon;
+insert into public.bilgi_bildirimleri (okul_id, konu, aciklama) values (1, 'program', 'Okulda IB Diploma programı var.');
+select pg_temp.bekle(true, 'ziyaretçi bilgi bildirimi gönderebilir');
+do $$ begin perform * from public.bilgi_bildirimleri; raise exception 'BAŞARISIZ: ziyaretçi bildirimleri okudu';
+exception when insufficient_privilege then raise notice 'tamam: ziyaretçi bildirimleri okuyamaz'; end $$;
+do $$ begin insert into public.bilgi_bildirimleri (okul_id, konu, aciklama, durum) values (1, 'diger', 'durumu kendim seçiyorum', 'eklendi');
+raise exception 'BAŞARISIZ: ziyaretçi durum seçti';
+exception when insufficient_privilege then raise notice 'tamam: ziyaretçi bildirimin durumunu seçemez'; end $$;
+do $$ begin insert into public.bilgi_bildirimleri (okul_id, konu, aciklama) values (1, 'diger', 'kısa');
+raise exception 'BAŞARISIZ: çok kısa bildirim kabul edildi';
+exception when check_violation then raise notice 'tamam: çok kısa bildirim reddedilir'; end $$;
+reset role;
+set role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111',false);
+insert into public.bilgi_bildirimleri (okul_id, konu, aciklama) values (1, 'konum', 'Okulun yeri haritada yanlış görünüyor.');
+do $$ begin perform * from public.bilgi_bildirimleri; raise exception 'BAŞARISIZ: kullanıcı bildirimleri okudu';
+exception when insufficient_privilege then raise notice 'tamam: giriş yapan kullanıcı da bildirimleri okuyamaz'; end $$;
+reset role;
+select pg_temp.bekle((select user_id from public.bilgi_bildirimleri where konu='konum') = '11111111-1111-1111-1111-111111111111', 'bildirime gönderen kullanıcı otomatik yazılır');
+
 \echo TÜM TESTLER GEÇTİ
